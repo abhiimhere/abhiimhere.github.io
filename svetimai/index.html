@@ -18,16 +18,17 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:#070304;color:#f4eaea;font:400 18px/1.4 Anek,system-ui,sans-serif;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:#070304;color:#f4eaea;font:400 18px/1.4 Anek,system-ui,sans-serif}
 a,button{color:inherit;font:inherit}
 a{text-decoration-thickness:1px;text-underline-offset:5px}
 :focus-visible{outline:2px solid #fff;outline-offset:5px}
-#ink{position:fixed;inset:0;width:100%;height:100%}
-header,nav{position:fixed;left:0;right:0;padding:0 clamp(20px,3.4vw,56px);z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 28px}
+#ink{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+header,nav{position:absolute;left:0;right:0;padding:0 clamp(20px,3.4vw,56px);z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 28px}
 header{top:clamp(16px,2.8vh,30px);font-size:16px}
 header a{text-decoration:none}header a:hover{text-decoration:underline}
-nav{bottom:clamp(18px,3.6vh,38px)}
+nav{bottom:calc(84px + clamp(4px,1.4vh,16px))}
 nav div{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px}
 h1{margin:0;font-size:18px;font-weight:400}
 button{background:none;border:0;padding:8px 0;cursor:pointer}
@@ -35,19 +36,55 @@ nav button:hover{text-decoration:underline;text-decoration-thickness:1px;text-un
 nav .play{background:#f4eaea;color:#1b0a0e;border-radius:40px;padding:13px 26px 11px}
 nav .play:hover{text-decoration:none;background:#fff}
 .poem{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#film{position:fixed;inset:0;z-index:5;background:#000}
-#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#film button{position:absolute;z-index:1;left:clamp(20px,3.4vw,56px);top:18px;padding:10px 20px 8px;border-radius:30px;background:rgba(20,10,12,.8)}
+/* the film takes the place of the poem and uses all the screen there is */
+#th{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:5;pointer-events:none}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
+#reel{position:absolute}#reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#shield{position:absolute;inset:0;touch-action:pan-y}.close #shield{cursor:grab;touch-action:none}
+.film #ink{visibility:hidden}
+.film #stage{opacity:1;visibility:visible;pointer-events:auto}.film header,.film .hero nav{visibility:hidden}
+.film:not(.going) #shield{pointer-events:none}
+.bar{pointer-events:auto}.idle .bar{opacity:0;pointer-events:none}.idle #shield{cursor:none}
+.film .bar{background:linear-gradient(transparent,rgba(0,0,0,.72));height:110px;padding-top:26px}
+#seek{flex:1;min-width:0}.bar .only{display:none}.film .bar .only{display:grid}
+#view{width:auto;padding:0 6px}
+body.drive .bar>:not(#shut):not(#full):not(#pp):not(.name){visibility:hidden}body.drive.film #pp,body.drive.film .name{visibility:hidden}body.drive.film .bar{background:none;pointer-events:none}body.drive.film .bar button{pointer-events:auto}body.drive #stage{bottom:84px}
+.max{overflow:hidden}.max #th{position:fixed;height:100%;z-index:20}
+.turn #th{left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+/* the player, always at the foot of the window */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;height:84px;display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);padding:0 clamp(18px,3.4vw,56px);padding-bottom:env(safe-area-inset-bottom);transition:background .4s,opacity .5s}
+.bar.solid{background:rgba(12,5,7,.95)}
+.bar button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.bar svg{width:23px;height:23px;fill:currentColor}
+.bar #pp{width:54px;height:54px;border-radius:50%;background:#f4eaea;color:#121315}.bar #pp:hover{background:#fff}
+.bar .name{flex:none;font-size:16px}
+.time{flex:none;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vol{flex:none;display:flex;align-items:center;gap:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:30px;margin:0;background:none;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#f4eaea var(--p),rgba(255,255,255,.28) var(--p))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#f4eaea var(--p),rgba(255,255,255,.28) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#f4eaea}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#f4eaea}
+#vol{width:84px}
+@media (max-width:900px),(pointer:coarse){#vol,.bar .name{display:none}}
+@media (max-width:700px){.time b{display:none}.bar{height:76px;gap:10px}.bar #mute{display:none}}
+.time b{font-weight:400}
+.read{max-width:43em;margin:0 auto;padding:clamp(70px,13vh,140px) 22px 120px;font-size:19px;line-height:1.62;color:#e9dcdc}
+.read h2{margin:2.6em 0 .6em;font-size:30px;line-height:1.2;font-weight:800;color:#fff}.read h2:first-child{margin-top:0}
+.read p{margin:0 0 1.05em}.read .end{margin-top:3em;font-size:17px}
+.verse{margin:2.6em 0;padding:0}.verse p{margin:0 0 .5em}
+.verse .d{font-weight:800;font-size:clamp(25px,4.6vw,38px);line-height:1.4;background:linear-gradient(90deg,#ff6b62,#ffb3ad 45%,#6fd8c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.verse .l{font-size:22px;line-height:1.45;color:#fff}.verse .e{color:#b9a5a7}
 .flat #ink{display:none}
-.flat .poem{width:auto;height:auto;clip-path:none;inset:80px 5vw 100px;display:grid;place-content:center;font-weight:800;font-size:min(8vw,9vh);line-height:1.15;background:url(img/hands.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.flat .poem{width:auto;height:auto;clip-path:none;inset:80px 5vw 170px;display:grid;place-content:center;font-weight:800;font-size:min(8vw,9vh);line-height:1.15;background:url(img/hands.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
 .flat .poem p:not(.k){display:none}.poem p{margin:0}
 @media (max-width:700px){nav{align-items:flex-start}h1{width:100%}}
 </style>
 </head>
 <body>
+<div class="hero">
 <canvas id="ink" aria-hidden="true"></canvas>
 <header><a href="../#soundart">Abhinav K Jayan</a><a href="../escalator/">Escalator is Still, Moving</a></header>
-<main>
 <div class="poem">
 <p class="k" lang="lt-Deva">स्वेतिमै</p><p lang="lt">SVETIMAI</p>
 <p lang="ml-Deva">इविडेयुम् ओरु वीड्<br>कडल् अक्करे ओरु नाड्<br>दूरत्तु निन्नु नोक्कुम्बोळ्<br>ओर्मकळिल् कण्ड चिरि</p><p lang="lt">NAMAI IR ŠIČIA<br>MIESTE UŽ JŪROS<br>KAI ŽIŪRIU IŠ TOLO<br>MATAU ŠYPSENĄ IŠ ATMINTIES</p>
@@ -55,18 +92,97 @@ nav .play:hover{text-decoration:none;background:#fff}
 <p lang="sa">तव वायुः मम वायुः<br>तव अग्निः मम अग्निः<br>एकं हृदयम् एकं जीवनम्<br>भिन्नः केवलं ध्वनिः</p><p lang="lt">TAVO ORAS, MANO ORAS<br>TAVO UGNIS, MANO UGNIS<br>VIENA ŠIRDIS, VIENAS GYVENIMAS<br>ATSKIRTI TIK GARSŲ</p>
 <p lang="lt-Deva">सेसे, तवो शीप्सेनोय्<br>मानो नमै<br>कोदेल् तवो आकीस्<br>झ़्यूरी ई मने स्वेतिमै</p><p lang="lt">SESE, TAVO ŠYPSENOJ<br>MANO NAMAI<br>KODĖL TAVO AKYS<br>ŽIŪRI Į MANE SVETIMAI</p>
 </div>
-<nav aria-label="Svetimai"><h1>Svetimai, 2026</h1><div><button class="play" type="button">Watch the film</button><a href="Svetimai_Report_Abhinav_K_Jayan.pdf" target="_blank" rel="noopener">Read the report</a><button id="pause" type="button">Pause</button></div></nav>
+<nav aria-label="Svetimai"><h1>Svetimai, 2026</h1><div><button class="play" type="button">Watch the film</button><a href="#read">Read</a><button id="pause" type="button">Pause</button></div></nav>
+<div id="th"><div id="stage"><div id="reel"><div id="yt"></div></div><div id="shield"></div></div>
+<div class="bar" role="group" aria-label="Film player"><button id="pp" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Svetimai</span><input id="seek" type="range" min="0" max="1066" step="1" value="0" aria-label="Position in the film"><span class="time"><span id="now">0:00</span><b> / <span id="dur">17:46</span></b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="view" class="only" type="button">Close up</button><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button><button id="shut" class="only" type="button" aria-label="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6l6-6L19.4 6l-6 6 6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div></div>
+</div>
+<main>
+<article class="read" id="read">
+<h2>The idea</h2>
+<p>The more I travel, the more I find people both more unique and more similar than I expected. Their faces are different, but the laughter is the same. Their languages are different, yet the word for mother is almost the same. In Vilnius I kept noticing this. I saw a family sitting close together, and someone taking extra care for another person, and it felt like home. But I also felt how people here often see me as foreign first.</p>
+<p><i>Svetimai</i> comes from that feeling. In Lithuanian it means “like a stranger”, and it is the last word of the poem in the film.</p>
+<h2>What happens in the film</h2>
+<p>I sit with a Lithuanian woman and we translate a poem I wrote, word by word. She thinks the poem is in Sanskrit. It is in four languages, Malayalam, Hindi, Sanskrit and then Lithuanian, and all of it is in Devanagari, the script I write most fluently. She cannot read the script, so she does not know that the last couplet is already in her own language. She understands it only when she hears it.</p>
+<p>It is not only about me reading the poem out for her. We are both learning each other’s language, one word at a time, and each of us holds on to the bits we can connect to our own lives. The languages slowly converge until the poem becomes Lithuanian.</p>
+<h2>The poem</h2>
+<p>Each couplet is given here as I wrote it, then in the Lithuanian we arrived at, then in English.</p>
+<div class="verse"><p class="d" lang="ml-Deva">इविडेयुम् ओरु वीड्, कडल् अक्करे ओरु नाड्।<br>दूरत्तु निन्नु नोक्कुम्बोळ्, ओर्मकळिल् कण्ड चिरि॥</p><p class="l" lang="lt">Namai ir šičia, mieste už jūros.<br>Kai žiūriu iš tolo, matau šypseną iš atminties.</p><p class="e">Here too, a home. Across the sea, a land.<br>Looking from afar, the smile I saw in memories.</p></div>
+<div class="verse"><p class="d" lang="hi">दो आँखों में एक ही सपना, एक ही नया दिन।<br>दो रंगों में हैं बँटे, पर काग़ज़ क्या जाने गिन॥</p><p class="l" lang="lt">Dvi akys, viena svajonė, vienas rytojus.<br>Tačiau atskirtos spalvų. Ar popierius žinotų, kaip jas skaičiuoti?</p><p class="e">Two eyes, one dream, one new day.<br>Divided by two colours, but how would the paper know to count?</p></div>
+<div class="verse"><p class="d" lang="sa">तव वायुः मम वायुः, तव अग्निः मम अग्निः।<br>एकं हृदयम् एकं जीवनम्, भिन्नः केवलं ध्वनिः॥</p><p class="l" lang="lt">Tavo oras, mano oras, tavo ugnis, mano ugnis.<br>Viena širdis, vienas gyvenimas, atskirti tik garsų.</p><p class="e">Your air is my air, your fire is my fire.<br>One heart, one life, only the sound differs.</p></div>
+<div class="verse"><p class="d" lang="lt-Deva">सेसे, तवो शीप्सेनोय् मानो नमै।<br>कोदेल् तवो आकीस् झ़्यूरी ई मने स्वेतिमै?</p><p class="l" lang="lt">Sese, tavo šypsenoj mano namai.<br>Kodėl tavo akys žiūri į mane svetimai?</p><p class="e">Sister, in your smile, my home.<br>Why do your eyes look at me like a stranger’s?</p></div>
+<h2>How meaning emerges</h2>
+<p>A sound means almost nothing on its own, but with every word and every bit of context, it slowly grows into something. The last lines were in her own language all along, and the moment she heard them, she knew. However unfamiliar a script looks, you recognise your own language the instant you hear it spoken right. It is the same reason we notice an accent so fast, even in a language we share.</p>
+<p>I believe sound does not carry meaning by itself. Our minds create it, often in the moment we recognise something we already share. Here the similarities emerge along with the meaning. So does the realisation that our differences are only in our outer appearance. What we share was hidden behind the script, and the sound revealed it.</p>
+<p>Our languages are closer than they look too. <i>Agni</i> in Sanskrit and <i>ugnis</i> in Lithuanian both mean fire, and <i>svasṛ</i> and <i>sesuo</i> both mean sister. Žaneta Markevičienė’s paper compares words shared by Lithuanian, Hindi and Sanskrit, and she finds that everyday Hindi is sometimes even closer to Lithuanian than Sanskrit is. One of her examples is the word for you, which is <i>tu</i> in Lithuanian, <i>tū</i> in Hindi and <i>tvám</i> in Sanskrit.</p>
+<h2>The screens</h2>
+<p>The film is three images side by side. The two outer screens look down at the table, where we write and translate on paper. The middle screen is more abstract, with hands, shadows and pages. The film is 17 minutes and 46 seconds long, with four-channel sound.</p>
+<h2>Recording and composing</h2>
+<p>I recorded our conversations during the translation with two lavalier mics, and a boom mic pointed at the table to capture the sounds of the paper and pen.</p>
+<p>I then granulated our voices and processed them into an acoustic pad in which the words are only faintly legible. The phrases and their final translations, read by her, are heard clearly only once. Apart from that, the film rests on a bed of ambient music, with melodic accents in the places where the phrases appear.</p>
+<p>The underlying pads use tanpura from India, and organs and electronic pad textures from Lithuania. The melodies use the scale of Bhimpalasi, but they do not follow it as a raga. I chose it because I felt it would evoke a longing, happy confusion.</p>
+<p>In the four-channel setup, the panning lets these elements merge and collide into each other in the space, until the information reaches the heart of the other person.</p>
+<h2>Exhibition</h2>
+<p><i>Svetimai</i> was shown in Stereoscopus, the ReSound art installation collection, at Galerija Arka in Vilnius, from 17 to 19 December 2026. I made it at LMTA Vilnius during the ReSound masters, which is run with IADT Dublin and Universidade Lusófona Lisbon.</p>
+<p>You can take it simply as two people at a table, or go deeper into the languages and roots underneath. Our differences make us interesting. The similarities we don’t notice might be what brings us together.</p>
+<h2>Bibliography</h2>
+<p>Markevičienė, Ž. (2002). “Common Lexical Items in Lithuanian, Hindi and Sanskrit”. <i>Kalbotyra</i>, 51(1), 99–114. <a href="https://www.journals.vu.lt/kalbotyra/article/view/23384">journals.vu.lt</a></p>
+<p class="end"><a href="Svetimai_Report_Abhinav_K_Jayan.pdf" target="_blank" rel="noopener">Download this text as a PDF</a></p>
+</article>
 </main>
 <script>
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pause = document.getElementById('pause'), play = document.querySelector('.play'); let run = !still;
 const set = v => { run = v; pause.textContent = v ? 'Pause' : 'Move'; }; pause.onclick = () => set(!run); set(run);
-play.onclick = () => { const b = document.createElement('div'), c = document.createElement('button'), f = document.createElement('iframe'), was = run; b.id = 'film'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Svetimai, the film'); c.type = 'button'; c.textContent = 'Close'; f.src = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview'; f.title = 'Svetimai, the full film'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; b.append(c, f); document.body.append(b); run = false; c.focus(); const end = () => { b.remove(); run = was; removeEventListener('keydown', esc); play.focus(); }, esc = e => e.key === 'Escape' && end(); c.onclick = end; addEventListener('keydown', esc); };
+/* ---------- the film ---------- */
+const $ = i => document.getElementById(i), B = document.body, pp = $('pp'), seek = $('seek'), stage = $('stage'), reel = $('reel'), shield = $('shield'), coarse = matchMedia('(pointer: coarse)').matches;
+const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 16/3;   // three 16:9 screens side by side
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0');
+let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, pan = .5, to = .5, failed = false, hush = 0;
+/* read the screen and give the film all of it: the whole width, or the full height with the sides a drag away */
+const lay = () => { const turned = (max || fsOn()) && coarse && innerHeight > innerWidth && B.classList.contains('film'); B.classList.toggle('turn', turned); B.classList.toggle('max', max || turned); const w = stage.clientWidth, h = stage.clientHeight; let fw = Math.min(w, h*WIDE), fh = fw/WIDE; if (close && !failed){ fh = h; fw = h*WIDE; if (fw < w){ fw = w; fh = w/WIDE; } } if (failed){ fw = w; fh = h; } Object.assign(reel.style, { width:fw + 'px', height:fh + 'px', top:(h - fh)/2 + 'px', left:(w - fw)*pan + 'px' }); };
+const glide = () => { if (Math.abs(to - pan) > .0004){ pan += (to - pan)*.09; lay(); } if (B.classList.contains('film')) requestAnimationFrame(glide); };
+const on = () => state === 1 || state === 3;
+const sync = () => { pp.setAttribute('aria-label', on() ? 'Pause the film' : 'Play the film'); pp.firstElementChild.innerHTML = on() ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; };
+const wake = () => { B.classList.remove('idle'); clearTimeout(hush); hush = setTimeout(() => { if (state === 1 && B.classList.contains('film') && scrollY < 60 && !document.querySelector('.bar :focus-visible')) B.classList.add('idle'); }, 2800); };
+['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach(e => addEventListener(e, wake, { passive:true }));
+const setLevel = q => { if (ready){ q ? yt.unMute() : yt.mute(); yt.setVolume(Math.round(q*100)); } };
+/* volume and full screen */
+const ICON = { on:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none"/>', off:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/>' };
+const vol = { v:.85, m:false }, level = () => { const q = vol.m ? 0 : vol.v; setLevel(q); $('vol').value = q*100; $('vol').style.setProperty('--p', q*100 + '%'); $('mute').firstElementChild.innerHTML = q ? ICON.on : ICON.off; $('mute').setAttribute('aria-label', q ? 'Mute' : 'Unmute'); };
+$('vol').oninput = e => { vol.v = e.target.value/100; vol.m = false; level(); }; $('mute').onclick = () => { vol.m = vol.v ? !vol.m : false; vol.v = vol.v || .85; level(); };
+const root = document.documentElement, fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement), fsAsk = root.requestFullscreen || root.webkitRequestFullscreen, fsEnd = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+
+/* if YouTube can't show it, the copy on Drive plays in the same place */
+const fall = () => { if (failed) return; failed = true; ready = false; B.classList.add('drive'); if (want) drive(); };
+const drive = () => { reel.innerHTML = ''; const f = document.createElement('iframe'); f.src = DRIVE; f.title = 'Svetimai, the full film'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; reel.append(f); lay(); };
+window.onYouTubeIframeAPIReady = () => { yt = new YT.Player('yt', { videoId:FILM, host:'https://www.youtube-nocookie.com', width:'100%', height:'100%', playerVars:{ controls:0, disablekb:1, rel:0, fs:0, playsinline:1, iv_load_policy:3, origin:location.origin }, events:{
+  onReady:() => { ready = true; level(); if (want) yt.playVideo(); }, onError:fall,
+  onStateChange:e => { state = e.data; if (state === 1){ B.classList.add('going'); const d = yt.getDuration(); if (d){ seek.max = Math.floor(d); $('dur').textContent = fmt(d); } wake(); } if (state === 0) shut(); if (state === 2) B.classList.remove('idle'); sync(); } } }); };
+addEventListener('load', () => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = fall; document.head.append(s); });
+const go = big => { B.classList.add('film'); want = true; if (scrollY > 40) scrollTo({ top:0 }); if (failed) drive(); else if (ready) yt.playVideo(); if (big) full(true); lay(); requestAnimationFrame(glide); wake(); };
+const shut = () => { want = false; if (ready) yt.pauseVideo(); if (failed) reel.innerHTML = ''; if (fsOn()) fsEnd(); max = false; state = 2; B.classList.remove('film', 'going', 'idle', 'turn', 'max'); sync(); play.focus({ preventScroll:true }); };
+/* full screen, and on phones the long side of the screen */
+const full = v => { if (v && fsAsk){ Promise.resolve(fsAsk.call(root, { navigationUI:'hide' })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => { max = true; lay(); }); } else if (v) max = true; else { max = false; if (fsOn()) fsEnd(); } lay(); };
+['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, () => { $('full').setAttribute('aria-label', fsOn() ? 'Leave full screen' : 'Full screen'); if (!fsOn()){ try { screen.orientation.unlock(); } catch (x){} } setTimeout(lay, 60); }));
+$('full').onclick = () => { const v = !(fsOn() || max); if (v && !B.classList.contains('film')) return go(true); full(v); };
+play.onclick = () => go(coarse && Math.min(innerWidth, innerHeight) < 600);
+pp.onclick = () => { if (!B.classList.contains('film')) return play.onclick(); if (ready) on() ? yt.pauseVideo() : yt.playVideo(); };
+$('shut').onclick = shut; $('view').onclick = () => { close = !close; to = pan = .5; B.classList.toggle('close', close); $('view').textContent = close ? 'Whole film' : 'Close up'; lay(); };
+seek.oninput = () => { dragging = true; seek.style.setProperty('--p', seek.value/seek.max*100 + '%'); $('now').textContent = fmt(+seek.value); if (ready) yt.seekTo(+seek.value, false); }; seek.onchange = () => { dragging = false; if (ready) yt.seekTo(+seek.value, true); };
+setInterval(() => { if (!ready || dragging || !yt.getCurrentTime || !want) return; const t = yt.getCurrentTime() || 0; seek.value = t; seek.style.setProperty('--p', t/seek.max*100 + '%'); seek.setAttribute('aria-valuetext', fmt(t)); $('now').textContent = fmt(t); }, 250);
+let g = null; const along = e => B.classList.contains('turn') ? e.clientY : e.clientX;
+shield.onpointerdown = e => { shield.setPointerCapture(e.pointerId); g = { x:along(e), p:to, moved:false }; };
+shield.onpointermove = e => { if (!g) return; const d = along(e) - g.x; if (Math.abs(d) > 6) g.moved = true; const spare = reel.offsetWidth - stage.clientWidth; if (close && spare > 0) to = Math.max(0, Math.min(1, g.p - d/spare)); };
+shield.onpointerup = e => { const wasIdle = B.classList.contains('idle'); if (g && !g.moved && !(coarse && wasIdle)) pp.click(); g = null; }; shield.onpointercancel = () => g = null;
+addEventListener('keydown', e => { if (!B.classList.contains('film') || e.target.closest('button,input,a')) return; if (e.key === ' '){ e.preventDefault(); pp.click(); } if (e.key === 'f') full(!(fsOn() || max)); if (e.key === 'Escape' && !fsOn()) shut(); });
+addEventListener('resize', lay); lay(); level(); sync();
+new IntersectionObserver(e => document.querySelector('.bar').classList.toggle('solid', e[0].intersectionRatio < .98), { threshold:[0, .5, .98] }).observe(document.querySelector('.hero'));
+let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe(document.querySelector('.hero'));
 
 /* Every page of the poem becomes a distance field, so one script can grow into the other as ink does */
 const pages = [...document.querySelectorAll('.poem p')].map(p => ({ dev: p.lang !== 'lt', lines: p.innerHTML.split('<br>') }));
 const PIC = [0, 0, 1, 1, 2, 2, 3, 3, 0, 0], cv = document.getElementById('ink'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
 if (!gl || !gl.getExtension('OES_texture_float_linear')) document.body.classList.add('flat'); else {
-const W = () => innerWidth, H = () => innerHeight, RANGE = 16;
+const W = () => cv.clientWidth, H = () => cv.clientHeight, RANGE = 16;
 const worker = new Worker(URL.createObjectURL(new Blob([`
 const INF = 1e20;
 function edt1(f, d, v, z, n){ let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF; for (let q = 1; q < n; q++){ let s; do { const r = v[k]; s = (f[q] - f[r] + q*q - r*r)/(2*(q - r)); } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k+1] = INF; } k = 0; for (let q = 0; q < n; q++){ while (z[k+1] < q) k++; const r = v[k]; d[q] = f[r] + (q - r)*(q - r); } }
@@ -76,7 +192,7 @@ const tex = [], pics = []; let gen = 0, wideOf = 0;
 /* set the lines as one block: each line is stretched towards the full width, as on the poster */
 function draw(i){
   const p = pages[i], s = Math.min(1500, W()*Math.min(devicePixelRatio || 1, 2))/W(), w = Math.round(W()*s), h = Math.round(H()*s), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently:true });
-  x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; const f = z => `800 ${z}px Anek`, one = p.lines.length === 1, bw = p.dev || one || !wideOf ? w*(W() < 700 ? .9 : one ? .86 : .88) : Math.min(w*.9, wideOf*w*1.1), top = h*.1, room = h*(W() < 700 ? .66 : .76);
+  x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; const f = z => `800 ${z}px Anek`, one = p.lines.length === 1, bw = p.dev || one || !wideOf ? w*(W() < 700 ? .9 : one ? .86 : .88) : Math.min(w*.9, wideOf*w*1.1), top = h*.1, room = h*(W() < 700 ? .58 : .69);
   x.font = f(100); let m = p.lines.map(t => { const q = x.measureText(t); return { t, l:q.actualBoundingBoxLeft, wd:q.actualBoundingBoxLeft + q.actualBoundingBoxRight, u:q.actualBoundingBoxAscent, d:q.actualBoundingBoxDescent }; });
   let z = m.map(q => bw/q.wd*100); const lo = Math.min(...z); z = z.map(v => Math.min(v, lo*2.1)); const gap = h*(p.dev ? .008 : .022), tall = () => m.reduce((a, q, k) => a + (q.u + q.d)*z[k]/100, 0) + gap*(m.length - 1); const over = tall()/room; if (over > 1) z = z.map(v => v/over);
   let y = top + (room - tall())/2; const wide = Math.max(...m.map((q, k) => q.wd*z[k]/100)), left = (w - wide)/2; wideOf = p.dev ? wide/w : 0;
@@ -104,8 +220,8 @@ void main(){
 const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; }, P = gl.createProgram();
 gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p*2. - 1., 0, 1); }')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P);
 const u = Object.fromEntries(['R','K','T','S','F','Z','A','B','P','Q'].map(n => [n, gl.getUniformLocation(P, n)])); ['A','B','P','Q'].forEach((n, i) => gl.uniform1i(u[n], i));
-const size = () => { const q = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W()*q); cv.height = Math.round(H()*q); gl.viewport(0, 0, cv.width, cv.height); }; let rz;
-addEventListener('resize', () => { size(); clearTimeout(rz); rz = setTimeout(() => { gen++; draw(0); }, 220); }); size();
+let ow = 0, oh = 0; const size = () => { ow = W(); oh = H(); const q = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W()*q); cv.height = Math.round(H()*q); gl.viewport(0, 0, cv.width, cv.height); }; let rz;
+addEventListener('resize', () => { if (W() === ow && H() === oh) return; size(); clearTimeout(rz); rz = setTimeout(() => { gen++; draw(0); }, 220); }); size();
 const load = n => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'img/' + n + '.jpg'; });
 Promise.all([Promise.all(['hands','pages','table','writing'].map(load)), document.fonts.load('800 60px Anek', 'स्वे'), document.fonts.load('800 60px Anek', 'SŠ')]).then(([im]) => { im.forEach((i, k) => { const t = pics[k] = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); }); draw(0); requestAnimationFrame(t => { last = t; loop(t); }); });
 /* hold a page, then let it turn into the next one */
@@ -113,7 +229,7 @@ const HOLD = 4.6, TURN = 4.4; let last = 0, t = 0, i = 0, fade = 0, zoom = 0; wi
 const ease = x => x*x*x*(x*(x*6 - 15) + 10);
 function loop(now){
   const dt = Math.min(.05, (now - last)/1000); last = now; const n = (i + 1) % pages.length;
-  if (tex[i]){ fade = Math.min(1, fade + dt/2.4); if (run){ zoom += dt; const ready = tex[n]; if (ready || t < HOLD) t += dt; if (t >= HOLD + TURN){ t = 0; i = n; } } else if (still) t = Math.min(t, 0);
+  if (tex[i] && seen && !document.body.classList.contains('film')){ fade = Math.min(1, fade + dt/2.4); if (run){ zoom += dt; const ready = tex[n]; if (ready || t < HOLD) t += dt; if (t >= HOLD + TURN){ t = 0; i = n; } } else if (still) t = Math.min(t, 0);
     const a = tex[i], b = tex[(i + 1) % pages.length] || a, j = (i + 1) % pages.length; [a, b, pics[PIC[i]], pics[PIC[j]]].forEach((x, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, x); });
     gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.K, ease(Math.max(0, (t - HOLD)/TURN))); gl.uniform1f(u.T, .05 + .05*Math.sin(zoom*.06)); gl.uniform1f(u.S, Math.max(6, Math.min(1500, W()*Math.min(devicePixelRatio || 1, 2))*.0105)); gl.uniform1f(u.F, ease(fade)); gl.uniform1f(u.Z, 1500/Math.max(cv.width, 1500)); gl.drawArrays(gl.TRIANGLES, 0, 3); window.__ok = tex.filter(Boolean).length === pages.length; }
   requestAnimationFrame(loop);

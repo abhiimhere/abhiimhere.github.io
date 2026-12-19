@@ -18,52 +18,178 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:#0c0d0f;color:#fff;font:400 17px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0c0d0f;color:#fff;font:400 17px/1.45 Archivo,system-ui,sans-serif}
 a,button{color:inherit;font:inherit}
 a{text-decoration-thickness:1px;text-underline-offset:5px}
+button{background:none;border:0;padding:8px 0;cursor:pointer}
 :focus-visible{outline:2px solid #fff;outline-offset:5px}
-/* photographs: nothing moves but a very slow drift towards the still point */
-.pics{position:fixed;inset:0;overflow:hidden}
-.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 4s ease-in-out;animation:drift 70s ease-in-out infinite alternate;will-change:opacity,transform}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+#ride{position:absolute;inset:0;width:100%;height:100%}
+.gl .pics{display:none}
+.pics{position:absolute;inset:0;overflow:hidden}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 4s ease-in-out;animation:drift 24s ease-in-out infinite alternate;will-change:opacity,transform}
 .pics img.on{opacity:1}
-@keyframes drift{to{transform:scale(1.14)}}
-.pics::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(8,9,11,.78)),linear-gradient(rgba(8,9,11,.35),transparent 22%)}
+@keyframes drift{to{transform:scale(1.25)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 42%,rgba(8,9,11,.82)),linear-gradient(rgba(8,9,11,.35),transparent 22%)}
 .paused .pics img{animation-play-state:paused}
-header,main{position:fixed;left:0;right:0;padding:0 clamp(20px,3.4vw,56px)}
-header{top:clamp(18px,3vh,32px);display:flex;justify-content:space-between;gap:20px;font-size:15px;z-index:2}
+header,.ttl{position:absolute;left:0;right:0;padding:0 clamp(20px,3.4vw,56px);z-index:2;display:flex;justify-content:space-between;gap:20px}
+header{top:clamp(18px,3vh,32px);font-size:15px}
 header a{text-decoration:none}header a:hover{text-decoration:underline}
-main{bottom:clamp(22px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:26px 50px}
+.ttl{bottom:calc(84px + clamp(12px,3vh,36px));align-items:flex-end;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(44px,8.4vw,150px);line-height:.94;letter-spacing:-.025em}
 h1 span{display:block;white-space:nowrap}h1 i{font-style:normal}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px;padding-bottom:.5em}
-button{background:none;border:0;padding:8px 0;cursor:pointer}
-nav button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-nav .play{background:#fff;color:#121315;border-radius:40px;padding:14px 26px;font-weight:500}
-nav .play:hover{text-decoration:none;background:#e6e7e8}
-#player{width:min(440px,calc(100vw - 40px));height:150px;border:0;border-radius:14px;background:#1e1f1e}
-dialog{max-width:36em;border:0;border-radius:4px;padding:30px 34px;background:#f2f3f4;color:#1b1c1f}
-dialog::backdrop{background:rgba(8,9,11,.6)}
-dialog p{margin:0 0 14px}
-@media (max-width:700px){main{flex-direction:column;align-items:flex-start}h1{font-size:14.2vw}}
-@media (prefers-reduced-motion:reduce){.pics img{animation:none;transition-duration:.01s}}
+.ttl nav{display:flex;gap:28px;align-items:center;padding-bottom:.4em}
+.ttl nav button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+/* the player, always at the foot of the window */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;height:84px;display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);padding:0 clamp(18px,3.4vw,56px);padding-bottom:env(safe-area-inset-bottom);transition:background .4s,opacity .5s}
+.bar.solid{background:rgba(12,13,15,.95)}
+.bar button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.bar svg{width:23px;height:23px;fill:currentColor}
+.bar #pp{width:54px;height:54px;border-radius:50%;background:#fff;color:#121315}.bar #pp:hover{background:#fff}
+.bar .name{flex:none;font-size:16px}
+.time{flex:none;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vol{flex:none;display:flex;align-items:center;gap:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:30px;margin:0;background:none;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.28) var(--p))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.28) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#fff}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fff}
+#vol{width:84px}
+@media (max-width:900px),(pointer:coarse){#vol,.bar .name{display:none}}
+@media (max-width:700px){.time b{display:none}.bar{height:76px;gap:10px}.bar #mute{display:none}}
+.time b{font-weight:400}
+#wave{flex:1;min-width:0;height:50px;cursor:pointer;touch-action:none}
+.read{max-width:42em;margin:0 auto;padding:clamp(80px,14vh,150px) 22px 130px;font-size:18.5px;line-height:1.62;color:#d9dbdf}
+.read h2{margin:2.5em 0 .55em;font-size:32px;line-height:1.1;font-weight:500;font-stretch:80%;letter-spacing:-.01em;color:#fff}.read h2:first-child{margin-top:0}
+.read p{margin:0 0 1.05em}.read .sm{font-size:15.5px;line-height:1.5;color:#a9adb5}.read .sm p{margin:0 0 .5em}
+@media (max-width:700px){h1{font-size:14.2vw}}
+@media (prefers-reduced-motion:reduce){.pics img{animation:none;transition-duration:.01s}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="hero">
 <div class="pics" aria-hidden="true"><img src="img/both.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%" class=on><img src="img/pattern.jpg" alt="" style="transform-origin:100% 0%;object-position:100% 0%"><img src="img/station-long.jpg" alt="" style="transform-origin:77% 49%;object-position:77% 49%"><img src="img/signal.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img src="img/bells.jpg" alt="" style="transform-origin:48% 45%;object-position:48% 45%"></div>
+<canvas id="ride" aria-hidden="true"></canvas>
 <header><a href="../#soundart">Abhinav K Jayan</a><a href="../svetimai/">Svetimai</a></header>
+<div class="ttl"><h1 aria-label="Escalator is Still, Moving"><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">E</i><i style="font-stretch:110%;font-weight:350">s</i><i style="font-stretch:96%;font-weight:410">c</i><i style="font-stretch:84%;font-weight:470">a</i><i style="font-stretch:74%;font-weight:530">l</i><i style="font-stretch:66%;font-weight:590">a</i><i style="font-stretch:66%;font-weight:590">t</i><i style="font-stretch:74%;font-weight:530">o</i><i style="font-stretch:84%;font-weight:470">r</i><i style="font-stretch:96%;font-weight:410">&nbsp;</i><i style="font-stretch:110%;font-weight:350">i</i><i style="font-stretch:125%;font-weight:290">s</i></span><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">S</i><i style="font-stretch:111%;font-weight:345">t</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:87%;font-weight:455">l</i><i style="font-stretch:77%;font-weight:510">l</i><i style="font-stretch:69%;font-weight:565">,</i><i style="font-stretch:64%;font-weight:620">&nbsp;</i><i style="font-stretch:69%;font-weight:565">M</i><i style="font-stretch:77%;font-weight:510">o</i><i style="font-stretch:87%;font-weight:455">v</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:111%;font-weight:345">n</i><i style="font-stretch:125%;font-weight:290">g</i></span></h1><nav aria-label="Escalator is Still, Moving"><a href="#read">Read</a><button id="pause" type="button">Pause motion</button></nav></div>
+</div>
+<div class="bar" role="group" aria-label="Player"><button id="pp" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Escalator is Still, Moving</span><canvas id="wave" role="slider" tabindex="0" aria-label="Position in the piece" aria-valuemin="0" aria-valuemax="390" aria-valuenow="0"></canvas><span class="time"><span id="now">0:00</span><b> / 6:30</b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button></div>
+<audio id="a" src="escalator-is-still-moving.mp3" preload="metadata"></audio>
 <main>
-<h1 aria-label="Escalator is Still, Moving"><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">E</i><i style="font-stretch:110%;font-weight:350">s</i><i style="font-stretch:96%;font-weight:410">c</i><i style="font-stretch:84%;font-weight:470">a</i><i style="font-stretch:74%;font-weight:530">l</i><i style="font-stretch:66%;font-weight:590">a</i><i style="font-stretch:66%;font-weight:590">t</i><i style="font-stretch:74%;font-weight:530">o</i><i style="font-stretch:84%;font-weight:470">r</i><i style="font-stretch:96%;font-weight:410">&nbsp;</i><i style="font-stretch:110%;font-weight:350">i</i><i style="font-stretch:125%;font-weight:290">s</i></span><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">S</i><i style="font-stretch:111%;font-weight:345">t</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:87%;font-weight:455">l</i><i style="font-stretch:77%;font-weight:510">l</i><i style="font-stretch:69%;font-weight:565">,</i><i style="font-stretch:64%;font-weight:620">&nbsp;</i><i style="font-stretch:69%;font-weight:565">M</i><i style="font-stretch:77%;font-weight:510">o</i><i style="font-stretch:87%;font-weight:455">v</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:111%;font-weight:345">n</i><i style="font-stretch:125%;font-weight:290">g</i></span></h1>
-<nav aria-label="Escalator is Still, Moving"><button class="play" type="button">Listen</button><a href="Escalator_is_Still_Moving_Report_Abhinav_K_Jayan.pdf" target="_blank" rel="noopener">Read the report</a><button id="credits" type="button">Photo credits</button><button id="pause" type="button">Pause</button></nav>
+<article class="read" id="read">
+<h2>The idea</h2>
+<p>This piece is an allegory of one life. It started from a poem I learned in my childhood, the “seven ages” speech in Shakespeare’s <i>As You Like It</i>. Shakespeare divides a life into seven parts. I wanted to hear it as one continuous movement, so I chose an escalator. When we look at a very long escalator, we cannot be sure if it is going up or down, and its centre looks still. We can only be sure that it is moving, and that is why we are alive.</p>
+<h2>The poem</h2>
+<p>In the poem, Jaques compares the world to a stage where each person plays seven parts. They are the infant, the schoolboy, the lover, the soldier, the judge, the old man and finally a second childhood. It ends with “sans teeth, sans eyes, sans taste, sans everything”.</p>
+<p>My piece meets the poem in a few places. Both put a whole life into one short work. In both, life moves forward whether we want it or not, and the body becomes weaker towards the end. Shakespeare also describes many of the ages through sound. The infant cries, the schoolboy whines, the lover sighs, and the old man’s voice becomes thin and whistles. I also tell a life through what we can hear.</p>
+<p>It moves away from the poem in three places. Shakespeare gives each age its own part, but I do not feel life changing so clearly from one to the next. What I remember are the events, so the trains mark my piece and not the ages. In the poem we are actors on a stage, but on an escalator we are carried, and we choose only what we notice on the way. The poem also ends with losing everything. My piece ends with the bells, where people are still looking for meaning.</p>
+<h2>The symbols</h2>
+<p>The escalator is the main metaphor and stands for our everyday life, a step a day. The passing trains are the major events. I am from India, and I remember the phases of my life by the trains I was on, at 6, 14, 18, 22 and now. From the middle of life a beep enters, which stands for illness. The escalators come closer and closer until then, and fade as our responsibilities reduce. The church bells stand for the spiritual, when people look for more meaning in the life they have lived and try to look beyond it. These are my meanings. Listeners may find their own, because I believe meaning is created in the mind and not in the sound.</p>
+<h2>Recording and composing</h2>
+<p>All the sounds are from Lithuania, recorded on a Tascam DR-40X. The escalators are from the Akropolis shopping centre, Vilnius railway station (Geležinkelio stotis), the airport and other large shopping centres, early in the morning or at night when they were quiet.</p>
+<p>The trains are from Vilnius railway station and from quiet roads and tunnels near the railway tracks, where I could get closer to them.</p>
+<p>The beep is from near a door in a tunnel at Vilnius railway station. It already had a natural reverb, and I added more reverb and echoes to give it rhythm.</p>
+<p>The bells are from St Francis Xavier Church in Kaunas and from churches in Vilnius, layered together. They were inspired by a film Jonas showed us about Lithuania’s church bells marking its independence.</p>
+<h2>Artistic thinking</h2>
+<p>Palle Dahlstedt’s <i>Gummi</i> is made from balloon sounds. It showed me that after some time we stop hearing the object and start finding meaning in its patterns. This is how I want the escalator to be heard.</p>
+<p>After making the piece I listened to Barry Truax’s <i>Pendlerdrøm</i>, and I could relate many of its sounds to my own work. It is also set around a train station, where everyday sounds slowly turn into a dream. In my piece they turn into a life.</p>
+<p>Many artists have worked with this poem. Robert Smirke painted it around 1800 as a series of seven pictures, one for each age, and Henry Moore also made a series of seven in 1982. In a series like this we see a person at one age, and then at the next. What we do not see is the time in between, and that is the part I am interested in. A painting has to stop time to show an age, but sound only exists while time is passing. This is why I did not make seven sections. The escalator is the time between the pictures, the everyday that we usually do not notice.</p>
+<h2>Bibliography</h2>
+<p>Dahlstedt, P. (1994–96). <i>Gummi</i>. Elektron, EM1001.</p>
+<p>Shakespeare, W. “The Seven Ages of Man”, from <i>As You Like It</i>, Act 2, Scene 7. btboces.org</p>
+<p>Sterling, W. (2016). “Music and Art Inspired by Shakespeare 1”. williamsterling.co.uk</p>
+<p>Truax, B. (1997). <i>Pendlerdrøm</i>. <i>On Islands</i> (2001), Cambridge Street Publishing, CSR-CD 0101.</p>
+<p style="margin-top:3em"><a href="Escalator_is_Still_Moving_Report_Abhinav_K_Jayan.pdf" target="_blank" rel="noopener">Download this text as a PDF</a></p>
+<h2>Photographs</h2>
+<div class="sm"><p><a href="https://commons.wikimedia.org/wiki/File:20100715_Osaka_Umeda_Sky_Building_escalator_1855.jpg">Escalator, Osaka</a> by Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Vilnius_railway_station_2008.jpg">Vilnius railway station</a> by Adbar, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Facade_of_the_Church_of_St._Francis_Xavier_in_Kaunas,_Lithuania_in_2022.jpg">St Francis Xavier, Kaunas</a> by CD, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p>Cropped, mirrored, blurred and graded for this page. The changed versions are shared under the same licences.</p></div>
+</article>
 </main>
-<dialog id="d" aria-label="Photo credits"><p><a href="https://commons.wikimedia.org/wiki/File:20100715_Osaka_Umeda_Sky_Building_escalator_1855.jpg">Escalator, Osaka</a> by Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Vilnius_railway_station_2008.jpg">Vilnius railway station</a> by Adbar, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Facade_of_the_Church_of_St._Francis_Xavier_in_Kaunas,_Lithuania_in_2022.jpg">St Francis Xavier, Kaunas</a> by CD, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><p>Cropped, mirrored, blurred and graded for this page. The changed versions are shared under the same licences.</p><button type="button" autofocus>Close</button></dialog>
 <script>
-const im = [...document.querySelectorAll('.pics img')], pause = document.getElementById('pause'), d = document.getElementById('d'); let k = 0, run = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show = i => { k = i % im.length; im.forEach((e, j) => e.classList.toggle('on', j === k)); };
-const set = v => { run = v; pause.textContent = v ? 'Pause' : 'Move'; document.body.classList.toggle('paused', !v); };
-pause.onclick = () => set(!run); set(run); setInterval(() => run && !document.hidden && show(k + 1), 12000);
-document.getElementById('credits').onclick = () => d.showModal(); d.querySelector('button').onclick = () => d.close(); d.onclick = e => e.target === d && d.close();
-document.querySelector('.play').onclick = e => { const f = document.createElement('iframe'); f.id = 'player'; f.title = 'Escalator is Still, Moving, the full piece'; f.allow = 'autoplay'; f.src = 'https://drive.google.com/file/d/1Ll8VB0frbs1evFk5Et7sFFx6uJt8yec1/preview'; e.target.replaceWith(f); f.focus(); };
+const $ = i => document.getElementById(i), a = $('a'), pp = $('pp'), wave = $('wave'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- the player ---------- */
+const DUR = 390.05, fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0'); let peaks = null;
+const paint = () => { const d = Math.min(devicePixelRatio || 1, 2), w = wave.clientWidth, h = wave.clientHeight; if (wave.width !== Math.round(w*d) || wave.height !== Math.round(h*d)){ wave.width = Math.round(w*d); wave.height = Math.round(h*d); } const x = wave.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); const n = Math.floor(w/5), at = a.currentTime/DUR; for (let i = 0; i < n; i++){ const p = peaks ? peaks[Math.floor(i/n*peaks.length)] : .1, b = Math.max(1.5, p*h*.48); x.fillStyle = i/n < at ? '#fff' : 'rgba(255,255,255,.36)'; x.fillRect(i*5, h/2 - b, 3, b*2); } $('now').textContent = fmt(a.currentTime); wave.setAttribute('aria-valuenow', Math.round(a.currentTime)); wave.setAttribute('aria-valuetext', fmt(a.currentTime) + ' of ' + fmt(DUR)); };
+fetch('escalator.peaks.json').then(r => r.json()).then(p => { peaks = p; paint(); }).catch(() => {});
+const sync = () => { const on = !a.paused; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); pp.firstElementChild.innerHTML = on ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; };
+pp.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause(); ['play', 'pause', 'ended'].forEach(e => a.addEventListener(e, sync)); ['timeupdate', 'seeked', 'loadedmetadata'].forEach(e => a.addEventListener(e, paint)); addEventListener('resize', paint); paint();
+const seek = e => { const r = wave.getBoundingClientRect(); a.currentTime = Math.max(0, Math.min(.999, (e.clientX - r.left)/r.width))*DUR; paint(); };
+wave.onpointerdown = e => { wave.setPointerCapture(e.pointerId); seek(e); }; wave.onpointermove = e => e.buttons && seek(e);
+wave.onkeydown = e => { const d = { ArrowRight:5, ArrowUp:5, ArrowLeft:-5, ArrowDown:-5 }[e.key]; if (d){ e.preventDefault(); a.currentTime = Math.max(0, Math.min(DUR - .1, a.currentTime + d)); } else if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); pp.click(); } };
+if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title:'Escalator is Still, Moving', artist:'Abhinav K Jayan', artwork:[{ src:new URL('img/og.jpg', location.href).href, sizes:'1200x630', type:'image/jpeg' }] });
+const setLevel = q => { a.volume = q; };
+/* volume and full screen */
+const ICON = { on:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none"/>', off:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/>' };
+const vol = { v:.85, m:false }, level = () => { const q = vol.m ? 0 : vol.v; setLevel(q); $('vol').value = q*100; $('vol').style.setProperty('--p', q*100 + '%'); $('mute').firstElementChild.innerHTML = q ? ICON.on : ICON.off; $('mute').setAttribute('aria-label', q ? 'Mute' : 'Unmute'); };
+$('vol').oninput = e => { vol.v = e.target.value/100; vol.m = false; level(); }; $('mute').onclick = () => { vol.m = vol.v ? !vol.m : false; vol.v = vol.v || .85; level(); };
+const root = document.documentElement, fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement), fsAsk = root.requestFullscreen || root.webkitRequestFullscreen, fsEnd = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+level(); if (!fsAsk) $('full').remove(); else $('full').onclick = () => fsOn() ? fsEnd() : fsAsk.call(root);
+let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; document.querySelector('.bar').classList.toggle('solid', e[0].intersectionRatio < .98); }, { threshold:[0, .5, .98] }).observe(document.querySelector('.hero'));
+
+/* ---------- the pictures ---------- */
+let run = !still; const pause = $('pause'), im = [...document.querySelectorAll('.pics img')];
+/* 0 escalator, 1 ribs, 2 station, 3 signal, 4 bells. While the piece plays, the pictures follow it */
+const SCORE = [[0,0],[53,2],[70,1],[88,0],[106,2],[127,1],[138,0],[149,2],[190,3],[216,0],[238,3],[270,4]];
+const BEEP = [176.4,178.4,180.5,182.2,184.4,186.4,188.5,190.3,192.5,194.4,196.2,198.5,200.4,202.2,204.5,206.4,208.4,210.1,212.4,214.4,216.4,218.4,220.4,222.4,224.4,226.4,228.3,230.2,232.3,234.2,236.3,238.3,240.3,242.3,244.3,246.4,248.3,250.2,252.3,254.3,256.2,258.3,260.3,262,264.2,266.2,268.2,270.2,272.1,274.2,276];
+const IDLE = [[0,20],[2,14],[1,11],[3,12],[4,16]]; let idle = 0, idleT = 0;
+let cur = { n:0, t:0 }, nxt = null, mx = 0, clock = 0, last = 0, fade = 0;
+const turn = n => { if (nxt ? nxt.n === n : cur.n === n) return; if (nxt) return; nxt = { n, t:0 }; mx = 0; im.forEach((e, j) => e.classList.toggle('on', j === n)); };
+const glow = s => { if (s.n === 3){ let d; if (!a.paused){ d = 9; for (const b of BEEP) if (b <= a.currentTime + .05) d = a.currentTime + .05 - b; } else d = s.t % 2; return still ? .4 : Math.min(1, Math.max(0, d)/.12)*Math.exp(-Math.max(0, d - .12)*1.9); } if (s.n === 2 && !a.paused){ const t = a.currentTime; return Math.max(...[[55,68],[108,125],[151,189]].map(([b, e]) => Math.min(1, Math.max(0, (t - b + 3)/4), Math.max(0, (e + 4 - t)/5)))); } return 0; };
+const set = v => { run = v; pause.textContent = v ? 'Pause motion' : 'Move'; document.body.classList.toggle('paused', !v); }; pause.onclick = () => set(!run); set(run);
+const tick = dt => { if (!a.paused || a.currentTime > 0 && !a.ended){ let n = 0; for (const [t, k] of SCORE) if (a.currentTime >= t) n = k; turn(n); } else if (run){ idleT += dt; if (idleT > IDLE[idle][1]){ idleT = 0; idle = (idle + 1) % IDLE.length; turn(IDLE[idle][0]); } }
+  if (run || nxt){ const d = run ? dt : 0; cur.t += d; if (nxt){ nxt.t += d; mx += dt/3.4; if (mx >= 1){ cur = nxt; nxt = null; mx = 0; } } } };
+const cv = $('ride'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
+const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+const simple = () => { let l = performance.now(); setInterval(() => { const t = performance.now(); tick(Math.min(1, (t - l)/1000)); l = t; }, 250); };
+if (!gl) simple(); else try {
+  const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p*2. - 1., 0, 1); }')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, `#version 300 es
+precision highp float; out vec4 o;
+uniform vec2 R; uniform sampler2D A, B; uniform ivec2 N; uniform vec2 T, G; uniform float M, Z;
+// where each photograph is held when the window crops it, and its proportions
+const vec2 C[5] = vec2[](vec2(.4995,.5), vec2(1.,0.), vec2(.72,.49), vec2(.54,.5), vec2(.482,.45));
+const float Q[5] = float[](1.6563, 1.1053, 1.4968, 1.1594, 1.4888);
+vec2 cover(vec2 p, int n, float z){ float a = R.x/R.y, q = Q[n]; vec2 w = (a > q ? vec2(1., q/a) : vec2(a/q, 1.))/z; return clamp(C[n] - w*.5, vec2(0.), 1. - w) + p*w; }
+// the steps: equally spaced in depth, so one step along in 1/y lands exactly on the next one
+const float D = .09, P = .16486;
+vec3 step1(sampler2D t, vec2 u, float s, vec2 gx, vec2 gy){
+  float g = u.y > .5 ? 1. : -1., y = abs(u.y - .5) + D, k = 1./y + s*P; if (1./k > .586) k += P; k = min(k, 1./D);
+  if (k > 5.02 && k < 5.62) k += 3.*P;                       // skip the one still joint between the panels
+  float y2 = 1./k; vec2 v = vec2(.4995 + (u.x - .4995)*y2/y, .5 + g*(y2 - D)); return textureGrad(t, v, gx, gy).rgb; }
+vec3 scene(sampler2D t, int n, float T, float e, vec2 p){
+  float z = n == 0 ? 1.03 + .03*sin(T*.07) : n == 1 ? exp(mod(T, 60.)*.018) : n == 2 ? 1.02 : n == 3 ? 1.1 + .06*sin(T*.16) : 1.22;
+  vec2 u = cover(p, n, z);
+  if (n == 4){ float h = 1./1.22; u = cover(p, n, 1.22); u.y += mix(.5, -.5, smoothstep(0., 1., min(T/105., 1.)))*min(.18, (1. - h)); u = clamp(u, 0., 1.); return texture(t, u).rgb; }
+  vec2 gx = dFdx(u), gy = dFdy(u); vec3 c = textureGrad(t, u, gx, gy).rgb;
+  if (n == 0){
+    float y = abs(u.y - .5) + D, x = abs(u.x - .4995)/y, f = fract(T/1.5), w = u.y > .5 ? f : 1. - f, soft = .003/y;
+    float a = 1. - smoothstep(.134 - soft, .134 + soft, x), b = smoothstep(.214 - soft, .214 + soft, x)*(1. - smoothstep(.372 - soft, .372 + soft, x));
+    vec3 m = mix(step1(t, u, w, gx, gy), step1(t, u, w - 1., gx, gy), w);
+    c = mix(c, m, max(a, b)); c = mix(c, pow(c, vec3(.8))*2.1, a); c = mix(c, c*1.5, b);
+  }
+  if (n == 2){
+    vec2 v = vec2(.772, .49), q = u - v; float lim = q.y > 0. ? -.2*q.y : .06*q.y, still = smoothstep(-.05, .0, (q.x - lim)/(abs(q.y) + .05));
+    float f = fract(T/5.), h = fract(T/5. + .5), k = .62; vec2 s1 = q*exp(-k*(f - .5)), s2 = q*exp(-k*(h - .5));
+    vec3 m = mix(texture(t, v + s1).rgb, texture(t, v + s2).rgb, abs(2.*f - 1.)); c = mix(m*(1. + e*.5), c, still);
+  }
+  if (n == 3){ vec2 q = (u - vec2(.538, .507))*vec2(1.16, 1.); c *= .6 + e*.62*exp(-dot(q, q)*5.); }
+  return c;
+}
+float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+void main(){
+  vec2 p = gl_FragCoord.xy/R; p.y = 1. - p.y;
+  vec3 a = scene(A, N.x, T.x, G.x, p), b = scene(B, N.y, T.y, G.y, p), c = sqrt(mix(a*a, b*b, M));
+  o = vec4(c*Z + (h(gl_FragCoord.xy) - .5)*.02, 1.);
+}
+`)); gl.linkProgram(P); gl.useProgram(P);
+  const u = Object.fromEntries(['R','A','B','N','T','G','M','Z'].map(n => [n, gl.getUniformLocation(P, n)])); gl.uniform1i(u.A, 0); gl.uniform1i(u.B, 1); const tex = [];
+  im.forEach((e, k) => { const go = () => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, e); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); const f = gl.getExtension('EXT_texture_filter_anisotropic'); if (f) gl.texParameterf(gl.TEXTURE_2D, f.TEXTURE_MAX_ANISOTROPY_EXT, 8); tex[k] = t; if (!k) document.body.classList.add('gl'); }; e.complete && e.naturalWidth ? go() : e.addEventListener('load', go); });
+  let lost = false; cv.addEventListener('webglcontextlost', () => { lost = true; document.body.classList.remove('gl'); cv.style.display = 'none'; simple(); });
+  const loop = now => { if (lost) return; const dt = Math.min(.1, (now - last)/1000); last = now; requestAnimationFrame(loop); if (!tex[0]) return; tick(dt); window.__n = tex.filter(Boolean).length; if (!seen) return;
+    const q = Math.min(devicePixelRatio || 1, 1.75), w = Math.round(cv.clientWidth*q), h = Math.round(cv.clientHeight*q); if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    const B = nxt || cur, e = x => x*x*(3 - 2*x); fade = Math.min(1, fade + dt/1.5); [cur, B].forEach((s, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, tex[s.n] || tex[0]); });
+    gl.uniform2f(u.R, w, h); gl.uniform2i(u.N, cur.n, B.n); gl.uniform2f(u.T, cur.t, B.t); gl.uniform2f(u.G, glow(cur), glow(B)); gl.uniform1f(u.M, nxt ? e(mx) : 0); gl.uniform1f(u.Z, e(fade)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  window.__set = (n, t) => { cur = { n, t }; nxt = null; run = false; fade = 1; }; requestAnimationFrame(loop);
+} catch (e){ console.error(e); cv.style.display = 'none'; document.body.classList.remove('gl'); simple(); }
 </script>
 </body>
 </html>
