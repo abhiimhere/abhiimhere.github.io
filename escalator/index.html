@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalator is Still, Moving, a soundscape by Abhinav K Jayan</title>
+<meta name="description" content="A soundscape composed from the escalators, trains and church bells of Lithuania. One life heard as one continuous ride.">
+<meta property="og:title" content="Escalator is Still, Moving, Abhinav K Jayan">
+<meta property="og:description" content="One life heard as one continuous ride, made from the escalators, trains and church bells of Lithuania.">
+<meta property="og:image" content="https://abhiimhere.github.io/escalator/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abhiimhere.github.io/escalator/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abhiimhere.github.io/escalator/">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="preload" as="image" href="img/tunnel.jpg">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+html{background:#8f9092;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:400 18px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+#ride{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:#55565a url(img/tunnel.jpg) center/cover}
+.edge{position:fixed;top:22px;z-index:5;font-size:14px;font-weight:500;text-decoration:none;text-shadow:0 0 16px rgba(0,0,0,.6);transition:color .6s}
+body.pale .edge{color:#1b1c1f;text-shadow:none}
+body.past #listen{opacity:0;pointer-events:none}
+.edge:hover{text-decoration:underline}
+.edge.l{left:clamp(18px,2.4vw,40px)}.edge.r{right:clamp(18px,2.4vw,40px)}
+main{position:relative;z-index:1}
+.stop{height:210vh}
+.stop>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,80px);padding-bottom:clamp(104px,13vh,150px);will-change:opacity,transform}
+.stop p{max-width:33ch;margin:0;font-size:clamp(18px,1.5vw,23px);line-height:1.45;text-shadow:0 1px 22px rgba(0,0,0,.75),0 0 4px rgba(0,0,0,.35)}
+.stop h2{margin:0 0 .28em;font-weight:300;font-size:clamp(38px,5.4vw,88px);line-height:.98;letter-spacing:-.03em;font-stretch:88%;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.stop .right{align-items:flex-end;text-align:right}
+.title{height:150vh}
+.title>div{justify-content:center;align-items:center;text-align:center;padding-bottom:clamp(24px,5vw,80px)}
+h1{margin:0;font-weight:500;font-size:clamp(34px,8.6vw,158px);line-height:.98;letter-spacing:-.025em;text-shadow:0 0 50px rgba(20,21,24,.55)}
+h1 span{display:block;white-space:nowrap}
+h1 i{font-style:normal;display:inline-block;will-change:transform}
+.title p{margin-top:26px;max-width:40ch}
+.end{height:190vh;color:#1b1c1f}
+.end>div{justify-content:center;align-items:center;text-align:center;padding-bottom:0}
+.end p,.end h2{text-shadow:none}
+.words{position:relative;z-index:1;color:#1d1e21;background:linear-gradient(rgba(240,241,242,0),#f0f1f2 22vh);padding:30vh clamp(20px,8vw,150px) 90px}
+.words>*{max-width:62ch}
+.words>:nth-child(even){margin-left:auto}
+.words p{font-size:clamp(18px,1.45vw,21px);line-height:1.6;margin-top:0;margin-bottom:clamp(54px,9vh,110px)}
+.words p.ages{font-size:clamp(25px,3vw,46px);line-height:1.22;letter-spacing:-.015em;font-weight:300}
+.words .small{font-size:15px;line-height:1.6;color:#54565b;margin-bottom:48px}
+.foot{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;max-width:none!important;margin:0!important;font-size:clamp(20px,2vw,28px)}
+#listen{position:fixed;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);border:0;border-radius:40px;background:#f4f5f6;color:#17181a;white-space:nowrap;font:500 16px Archivo,system-ui,sans-serif;padding:15px 26px;cursor:pointer;box-shadow:0 8px 40px rgba(0,0,0,.3);transition:opacity .4s}
+#listen:hover{background:#fff}
+#player{position:fixed;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));height:150px;border:0;border-radius:16px;background:#1e1f1e;box-shadow:0 10px 50px rgba(0,0,0,.4)}
+@media (max-width:700px){h1{font-size:12.2vw}.stop p{max-width:30ch}.stop.side>div{justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.stop{height:130vh}}
+</style>
+</head>
+<body>
+<canvas id="ride" aria-hidden="true"></canvas>
+<a class="edge l" href="../">Abhinav K Jayan</a><a class="edge r" href="../svetimai/">Svetimai</a>
+<main>
+<section class="stop title" data-s="0"><div><h1 aria-label="Escalator is Still, Moving"><span aria-hidden="true">Escalator is</span><span aria-hidden="true">Still, Moving</span></h1><p>A soundscape composition from the escalators of Lithuania</p></div></section>
+<section class="stop" data-s="0"><div><h2>Up or down?</h2><p>On a long escalator it is hard to tell which way it is going. The centre looks still while the sides rush past.</p></div></section>
+<section class="stop" data-s="0"><div class="right"><h2>Every day</h2><p>The escalators are our everyday life, a step a day. After some time we stop hearing the machine and start hearing its patterns.</p></div></section>
+<section class="stop" data-s="1"><div><h2>What we remember</h2><p>The trains passing Vilnius railway station are the major events. I am from India, and I remember each phase of my life by its trains.</p></div></section>
+<section class="stop" data-s="2"><div class="right"><h2>The body</h2><p>From the middle of life, illness enters. A beep near a door in the tunnel of Vilnius railway station echoes and repeats, while the escalator fades as our responsibilities reduce.</p></div></section>
+<section class="stop" data-s="3"><div><h2>Looking for meaning</h2><p>Near the end, people often turn to the spiritual, to find more meaning in the life they have lived and to look beyond it. The church bells of Vilnius and Kaunas are my symbol for this.</p></div></section>
+<section class="stop end" data-s="4"><div><h2>We only know it is moving.</h2><p>We cannot be sure where life is going. We can be sure that it moves, and that is why we are alive.</p></div></section>
+<section class="words">
+<p class="ages">I remember the phases of my life by the trains I was on, at 6, 14, 18, 22 and now. The class of the train changed, and then the trains changed from India to Europe.</p>
+<p>It began with the "seven ages" speech in Shakespeare's <em>As You Like It</em>, which I learned as a child. Shakespeare gives each age its own part, but I do not feel life changing so clearly from one to the next. What I remember are the events, so the trains mark my piece and not the ages. In the poem we are actors on a stage. On an escalator we are carried, and we choose only what we notice on the way.</p>
+<p>All the sounds are from Lithuania, recorded on a Tascam DR-40X. The escalators are from Akropolis, Vilnius railway station, the airport and other large shopping centres, early in the morning or at night when they were quiet. The trains are from the station, and from quiet roads and tunnels near the tracks where I could get closer to them. The bells are from St Francis Xavier Church in Kaunas and from churches in Vilnius, layered together.</p>
+<p>Palle Dahlstedt's <em>Gummi</em> showed me that after some time we stop hearing the object and start finding meaning in its patterns. After making the piece I listened to Barry Truax's <em>Pendlerdrøm</em>, where the everyday sounds of a train station slowly turn into a dream. In my piece they turn into a life.</p>
+<p class="small">Escalator is Still, Moving. Stereo, 6 min 30 s, 2026. Composed by Abhinav K Jayan at LMTA Vilnius, during the ReSound masters with IADT Dublin and Universidade Lusófona Lisbon.</p>
+<p class="small">Photographs, cropped and set in motion here: <a href="https://commons.wikimedia.org/wiki/File:20100715_Osaka_Umeda_Sky_Building_escalator_1855.jpg">escalator in Osaka</a> by Jakub Hałun, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Vilnius_railway_station_2008.jpg">Vilnius railway station</a> by Adbar, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Facade_of_the_Church_of_St._Francis_Xavier_in_Kaunas,_Lithuania_in_2022.jpg">St Francis Xavier, Kaunas</a> by CD, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The moving versions are shared under the same licences.</p>
+<p class="foot"><a href="../svetimai/">Svetimai</a><a href="../">All work</a></p>
+</section>
+</main>
+<button id="listen" type="button">Listen while you ride</button>
+<script>
+/* title: the centre of each line stays still and narrow, the sides are pulled wide */
+document.querySelectorAll('h1 span').forEach(s => {
+  const t = [...s.textContent], n = t.length - 1; s.textContent = '';
+  t.forEach((c, i) => { const u = Math.abs(i/n*2 - 1), e = document.createElement('i'); e.textContent = c === ' ' ? '\u00a0' : c; e.style.fontStretch = (64 + 61*u**1.4) + '%'; e.style.fontWeight = Math.round(620 - 330*u); e.dataset.u = i/n*2 - 1; s.append(e); });
+});
+document.getElementById('listen').onclick = e => {
+  const f = document.createElement('iframe'); f.id = 'player'; f.title = 'Escalator is Still, Moving, the full piece'; f.allow = 'autoplay';
+  f.src = 'https://drive.google.com/file/d/1Ll8VB0frbs1evFk5Et7sFFx6uJt8yec1/preview'; e.target.replaceWith(f); f.focus();
+};
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('ride'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
+const stops = [...document.querySelectorAll('.stop')], letters = [...document.querySelectorAll('h1 i')];
+let scene = 0, dimT = 1; const words = document.querySelector('.words');
+function read(){
+  const y = scrollY, vh = innerHeight; let a = stops[0], s = 0;
+  stops.forEach((el, i) => {
+    const top = el.offsetTop, h = el.offsetHeight, k = (y - top)/(h - vh), box = el.firstElementChild;
+    // words arrive, stay, and are left behind
+    const fadeIn = i ? Math.min(1, Math.max(0, (y - top + vh*.35)/(vh*.35))) : 1, out = Math.min(1, Math.max(0, (1 - k)*(h - vh)/(vh*.35)));
+    box.style.opacity = still ? 1 : Math.min(fadeIn, out).toFixed(3);
+    if (i){ const f = Math.min(1, Math.max(0, (y - top + vh*.75)/(vh*.95))); if (f > 0) { const p = +stops[i-1].dataset.s, q = +el.dataset.s; s = p + (q - p)*f; } }
+  });
+  scene = s; dimT = Math.max(0, 1 - y/(vh*.6));
+  document.body.classList.toggle('pale', s > 3.6); document.body.classList.toggle('past', y > words.offsetTop - vh*.5);
+}
+addEventListener('scroll', read, { passive:true }); addEventListener('resize', read); read();
+
+if (gl){
+const FS = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 R; uniform float T, ride, S, V, D; uniform sampler2D A, B, C;
+float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+float fb(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*n(p); p = p*2.03 + 7.1; a *= .5; } return s; }
+// photo covering the screen, kept around its focus point. w is how much of the photo is visible
+void cover(float ia, vec2 f, float z, out vec2 c, out vec2 w){ float a = R.x/R.y; w = a > ia ? vec2(1., ia/a) : vec2(a/ia, 1.); w /= z; c = clamp(f, w*.5, 1. - w*.5); }
+// the ride: everything streams out of the vanishing point, faster towards the sides, and the centre never moves
+vec3 ridePhoto(sampler2D t, float ia, vec2 f, float z, vec2 p, float blur, float jit){
+  vec2 c, w; cover(ia, f, z, c, w); vec2 d = p*w + c - f; float r = length(d*vec2(ia, 1.)); vec3 s = vec3(0);
+  for (int k = 0; k < 2; k++){
+    float ph = fract(ride + float(k)*.5), e = exp(.21 - ph*.42), wt = 1. - abs(2.*ph - 1.); vec3 q = vec3(0);
+    for (int i = 0; i < 9; i++){ float b = 1. - blur*r*(float(i) + jit)/9.; q += pow(texture(t, f + d*e*b).rgb, vec3(2.2)); }
+    s += q/9.*wt;
+  }
+  return s;
+}
+vec3 scn(int id, vec2 p, float jit){
+  float asp = R.x/R.y; vec3 c;
+  if (id == 0){ c = ridePhoto(A, 1.498, vec2(.5, .487), 1.22, p, .34 + V, jit); c *= vec3(.98, 1., 1.04); return c*1.05; }
+  if (id == 1){
+    vec2 cc, w, f = vec2(.772, .49); cover(1.498, f, 1.12, cc, w); vec2 vp = (f - cc)/w, d = (p - vp)*vec2(asp, 1.); float r = length(d), a = atan(d.y, d.x);
+    float pass = pow(max(0., sin(T*.62)), 3.)*.75 + .25;                     // trains come and go
+    c = ridePhoto(B, 1.498, f, 1.12, p, .5 + .9*pass + V, jit)*1.7;
+    // lit windows of a train rushing out of the dark
+    float lane = smoothstep(2.35, 2.75, abs(a))*step(d.x, 0.) + .35*smoothstep(1.1, 1.5, a)*smoothstep(2., 1.6, a);
+    float band = n(vec2(a*34., 2.))*n(vec2(a*90., 9.)), win = smoothstep(.45, .75, n(vec2(log(r + .02)*5. - T*7., floor(a*12.))));
+    vec3 lamp = mix(vec3(1., .52, .16), vec3(.55, .72, 1.), n(vec2(a*14., 4.)));
+    c += lamp*lane*band*(.35 + win)*smoothstep(.05, .7, r)*pass*2.1;
+    return c;
+  }
+  if (id == 2){
+    vec2 q = p; float beat = 1.5, t = T/beat; vec3 s = vec3(0);              // one beep, and its echoes in the tunnel
+    for (int i = 0; i < 4; i++){ float g = fract(t - float(i)*.17), e = exp(-g*4.2)*pow(.62, float(i)); vec2 cc, w; cover(1.498, vec2(.5, .487), 1.15 + float(i)*.13 + g*.05, cc, w); s += pow(texture(A, p*w + cc + vec2(0)).rgb, vec3(2.2))*(.10 + .5*e); }
+    vec2 d = (p + vec2(0., .02))*vec2(asp, 1.); float r = length(d); c = s*vec3(.42, .5, .62);
+    for (int i = 0; i < 3; i++){ float g = fract(t - float(i)*.17), e = exp(-g*3.)*pow(.6, float(i)); c += vec3(1., .13, .07)*e*(.028/(abs(r - g*.95) + .035) + .10*exp(-r*3.))*.8; }
+    return c;
+  }
+  if (id == 3){
+    vec2 cc, w, f = vec2(.475, .47); cover(1.489, f, 1.08, cc, w); vec2 u = p*w + cc, off = vec2(0); float lit = 0.;
+    for (int i = 0; i < 2; i++){                                             // the two belfries, struck in turn
+      vec2 b = i == 0 ? vec2(.262, .49) : vec2(.697, .50), d = (u - b)*vec2(1.489, 1.); float r = length(d) + 1e-4, g = fract(T/5.2 + float(i)*.43);
+      float env = exp(-g*2.1)*smoothstep(0., .03, g), wv = sin(r*64. - g*70.)*exp(-r*1.7)*smoothstep(g*2.4 + .05, g*2.4 - .25, r);
+      off += d/r*wv*env*.011; lit += env*exp(-r*5.)*.9 + max(0., wv)*env*.22;
+    }
+    c = pow(texture(C, u + off).rgb, vec3(2.2)); vec3 c2 = pow(texture(C, u - off*1.7 + vec2(.004, 0)).rgb, vec3(2.2)); c = mix(c, c2, .22);
+    vec3 raw = texture(C, u + off).rgb; float sky = smoothstep(.045, .11, raw.b - raw.r)*smoothstep(1., .15, u.y); float cl = fb(vec2(u.x*2.2, u.y*5.) + vec2(T*.03, 0.)); c = pow(c, vec3(1.25))*mix(vec3(1.25, .98, .8), vec3(.42, .34, .46), sky) + vec3(1., .5, .16)*sky*cl*cl*.62;
+    return c + vec3(1., .66, .3)*lit*.5;
+  }
+  c = ridePhoto(A, 1.498, vec2(.5, .487), 1.22, p, .5, jit); float m = dot(c, vec3(.33)); return mix(vec3(m), vec3(.9, .91, .92), .72 + .2*smoothstep(.45, .0, length(p*vec2(asp, 1.))));
+}
+void main(){
+  vec2 p = gl_FragCoord.xy/R - .5; p.y = -p.y; float jit = h(gl_FragCoord.xy + fract(T)*61.), asp = R.x/R.y;
+  int a = int(floor(S)), b = min(a + 1, 4); float f = fract(S); vec3 c = scn(a, p, jit);
+  if (f > .002){ float k = fb(p*vec2(asp, 1.)*2.6 + vec2(0., T*.05)) + .5*length(p*vec2(asp, 1.)); float m = smoothstep(0., .42, f*1.5 - k); vec3 g = scn(b, p + (1. - m)*p*.12, jit); c = mix(c, g, m); }
+  float end = smoothstep(3.2, 4., S); c *= mix(1. - .62*dot(p, p)*1.5, 1., end); c *= 1. - D*.62*smoothstep(.75, .0, length(p*vec2(asp, 1.5))); c = pow(max(c, 0.), vec3(1./2.2)); c += (jit - .5)*.045*(1. - .5*end); o = vec4(c, 1);
+}`;
+const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; };
+const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p*2. - 1., 0, 1); }')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(P); gl.useProgram(P);
+const U = n => gl.getUniformLocation(P, n), u = Object.fromEntries(['R','T','ride','S','V','D'].map(k => [k, U(k)]));
+let ready = 0;
+['tunnel','station','church'].forEach((n, i) => { const im = new Image(); im.onload = () => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.uniform1i(U('ABC'[i]), i); if (++ready === 3) requestAnimationFrame(loop); }; im.src = 'img/' + n + '.jpg'; });
+let q = Math.min(devicePixelRatio || 1, 1.5), last = 0, T = 0, ride = 0, v = 0, py = scrollY, slow = 0;
+const size = () => { cv.width = Math.round(innerWidth*q); cv.height = Math.round(innerHeight*q); gl.viewport(0, 0, cv.width, cv.height); };
+addEventListener('resize', size); size();
+function loop(now){
+  const raw = now - last, dt = Math.min(.05, raw/1000); last = now;
+  // scrolling carries the ride along
+  const dy = scrollY - py; py = scrollY; v += (Math.min(1, Math.abs(dy)/60) - v)*.08;
+  if (!still){ T += dt; ride += dt*(.085 + v*.35); }
+  if (scrollY < stops.at(-1).offsetTop + stops.at(-1).offsetHeight + innerHeight){
+    gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, T + 3); gl.uniform1f(u.ride, ride + .25); gl.uniform1f(u.S, Math.min(4, scene)); gl.uniform1f(u.V, v*.5); gl.uniform1f(u.D, dimT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  if (scrollY < innerHeight && !still) letters.forEach(e => { const a = +e.dataset.u, s = Math.sign(a)*Math.abs(a)**2; e.style.transform = `translateX(${(s*(v*70 + 5 + 5*Math.sin(T*.8))).toFixed(1)}px)`; });
+  if (raw > 34) { if (++slow > 40 && q > .6){ q *= .75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+  window.__ok = 1; requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

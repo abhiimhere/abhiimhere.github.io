@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Svetimai, a triple-screen film by Abhinav K Jayan</title>
+<meta name="description" content="A triple-screen film in which two people learn each other's language one word at a time, through a poem written in Devanagari. Shown in Stereoscopus at Galerija Arka, Vilnius, December 2026.">
+<meta property="og:title" content="Svetimai, Abhinav K Jayan">
+<meta property="og:description" content="Two people learn each other's language, one word at a time.">
+<meta property="og:image" content="https://abhiimhere.github.io/svetimai/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://abhiimhere.github.io/svetimai/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abhiimhere.github.io/svetimai/">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--red:#ff2a2f;--teal:#00d9b4}
+*{box-sizing:border-box}
+html{background:#060204;-webkit-text-size-adjust:100%}
+body{margin:0;color:#f6ecec;font:400 19px/1.62 Tiro,Georgia,serif;overflow-x:hidden}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid #fff;outline-offset:5px}
+#table{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:#12050a url(img/hands.jpg) center/cover}
+main{position:relative;z-index:1}
+.corner{position:absolute;top:20px;z-index:5;font:400 18px Kalam,cursive;text-decoration:none;text-shadow:0 0 14px #000}
+.corner:hover{text-decoration:underline}
+.corner.l{left:clamp(18px,2.4vw,40px)}.corner.r{right:clamp(18px,2.4vw,40px)}
+p{margin:0}
+.hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+/* one line, shared: Lithuanian stands on it, Devanagari hangs from it */
+.hero{height:175vh}
+.hero h1{position:absolute;left:0;right:0;top:47%;margin:0;font:400 13.4vw/1 Rozha,serif}
+.hero h1 span{position:absolute;white-space:nowrap;line-height:1!important}
+.hero .line{position:absolute;left:0;right:0;top:47%;height:.054em;background:#fff;transform-origin:50% 50%;font-size:13.4vw}
+.hero .lt{left:4.5vw;top:-.795em}
+.hero .dv{right:4.5vw;top:-.226em}
+.lit{color:#fff;--d:calc(.02em + var(--s,0)*.05em);text-shadow:calc(var(--d)*-1) .016em .004em rgba(255,24,34,.82),var(--d) .02em .004em rgba(0,200,168,.82)}
+.hero .say{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,60px);text-align:center;font:400 clamp(18px,1.7vw,26px)/1.4 Kalam,cursive;text-shadow:0 0 18px #000,0 0 5px #000;padding:0 20px}
+/* letters gather into meaning */
+.gather{height:430vh}
+.gather p{position:absolute;left:50%;top:50%;width:min(92vw,21ch);font-size:clamp(30px,4vw,66px);line-height:1.16;text-align:center;transform:translate(-50%,-50%);text-shadow:0 0 30px #000,0 0 10px #000;opacity:0}
+/* two languages walk into each other, red light plus teal light gives white */
+.meet{height:620vh}
+.pair{position:absolute;inset:0;font:400 clamp(58px,14vw,270px)/1 Rozha,serif;opacity:0}
+.pair .r,.pair .t{position:absolute;top:50%;left:50%;white-space:nowrap;mix-blend-mode:screen}
+.pair .r{color:var(--red)}.pair .t{color:var(--teal)}
+.pair small{position:absolute;left:0;right:0;top:-.95em;text-align:center;font:400 .13em/1 Tiro,serif;letter-spacing:0}
+.pair .m{position:absolute;left:0;right:0;bottom:13%;text-align:center;font:400 clamp(24px,2.6vw,42px)/1 Kalam,cursive}
+/* the poem: both hands write in the same place. Red light shows one, teal light shows the other */
+.verse{height:330vh}
+.verse .hold{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:70px 20px 30px}
+.both{display:grid;font:400 clamp(25px,4.5vw,74px)/1.45 Kalam,cursive;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.both>p{grid-area:1/1;mix-blend-mode:screen;text-align:center;align-self:center}
+.both .r{color:#ff7467}.both .t{color:#5af7d8}
+.en{font-size:clamp(17px,1.45vw,22px);line-height:1.55;text-align:center;text-shadow:0 0 14px #000,0 0 4px #000}
+.en span{display:block;font:400 1.2em/1.5 Kalam,cursive}
+.film{min-height:150vh;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:12vh 0}
+.film button,.film .fr{display:block;position:relative;width:100%;aspect-ratio:2560/485;border:0;padding:0;background:#000;cursor:pointer;color:#fff;overflow:hidden}
+.film img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s ease}
+.film button:hover img{transform:scale(1.02)}
+.film button span{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(26px,4vw,64px) Kalam,cursive;text-shadow:0 0 26px #000,0 0 8px #000}
+.film .fr{aspect-ratio:16/9;max-height:92vh}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film p{text-align:center;padding:0 20px;text-shadow:0 0 12px #000}
+.note{padding:10vh clamp(20px,9vw,170px) 8vh;display:grid;gap:min(13vh,130px)}
+.note p{max-width:33em;font-size:clamp(18px,1.5vw,22px);line-height:1.66;text-shadow:0 0 12px #000,0 0 3px #000}
+.note p:nth-child(even){justify-self:end}
+.note p.big{font-size:clamp(27px,3.2vw,52px);line-height:1.24;max-width:22em;justify-self:center;text-align:center}
+.colophon{padding:9vh clamp(20px,9vw,170px) 70px;font-size:16px;line-height:1.6;background:linear-gradient(transparent,rgba(6,2,4,.88) 40%)}
+.colophon p{max-width:44em}
+.colophon .go{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 40px;max-width:none;margin-top:60px;font:400 clamp(22px,2.2vw,32px) Kalam,cursive}
+@media (max-width:700px){.film button{aspect-ratio:2/1}.pair{font-size:18vw}.pair small{font-size:15px;top:-1.7em}.hero h1,.hero .line{font-size:13.6vw}.hero h1 span.lt{left:3vw}.hero h1 span.dv{right:3vw}}
+.nojs .gather p,.nojs .pair{opacity:1;position:static;transform:none}
+@media (prefers-reduced-motion:reduce){.film img{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="table" aria-hidden="true"></canvas>
+<main>
+<a class="corner l" href="../">Abhinav K Jayan</a><a class="corner r" href="../escalator/">Escalator is Still, Moving</a>
+<section class="hero" data-im="0" data-dim=".92"><div class="hold"><h1><span class="lt lit" lang="lt">Svetimai</span> <span class="dv lit" lang="lt-Deva">स्वेतिमै</span></h1><div class="line"></div><p class="say">Like a stranger. A film by Abhinav K Jayan</p></div></section>
+<section class="gather" data-im="0" data-dim="0"><div class="hold">
+<p>A sound means almost nothing on its own.</p><p>With every word and every bit of context,</p><p>it slowly grows into something.</p></div></section>
+<section class="meet" data-im="1" data-dim=".05"><div class="hold"><div class="pair"><p class="r" lang="sa">दिन<small>dina</small></p><p class="t" lang="lt">diena</p><p class="m">day</p></div><div class="pair"><p class="r" lang="sa">सपना<small>sapnā</small></p><p class="t" lang="lt">sapnas</p><p class="m">dream</p></div><div class="pair"><p class="r" lang="sa">वायु<small>vāyu</small></p><p class="t" lang="lt">vėjas</p><p class="m">wind</p></div><div class="pair"><p class="r" lang="sa">अग्नि<small>agni</small></p><p class="t" lang="lt">ugnis</p><p class="m">fire</p></div><div class="pair"><p class="r" lang="sa">स्वसृ<small>svasṛ</small></p><p class="t" lang="lt">sesuo</p><p class="m">sister</p></div></div></section>
+<section class="verse" data-im="1" data-dim=".15"><div class="hold"><div class="both">
+<p class="r" lang="ml-Deva">इविडेयुम् ओरु वीड्,<br>कडल् अक्करे ओरु नाड्।<br>दूरत्तु निन्नु नोक्कुम्बोळ्,<br>ओर्मकळिल् कण्ड चिरि॥</p><p class="t" lang="lt">Namai ir šičia,<br>mieste už jūros.<br>Kai žiūriu iš tolo,<br>matau šypseną iš atminties.</p></div><p class="en"><span>Malayalam</span>Here too, a home. Across the sea, a land.<br>Looking from afar, the smile I saw in memories.</p></div></section><section class="verse" data-im="2" data-dim=".15"><div class="hold"><div class="both">
+<p class="r" lang="hi">दो आँखों में एक ही सपना,<br>एक ही नया दिन।<br>दो रंगों में हैं बँटे,<br>पर काग़ज़ क्या जाने गिन॥</p><p class="t" lang="lt">Dvi akys, viena svajonė,<br>vienas rytojus.<br>Tačiau atskirtos spalvų.<br>Ar popierius žinotų, kaip jas skaičiuoti?</p></div><p class="en"><span>Hindi</span>Two eyes, one dream, one new day.<br>Divided by two colours, but how would the paper know to count?</p></div></section><section class="verse" data-im="3" data-dim=".15"><div class="hold"><div class="both">
+<p class="r" lang="sa">तव वायुः मम वायुः,<br>तव अग्निः मम अग्निः।<br>एकं हृदयम् एकं जीवनम्,<br>भिन्नः केवलं ध्वनिः॥</p><p class="t" lang="lt">Tavo oras, mano oras,<br>tavo ugnis, mano ugnis.<br>Viena širdis, vienas gyvenimas,<br>atskirti tik garsų.</p></div><p class="en"><span>Sanskrit</span>Your air is my air, your fire is my fire.<br>One heart, one life, only the sound differs.</p></div></section><section class="verse" data-im="0" data-dim=".15"><div class="hold"><div class="both">
+<p class="r" lang="lt-Deva">सेसे, तवो शीप्सेनोय्<br>मानो नमै।<br>कोदेल् तवो आकीस्<br>झ़्यूरी ई मने स्वेतिमै?</p><p class="t" lang="lt">Sese, tavo šypsenoj<br>mano namai.<br>Kodėl tavo akys<br>žiūri į mane svetimai?</p></div><p class="en"><span>Lithuanian, all along</span>Sister, in your smile, my home.<br>Why do your eyes look at me like a stranger's?</p></div></section>
+<section class="film" data-im="4" data-dim=".16"><button type="button" aria-label="Watch Svetimai, the full film"><img src="img/triptych.jpg" alt="The three screens of the film. Hands write on paper in red and teal light on both sides, and many hands reach towards each other in the middle."><span>Watch the film</span></button><p>Triple-screen film with four-channel sound, 17 min 46 s. Best on a wide screen, with headphones.</p></section>
+<section class="note" data-im="2" data-dim=".2">
+<p class="big">The more I travel, the more I find people both more unique and more similar than I expected.</p>
+<p>Their faces are different, but the laughter is the same. Their languages are different, yet the word for mother is almost the same. In Vilnius I kept noticing this. I saw a family sitting close together, and someone taking extra care for another person, and it felt like home. But I also felt how people here often see me as foreign first.</p>
+<p><em>Svetimai</em> comes from that feeling. I wrote a poem in four of my languages, in a script the Lithuanian woman across the table could not read. As we translated it word by word, we were both trying to learn each other's language, each of us holding on to the bits we could connect to our own lives.</p>
+<p>That's how meaning emerges when we learn a language. A sound means almost nothing on its own, but with every word and every bit of context, it slowly grows into something. Yet the last lines were in her own language all along, and the moment she heard them, she knew. However unfamiliar a script looks, you recognise your own language the instant you hear it spoken right. It's the same reason we notice an accent so fast, even in a language we share.</p>
+<p>I believe sound doesn't carry meaning by itself. Our minds create it, often in the moment we recognise something we already share. That moment is what I wanted to hold on to.</p>
+<p class="big">Our differences make us interesting. The similarities we don't notice might be what brings us together.</p>
+</section>
+<section class="colophon" data-im="2" data-dim=".2"><p>Svetimai (स्वेतिमै), 2026. Shown in Stereoscopus, the ReSound art installation collection, at Galerija Arka, Vilnius, 17 to 19 December 2026. Made at LMTA Vilnius during the ReSound masters, with IADT Dublin and Universidade Lusófona Lisbon.</p><p class="go"><a href="../escalator/">Escalator is Still, Moving</a><a href="../">All work</a></p></section>
+</main>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a)/(b - a)); return x*x*(3 - 2*x); };
+document.querySelector('.film button').onclick = e => { const d = document.createElement('div'), f = document.createElement('iframe'); d.className = 'fr'; f.src = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview'; f.title = 'Svetimai, the full film'; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true; d.append(f); e.currentTarget.replaceWith(d); d.scrollIntoView({ block:'center' }); f.focus(); };
+
+const secs = $$('main > section'), hero = secs[0], gather = document.querySelector('.gather'), meet = document.querySelector('.meet'), gp = $$('p', gather), pairs = $$('.pair'), verses = $$('.verse');
+const lt = hero.querySelector('.lt'), dv = hero.querySelector('.dv'), line = hero.querySelector('.line'), say = hero.querySelector('.say');
+const prog = el => clamp((scrollY - el.offsetTop)/(el.offsetHeight - innerHeight));
+const st = { a:0, b:0, m:0, dim:1, gather:0, gAlpha:0, light:0 }; let intro = still ? 1 : 0, mx = .5, my = .5, tx = .5, ty = .5;
+addEventListener('pointermove', e => { tx = e.clientX/innerWidth; ty = e.clientY/innerHeight; }, { passive:true });
+/* in the poem, moving across the words moves the light: left is red, right is teal */
+verses.forEach(v => { const b = v.querySelector('.both'); v.hand = null; const f = e => { const r = b.getBoundingClientRect(); v.hand = clamp((e.clientX - r.left)/r.width); frameText(); }; b.addEventListener('pointermove', f); b.addEventListener('pointerdown', f); b.addEventListener('pointerleave', () => { v.hand = null; frameText(); }); });
+
+function frameText(){
+  const y = scrollY, vh = innerHeight, W = innerWidth;
+  // title: two scripts arrive from two sides and settle on one line
+  const h = prog(hero), k = 1 - (1 - intro)**3, out = ss(.35, 1, h);
+  lt.style.transform = `translateX(${(-(1 - k)*62 + out*20).toFixed(2)}vw)`; dv.style.transform = `translateX(${((1 - k)*42 - out*30).toFixed(2)}vw)`;
+  lt.style.opacity = dv.style.opacity = 1 - out; line.style.transform = `scaleX(${k})`; line.style.opacity = 1 - ss(.7, 1, h); say.style.opacity = ss(.75, 1, intro)*(1 - ss(.05, .35, h));
+  // letters
+  const g = prog(gather); st.gather = ss(.22, .8, g); st.gAlpha = clamp((y - gather.offsetTop + vh*.7)/(vh*.6))*(1 - ss(.93, 1, g));
+  [[.0, .22], [.3, .52], [.6, .8]].forEach(([a, b], i) => { gp[i].style.opacity = (y > gather.offsetTop - vh*.3 ? 1 : 0)*ss(a - .06, a + .05, g + (i ? 0 : .06))*(1 - ss(b - .05, b + .03, g)); });
+  // words that were always related
+  const m = prog(meet)*pairs.length; st.light = ss(-.6, .1, (y - meet.offsetTop)/vh)*(1 - ss(-.9, 0, (y - meet.offsetTop - meet.offsetHeight + vh)/vh));
+  pairs.forEach((p, i) => { const l = clamp(m - i, i ? -.2 : 0, 1.2), on = (i ? ss(-.05, .1, l) : 1)*(i < pairs.length - 1 ? 1 - ss(.9, 1.05, l) : 1), far = 1 - ss(.0, .62, l), d = far*26; p.style.opacity = on;
+    p.children[0].style.transform = `translate(calc(-50% - ${d}vw),calc(-50% + ${(1 - far)*-.05}em)) scale(${1 + .1*(1 - far)})`; p.children[1].style.transform = `translate(calc(-50% + ${d}vw),-50%) scale(${1 + .1*(1 - far)})`;
+    p.querySelector('small').style.opacity = ss(.55, .2, l) ? 1 - ss(.35, .6, l) : 0; p.children[2].style.opacity = ss(.56, .72, l); });
+  // poem
+  verses.forEach(v => { const q = (y - v.offsetTop)/(v.offsetHeight - vh); if (q < -.6 || q > 1.5) return; const [r, t] = v.querySelectorAll('.both > p'), e = v.querySelector('.en'), s = v.hand ?? ss(.3, .62, q), inn = ss(-.22, .02, q), o = 1 - ss(.96, 1.16, q);
+    r.style.opacity = (1 - ss(.42, .95, s))*inn*o; t.style.opacity = ss(.05, .58, s)*inn*o; r.style.filter = `blur(${(ss(.5, 1, s)*7).toFixed(1)}px)`; t.style.filter = `blur(${(ss(.5, 0, s)*7).toFixed(1)}px)`; e.style.opacity = ss(.7, .82, q)*o; });
+  // which frame of the film lies under the light
+  const c = y + vh*.5; let i = secs.findIndex(x => c < x.offsetTop + x.offsetHeight); if (i < 0) i = secs.length - 1; const S = secs[i], N = secs[Math.min(i + 1, secs.length - 1)], f = ss(-.45, .45, (c - S.offsetTop - S.offsetHeight + vh*.45)/(vh*.9) - .0);
+  st.a = +S.dataset.im; st.b = +N.dataset.im; st.m = N === S ? 0 : f; st.dim = +S.dataset.dim*(1 - st.m) + N.dataset.dim*st.m; if (S === hero) st.dim *= 1 - .75*ss(.55, 1, h);
+}
+addEventListener('scroll', frameText, { passive:true }); addEventListener('resize', frameText); frameText();
+
+const cv = document.getElementById('table'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
+if (!gl) { const go = () => { intro = Math.min(1, intro + .012); frameText(); if (intro < 1) requestAnimationFrame(go); }; go(); } else {
+const prg = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]){ const x = gl.createShader(t); gl.shaderSource(x, '#version 300 es\nprecision highp float;\n' + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.linkProgram(p); return p; };
+const NOISE = `float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
+float fb(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*n(p); p = p*2.03 + 7.1; a *= .5; } return s; }`;
+const BG = prg('void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p*2. - 1., 0, 1); }', `
+out vec4 o; uniform vec2 R, M; uniform float T, K, D, L; uniform sampler2D A, B; ${NOISE}
+vec2 cov(vec2 p, float z){ float a = R.x/R.y, ia = 1.84; vec2 w = a > ia ? vec2(1., ia/a) : vec2(a/ia, 1.); return .5 + p*w/z; }
+void main(){
+  vec2 p = gl_FragCoord.xy/R - .5; p.y = -p.y; float asp = R.x/R.y; vec2 q = p*vec2(asp, 1.);
+  // ink in water: the picture itself is liquid
+  vec2 w1 = vec2(fb(q*1.6 + T*.05), fb(q*1.6 + 9. - T*.045)) - .47, w2 = vec2(fb(q*2.4 + w1*3. + T*.07), fb(q*2.4 + w1*3. + 5.)) - .47;
+  vec2 m = (p - (M - .5))*vec2(asp, 1.); float near = exp(-dot(m, m)*9.);
+  vec2 fl = w1*.035 + w2*(.018 + .05*near); float k = fb(q*2. + w1*2. + 3.), e = smoothstep(0., .3, K*1.3 - k); float wet = K*(1. - K)*4.;
+  vec3 a = texture(A, cov(p + fl + w2*wet*.3, 1.08)).rgb, b = texture(B, cov(p + fl - w2*wet*.3, 1.08)).rgb, c = mix(a, b, e);
+  c = pow(c, vec3(2.)); float g = dot(c, vec3(.3, .5, .2));
+  // the two lamps over the table. Where they cross, the light turns white
+  float lr = fb(q*1.3 + w1*2.2 + vec2(T*.05, 0.)), lt = fb(q*1.3 - w1*2.2 + vec2(20. - T*.05, 4.));
+  float sx = M.x - .5, rr = smoothstep(.42, -.62, p.x + sx*.5 + (lr - .5)*1.1), tt = smoothstep(-.42, .62, p.x + sx*.5 + (lt - .5)*1.1);
+  vec3 lamp = vec3(1., .035, .05)*rr*rr*(.3 + lr) + vec3(0., .62, .5)*tt*tt*(.3 + lt);
+  c = c*D*(.8 + .5*lamp*2.) + lamp*(.06 + .2*L)*(1. - D*.8) + lamp*g*.25*D;
+  c *= 1. - dot(p, p)*.9; c = pow(max(c, 0.), vec3(.5)); c += (h(gl_FragCoord.xy + fract(T)*37.) - .5)*.035; o = vec4(c, 1);
+}`);
+const PT = prg(`in vec2 aT; in vec3 aC; in vec4 aR; in float aG; uniform vec2 R; uniform float T, E, cell; out vec3 vC; out float vA; flat out vec2 vG;
+void main(){
+  float ph = aR.x*.55, e = smoothstep(ph, ph + .45, E); float side = aG < 48. ? -1. : 1.;           // Devanagari drifts in from the left, Lithuanian from the right
+  vec2 s = vec2(side*(.25 + aR.y*.95), aR.z*2.4 - 1.2); float t = T*.16;
+  s += .16*vec2(sin(s.y*3.1 + t*2. + aR.w*6.), cos(s.x*3.7 - t*1.7 + aR.x*6.)) + .07*vec2(sin(s.y*9. - t*3.), cos(s.x*8. + t*2.6)); s.y = mod(s.y + T*.018*(aR.w + .4) + 1.25, 2.5) - 1.25;
+  vec2 d = aT - s; float sw = sin(e*3.1416)*(.5 + aR.w*.6)*side; vec2 p = s + d*e + vec2(-d.y, d.x)*sw*.45;
+  float lum = dot(aC, vec3(.35, .5, .15)); gl_Position = vec4(p, 0, 1); gl_PointSize = cell*mix(.9 + aR.w*aR.w*2.6, .75 + .75*lum, e);
+  vec3 own = side < 0. ? vec3(1., .10, .10) : vec3(0., .78, .62); vC = mix(own*(.35 + .65*aR.y), pow(aC, vec3(.85))*1.55 + .03, e*e); vA = mix(.75, 1., e); vG = vec2(mod(aG, 12.), floor(aG/12.));
+}`, `in vec3 vC; in float vA; flat in vec2 vG; uniform sampler2D G; uniform float AL; out vec4 o; void main(){ float a = texture(G, (vG + gl_PointCoord)/vec2(12., 8.)).r; o = vec4(vC*a*vA*AL, 1); }`);
+// glyphs from both scripts
+const at = document.createElement('canvas'); at.width = 12*64; at.height = 8*64; const ax = at.getContext('2d');
+const D1 = ['स्वे','ति','मै','इ','वि','डे','यु','म्','ओ','रु','वी','ड्','क','ड','ल्','अ','क्क','रे','ना','दू','र','त्तु','नि','न्नु','नो','क्कु','म्बो','ळ्','ओ','र्म','चि','रि','दो','आँ','खों','में','ए','क','ही','स','प','ना','न','या','दि','न','त','व'], L1 = [...'SvetimaiŠypsenojNamaiKodėlAkysŽiūriĮManeTavoUgni'];
+function atlas(){ ax.fillStyle = '#000'; ax.fillRect(0, 0, at.width, at.height); ax.fillStyle = '#fff'; ax.textAlign = 'center'; ax.textBaseline = 'middle'; for (let i = 0; i < 96; i++){ ax.font = (i < 48 ? 34 : 46) + 'px Kalam'; ax.fillText(i < 48 ? D1[i] : L1[i - 48], (i%12)*64 + 32, Math.floor(i/12)*64 + 35); } }
+const tex = (unit, src, mip) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); };
+const load = n => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = 'img/' + n + '.jpg'; });
+let q = Math.min(devicePixelRatio || 1, 1.5), img0, count = 0, cell = 10, vao = gl.createVertexArray(), bufs = [], T = 0, last = 0, slow = 0;
+/* every letter gets a place in the picture of the hands */
+function seed(){
+  const W = innerWidth, H = innerHeight, want = W < 700 ? 5200 : 11000, c = Math.sqrt(W*H/want), nx = Math.ceil(W/c), ny = Math.ceil(H/c); cell = c;
+  const k = document.createElement('canvas'); k.width = nx; k.height = ny; const x = k.getContext('2d', { willReadFrequently:true }), s = Math.max(nx/img0.width, ny/img0.height); x.drawImage(img0, (nx - img0.width*s)/2, (ny - img0.height*s)/2, img0.width*s, img0.height*s); const px = x.getImageData(0, 0, nx, ny).data;
+  const a = new Float32Array(nx*ny*10); count = nx*ny; let o = 0;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ const z = (j*nx + i)*4, lith = Math.random() < .12 + .76*i/nx; a.set([(i + .5)/nx*2 - 1, 1 - (j + .5)/ny*2, px[z]/255, px[z+1]/255, px[z+2]/255, Math.random(), Math.random(), Math.random(), Math.random(), Math.floor(Math.random()*48) + (lith ? 48 : 0)], o); o += 10; }
+  gl.bindVertexArray(vao); if (!bufs.length) bufs = [gl.createBuffer()]; gl.bindBuffer(gl.ARRAY_BUFFER, bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW);
+  [['aT', 2, 0], ['aC', 3, 2], ['aR', 4, 5], ['aG', 1, 9]].forEach(([nm, sz, off]) => { const l = gl.getAttribLocation(PT, nm); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, sz, gl.FLOAT, false, 40, off*4); }); gl.bindVertexArray(null);
+}
+const size = () => { cv.width = Math.round(innerWidth*q); cv.height = Math.round(innerHeight*q); gl.viewport(0, 0, cv.width, cv.height); };
+let rz, lw = innerWidth; addEventListener('resize', () => { size(); clearTimeout(rz); rz = setTimeout(() => { if (img0 && lw !== innerWidth){ lw = innerWidth; seed(); } }, 250); }); size();
+const UB = Object.fromEntries(['R','M','T','K','D','L','A','B'].map(k => [k, gl.getUniformLocation(BG, k)])), UP = Object.fromEntries(['R','T','E','cell','G','AL'].map(k => [k, gl.getUniformLocation(PT, k)])), empty = gl.createVertexArray();
+Promise.all([Promise.all(['hands','writing','table','pages','drift'].map(load)), document.fonts.load('34px Kalam', 'स्वे'), document.fonts.load('46px Kalam', 'Sš')]).then(([im]) => { im.forEach((i, k) => tex(k, i)); atlas(); tex(5, at); img0 = im[0]; seed(); requestAnimationFrame(t => { last = t; loop(t); }); });
+function loop(now){
+  const raw = now - last, dt = Math.min(.05, raw/1000); last = now; if (!still) T += dt;
+  if (intro < 1){ intro = Math.min(1, intro + dt/2.6); frameText(); }
+  mx += (tx - mx)*.05; my += (ty - my)*.05; if (scrollY < innerHeight*2) hero.style.setProperty('--s', ((mx - .5)*2 + .35*Math.sin(T*.5)).toFixed(3));
+  gl.disable(gl.BLEND); gl.useProgram(BG); gl.bindVertexArray(empty); gl.uniform2f(UB.R, cv.width, cv.height); gl.uniform2f(UB.M, mx, my); gl.uniform1f(UB.T, T + 4); gl.uniform1f(UB.K, st.m); gl.uniform1f(UB.D, st.dim); gl.uniform1f(UB.L, st.light); gl.uniform1i(UB.A, st.a); gl.uniform1i(UB.B, st.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if (st.gAlpha > .004){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(PT); gl.bindVertexArray(vao); gl.uniform1f(UP.T, T); gl.uniform1f(UP.E, st.gather); gl.uniform1f(UP.cell, cell*q*1.5); gl.uniform1i(UP.G, 5); gl.uniform1f(UP.AL, st.gAlpha); gl.drawArrays(gl.POINTS, 0, count); }
+  if (raw > 34){ if (++slow > 40 && q > .6){ q *= .75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+  window.__ok = intro >= 1; requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

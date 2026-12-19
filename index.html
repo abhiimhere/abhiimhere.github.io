@@ -72,7 +72,7 @@ a:hover{color:var(--vu)}
 @keyframes rec-blink{0%,45%{opacity:1}55%,95%{opacity:.15}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.top .me.rec .dot::after{animation:none}}
 .top nav{position:relative;display:flex;gap:2px;padding:5px}
-.top nav a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--paper);opacity:.82;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;transition:opacity .2s,color .2s}
+.top nav a{position:relative;z-index:1;white-space:nowrap;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--paper);opacity:.82;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;transition:opacity .2s,color .2s}
 .top nav a:hover{opacity:1;color:var(--paper)}
 .top nav a.on{opacity:1;color:var(--vu)}
 .top nav .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(227,163,59,.14);box-shadow:inset 0 0 0 1px rgba(227,163,59,.35);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -133,6 +133,16 @@ h2{font-weight:300;font-size:clamp(34px,4.8vw,60px);letter-spacing:-.03em;line-h
 .go:hover span{background:var(--graphite)}
 .mount{position:absolute;inset:0;background:#000}
 .mount iframe,.mount>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* sound art: each piece is a wide frame that opens its own page */
+.work.art{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px 44px}
+.work.art .frame{grid-column:1/-1;display:block;border-radius:6px;overflow:hidden;background:#000}
+.work.art .frame img{display:block;width:100%;aspect-ratio:2560/486;object-fit:cover;transition:transform .8s ease}
+.work.art .frame:hover img{transform:scale(1.025)}
+.work.art h3{font-size:clamp(26px,3vw,36px);font-weight:400;letter-spacing:-.02em}
+.work.art .btn{margin-top:10px}
+@media (max-width:860px){.work.art{grid-template-columns:1fr}.work.art .frame img{aspect-ratio:2/1}}
+@media (prefers-reduced-motion:reduce){.work.art .frame img{transition:none}}
 
 /* research trio */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
@@ -299,6 +309,7 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
   <a class="me glass" href="#"><span class="dot" aria-hidden="true"></span>Abhinav K Jayan</a>
   <nav class="glass" aria-label="Sections"><span class="ind" aria-hidden="true"></span>
     <a href="#film">Film</a>
+    <a href="#soundart">Sound Art</a>
     <a href="#research">Research</a>
     <a href="#music">Music</a>
     <a href="#about">About</a>
@@ -397,6 +408,37 @@ footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
   </div>
 
   <p class="more">Also: live mixing engineer on <em>Tulasi Dalamulache</em>, a 15-input analog broadcast mix for an FTII multicamera concert (2024). Associate recordist and music mix engineer on <a href="https://youtu.be/Mg1MGxDmyRU" target="_blank" rel="noopener">Trigger</a>. Assistant sound recordist on <a href="https://www.youtube.com/watch?v=2e14RPQK-6E" target="_blank" rel="noopener">In Pursuit of Purple</a>.</p>
+</section>
+
+<section id="soundart" aria-labelledby="soundart-h">
+  <h2 id="soundart-h">Sound Art</h2>
+  <p class="lede">Two pieces made in Vilnius in the winter of 2026. Each one has its own page.</p>
+
+  <div class="work art">
+    <a class="frame" href="svetimai/" aria-label="Open Svetimai"><img src="svetimai/img/triptych.jpg" alt="Three screens side by side, with hands writing on paper in red and teal light" loading="lazy"></a>
+    <div>
+      <h3>Svetimai</h3>
+      <p class="role">Triple-screen film <i class="sep">|</i> Four-channel sound</p>
+      <p class="when">Stereoscopus, Galerija Arka, Vilnius <i class="sep">|</i> December 2026</p>
+    </div>
+    <div>
+      <p class="d">A Lithuanian woman and I learn each other's language, one word at a time. We translate a poem I wrote in a script she cannot read, and meaning slowly emerges for both of us.</p>
+      <a class="btn" href="svetimai/">Open Svetimai</a>
+    </div>
+  </div>
+
+  <div class="work art">
+    <a class="frame" href="escalator/" aria-label="Open Escalator is Still, Moving"><img src="escalator/img/strip.jpg" alt="Looking along a long escalator in a steel tunnel, the sides blurred by movement and the centre still" loading="lazy"></a>
+    <div>
+      <h3>Escalator is Still, Moving</h3>
+      <p class="role">Soundscape <i class="sep">|</i> Stereo</p>
+      <p class="when">LMTA Vilnius <i class="sep">|</i> December 2026</p>
+    </div>
+    <div>
+      <p class="d">One life heard as one continuous ride, composed from the escalators, trains and church bells of Lithuania. We cannot be sure where it is going, only that it is moving.</p>
+      <a class="btn" href="escalator/">Open Escalator</a>
+    </div>
+  </div>
 </section>
 
 <section id="research" aria-labelledby="research-h">
