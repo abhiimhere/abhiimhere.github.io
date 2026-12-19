@@ -109,6 +109,7 @@ function read(){
 }
 addEventListener('scroll', read, { passive:true }); addEventListener('resize', read); read();
 
+if (!gl){ const f = () => cv.style.filter = scene > 3.6 ? 'grayscale(1) brightness(1.5) opacity(.25)' : 'brightness(.6)'; document.documentElement.style.background = '#e6e7e9'; addEventListener('scroll', f, { passive:true }); f(); }
 if (gl){
 const FS = `#version 300 es
 precision highp float; out vec4 o; uniform vec2 R; uniform float T, ride, S, V, D; uniform sampler2D A, B, C;

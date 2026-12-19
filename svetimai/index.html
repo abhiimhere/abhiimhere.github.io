@@ -138,7 +138,7 @@ function frameText(){
 addEventListener('scroll', frameText, { passive:true }); addEventListener('resize', frameText); frameText();
 
 const cv = document.getElementById('table'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
-if (!gl) { const go = () => { intro = Math.min(1, intro + .012); frameText(); if (intro < 1) requestAnimationFrame(go); }; go(); } else {
+if (!gl) { const dim = () => cv.style.filter = `brightness(${(.1 + st.dim*.85).toFixed(2)})`; addEventListener('scroll', dim, { passive:true }); dim(); const go = () => { intro = Math.min(1, intro + .012); frameText(); if (intro < 1) requestAnimationFrame(go); }; go(); } else {
 const prg = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]){ const x = gl.createShader(t); gl.shaderSource(x, '#version 300 es\nprecision highp float;\n' + s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); } gl.linkProgram(p); return p; };
 const NOISE = `float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y); }
