@@ -40,6 +40,8 @@ nav .play:hover{text-decoration:none;background:#fff}
 #th{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:5;pointer-events:none}
 #stage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
 #reel{position:absolute}#reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* YouTube squeezes very wide films to 4:1, so the picture is drawn back out to its own shape */
+#reel #yt{width:calc(100%/1.32);transform:scaleX(1.32);transform-origin:0 0}
 #shield{position:absolute;inset:0;touch-action:pan-y}.close #shield{cursor:grab;touch-action:none}
 .film #ink{visibility:hidden}
 .film #stage{opacity:1;visibility:visible;pointer-events:auto}.film header,.film .hero nav{visibility:hidden}
@@ -134,7 +136,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pause = do
 const set = v => { run = v; pause.textContent = v ? 'Pause' : 'Move'; }; pause.onclick = () => set(!run); set(run);
 /* ---------- the film ---------- */
 const $ = i => document.getElementById(i), B = document.body, pp = $('pp'), seek = $('seek'), stage = $('stage'), reel = $('reel'), shield = $('shield'), coarse = matchMedia('(pointer: coarse)').matches;
-const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 16/3;   // three 16:9 screens side by side
+const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 5.28;   // three 16:9 screens side by side
 const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0');
 let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, pan = .5, to = .5, failed = false, hush = 0;
 /* read the screen and give the film all of it: the whole width, or the full height with the sides a drag away */
