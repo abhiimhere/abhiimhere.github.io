@@ -50,6 +50,15 @@ nav .play:hover{text-decoration:none;background:#fff}
 .film .bar{background:linear-gradient(transparent,rgba(0,0,0,.72));height:110px;padding-top:26px}
 #seek{flex:1;min-width:0}.bar .only{display:none}.film .bar .only{display:grid}
 #view{width:auto;padding:0 6px}
+/* close up: a small map of the three screens. Press one to go there, or slide along it */
+#map{position:absolute;left:50%;bottom:104px;width:min(330px,62%);aspect-ratio:5.28;transform:translateX(-50%);background:url(img/triptych.jpg) center/100% 100%;border-radius:3px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;cursor:pointer;touch-action:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 26px rgba(0,0,0,.55)}
+.film.close:not(.drive) #map{opacity:1;visibility:visible;pointer-events:auto}.film.close.idle #map{opacity:0;pointer-events:none}
+#map button{position:absolute;top:0;bottom:0;padding:0}#map button:nth-of-type(1){left:0;width:32.5%}#map button:nth-of-type(2){left:32.5%;width:35%}#map button:nth-of-type(3){right:0;width:32.5%}
+#map i{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 999px rgba(6,2,4,.0);pointer-events:none}
+#map::before{content:"";position:absolute;inset:0;background:rgba(6,2,4,.3);border-radius:3px}
+.room{padding:clamp(24px,4vh,50px) 22px 0;display:flex;flex-direction:column;align-items:center;scroll-margin-top:0}
+#plan{display:block;width:min(94vw,calc(100svh - 225px),860px);min-width:min(94vw,420px);aspect-ratio:1}
+.room p{max-width:44em;margin:8px 0 0;font-size:17px;line-height:1.55;color:#e0cfd0;text-align:center}
 body.drive .bar>:not(#shut):not(#full):not(#pp):not(.name){visibility:hidden}body.drive.film #pp,body.drive.film .name{visibility:hidden}body.drive.film .bar{background:none;pointer-events:none}body.drive.film .bar button{pointer-events:auto}body.drive #stage{bottom:84px}
 .max{overflow:hidden}.max #th{position:fixed;height:100%;z-index:20}
 .turn #th{left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
@@ -94,11 +103,13 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 <p lang="sa">तव वायुः मम वायुः<br>तव अग्निः मम अग्निः<br>एकं हृदयम् एकं जीवनम्<br>भिन्नः केवलं ध्वनिः</p><p lang="lt">TAVO ORAS, MANO ORAS<br>TAVO UGNIS, MANO UGNIS<br>VIENA ŠIRDIS, VIENAS GYVENIMAS<br>ATSKIRTI TIK GARSŲ</p>
 <p lang="lt-Deva">सेसे, तवो शीप्सेनोय्<br>मानो नमै<br>कोदेल् तवो आकीस्<br>झ़्यूरी ई मने स्वेतिमै</p><p lang="lt">SESE, TAVO ŠYPSENOJ<br>MANO NAMAI<br>KODĖL TAVO AKYS<br>ŽIŪRI Į MANE SVETIMAI</p>
 </div>
-<nav aria-label="Svetimai"><h1>Svetimai, 2026</h1><div><button class="play" type="button">Watch the film</button><a href="#read">Read</a><button id="pause" type="button">Pause</button></div></nav>
+<nav aria-label="Svetimai"><h1>Svetimai, 2026</h1><div><button class="play" type="button">Watch the film</button><a href="#room">The room</a><a href="#read">Read</a><button id="pause" type="button">Pause</button></div></nav>
 <div id="th"><div id="stage"><div id="reel"><div id="yt"></div></div><div id="shield"></div></div>
+<div id="map" role="group" aria-label="Screens"><button type="button" aria-label="Left screen"></button><button type="button" aria-label="Centre screen"></button><button type="button" aria-label="Right screen"></button><i></i></div>
 <div class="bar" role="group" aria-label="Film player"><button id="pp" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Svetimai</span><input id="seek" type="range" min="0" max="1066" step="1" value="0" aria-label="Position in the film"><span class="time"><span id="now">0:00</span><b> / <span id="dur">17:46</span></b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="view" class="only" type="button">Close up</button><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button><button id="shut" class="only" type="button" aria-label="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6l6-6L19.4 6l-6 6 6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div></div>
 </div>
 <main>
+<section class="room" id="room" aria-label="The installation from above"><canvas id="plan" role="img" aria-label="The installation seen from above. Three screens make the left, front and right sides of a square, with a speaker in each corner. Coloured particles move out from each speaker as it sounds."></canvas><p>The installation from above, with a screen on three sides and a speaker in each corner. The particles start at the speaker their sound comes from, so you can see the four-channel mix move through the room.</p></section>
 <article class="read" id="read">
 <h2>The idea</h2>
 <p>The more I travel, the more I find people both more unique and more similar than I expected. Their faces are different, but the laughter is the same. Their languages are different, yet the word for mother is almost the same. In Vilnius I kept noticing this. I saw a family sitting close together, and someone taking extra care for another person, and it felt like home. But I also felt how people here often see me as foreign first.</p>
@@ -140,7 +151,7 @@ const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pUL
 const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0');
 let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, pan = .5, to = .5, failed = false, hush = 0;
 /* read the screen and give the film all of it: the whole width, or the full height with the sides a drag away */
-const lay = () => { const turned = (max || fsOn()) && coarse && innerHeight > innerWidth && B.classList.contains('film'); B.classList.toggle('turn', turned); B.classList.toggle('max', max || turned); const w = stage.clientWidth, h = stage.clientHeight; let fw = Math.min(w, h*WIDE), fh = fw/WIDE; if (close && !failed){ fh = h; fw = h*WIDE; if (fw < w){ fw = w; fh = w/WIDE; } } if (failed){ fw = w; fh = h; } Object.assign(reel.style, { width:fw + 'px', height:fh + 'px', top:(h - fh)/2 + 'px', left:(w - fw)*pan + 'px' }); };
+const lay = () => { const turned = (max || fsOn()) && coarse && innerHeight > innerWidth && B.classList.contains('film'); B.classList.toggle('turn', turned); B.classList.toggle('max', max || turned); const w = stage.clientWidth, h = stage.clientHeight; let fw = Math.min(w, h*WIDE), fh = fw/WIDE; if (close && !failed){ fh = h; fw = h*WIDE; if (fw < w){ fw = w; fh = w/WIDE; } } if (failed){ fw = w; fh = h; } Object.assign(reel.style, { width:fw + 'px', height:fh + 'px', top:(h - fh)/2 + 'px', left:(w - fw)*pan + 'px' }); const seeW = Math.min(1, w/fw); $('map').querySelector('i').style.cssText = `width:${seeW*100}%;left:${(1 - seeW)*pan*100}%`; };
 const glide = () => { if (Math.abs(to - pan) > .0004){ pan += (to - pan)*.09; lay(); } if (B.classList.contains('film')) requestAnimationFrame(glide); };
 const on = () => state === 1 || state === 3;
 const sync = () => { pp.setAttribute('aria-label', on() ? 'Pause the film' : 'Play the film'); pp.firstElementChild.innerHTML = on() ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; };
@@ -160,25 +171,62 @@ window.onYouTubeIframeAPIReady = () => { yt = new YT.Player('yt', { videoId:FILM
   onReady:() => { ready = true; level(); if (want) yt.playVideo(); }, onError:fall,
   onStateChange:e => { state = e.data; if (state === 1){ B.classList.add('going'); const d = yt.getDuration(); if (d){ seek.max = Math.floor(d); $('dur').textContent = fmt(d); } wake(); } if (state === 0) shut(); if (state === 2) B.classList.remove('idle'); sync(); } } }); };
 addEventListener('load', () => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = fall; document.head.append(s); });
-const go = big => { B.classList.add('film'); want = true; if (scrollY > 40) scrollTo({ top:0 }); if (failed) drive(); else if (ready) yt.playVideo(); if (big) full(true); lay(); requestAnimationFrame(glide); wake(); };
+const go = (big, here) => { B.classList.add('film'); want = true; if (scrollY > 40 && !here) scrollTo({ top:0 }); if (failed) drive(); else if (ready) yt.playVideo(); if (big) full(true); lay(); requestAnimationFrame(glide); wake(); };
 const shut = () => { want = false; if (ready) yt.pauseVideo(); if (failed) reel.innerHTML = ''; if (fsOn()) fsEnd(); max = false; state = 2; B.classList.remove('film', 'going', 'idle', 'turn', 'max'); sync(); play.focus({ preventScroll:true }); };
 /* full screen, and on phones the long side of the screen */
 const full = v => { if (v && fsAsk){ Promise.resolve(fsAsk.call(root, { navigationUI:'hide' })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => { max = true; lay(); }); } else if (v) max = true; else { max = false; if (fsOn()) fsEnd(); } lay(); };
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, () => { $('full').setAttribute('aria-label', fsOn() ? 'Leave full screen' : 'Full screen'); if (!fsOn()){ try { screen.orientation.unlock(); } catch (x){} } setTimeout(lay, 60); }));
 $('full').onclick = () => { const v = !(fsOn() || max); if (v && !B.classList.contains('film')) return go(true); full(v); };
 play.onclick = () => go(coarse && Math.min(innerWidth, innerHeight) < 600);
-pp.onclick = () => { if (!B.classList.contains('film')) return play.onclick(); if (ready) on() ? yt.pauseVideo() : yt.playVideo(); };
+pp.onclick = () => { if (!B.classList.contains('film')) return window.roomSeen && roomSeen() && !failed ? go(false, true) : play.onclick(); if (ready) on() ? yt.pauseVideo() : yt.playVideo(); };
 $('shut').onclick = shut; $('view').onclick = () => { close = !close; to = pan = .5; B.classList.toggle('close', close); $('view').textContent = close ? 'Whole film' : 'Close up'; lay(); };
+/* the three screens */
+const MID = [.1625, .5, .8375], map = $('map'), toScreen = q => { const w = stage.clientWidth, fw = reel.offsetWidth; if (fw > w) to = Math.max(0, Math.min(1, (q*fw - w/2)/(fw - w))); wake(); };
+[...map.querySelectorAll('button')].forEach((b, i) => b.onclick = e => { if (!slid) toScreen(MID[i]); }); let slid = false, held = null; const frac = e => { const r = map.getBoundingClientRect(); return B.classList.contains('turn') ? (e.clientY - r.top)/r.height : (e.clientX - r.left)/r.width; };
+map.onpointerdown = e => { held = frac(e); slid = false; }; addEventListener('pointermove', e => { if (held === null) return; const q = frac(e); if (slid || Math.abs(q - held) > .03){ slid = true; toScreen(q); } }); addEventListener('pointerup', () => { held = null; setTimeout(() => slid = false, 0); }); addEventListener('pointercancel', () => held = null);
 seek.oninput = () => { dragging = true; seek.style.setProperty('--p', seek.value/seek.max*100 + '%'); $('now').textContent = fmt(+seek.value); if (ready) yt.seekTo(+seek.value, false); }; seek.onchange = () => { dragging = false; if (ready) yt.seekTo(+seek.value, true); };
 setInterval(() => { if (!ready || dragging || !yt.getCurrentTime || !want) return; const t = yt.getCurrentTime() || 0; seek.value = t; seek.style.setProperty('--p', t/seek.max*100 + '%'); seek.setAttribute('aria-valuetext', fmt(t)); $('now').textContent = fmt(t); }, 250);
 let g = null; const along = e => B.classList.contains('turn') ? e.clientY : e.clientX;
 shield.onpointerdown = e => { shield.setPointerCapture(e.pointerId); g = { x:along(e), p:to, moved:false }; };
 shield.onpointermove = e => { if (!g) return; const d = along(e) - g.x; if (Math.abs(d) > 6) g.moved = true; const spare = reel.offsetWidth - stage.clientWidth; if (close && spare > 0) to = Math.max(0, Math.min(1, g.p - d/spare)); };
 shield.onpointerup = e => { const wasIdle = B.classList.contains('idle'); if (g && !g.moved && !(coarse && wasIdle)) pp.click(); g = null; }; shield.onpointercancel = () => g = null;
-addEventListener('keydown', e => { if (!B.classList.contains('film') || e.target.closest('button,input,a')) return; if (e.key === ' '){ e.preventDefault(); pp.click(); } if (e.key === 'f') full(!(fsOn() || max)); if (e.key === 'Escape' && !fsOn()) shut(); });
+addEventListener('keydown', e => { if (!B.classList.contains('film') || e.target.closest('button,input,a')) return; if (e.key === ' '){ e.preventDefault(); pp.click(); } if (close && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ e.preventDefault(); const w = stage.clientWidth, fw = reel.offsetWidth, at = (to*(fw - w) + w/2)/fw, k = MID.reduce((b, v, i) => Math.abs(v - at) < Math.abs(MID[b] - at) ? i : b, 0); toScreen(MID[Math.max(0, Math.min(2, k + (e.key === 'ArrowLeft' ? -1 : 1)))]); } if (e.key === 'f') full(!(fsOn() || max)); if (e.key === 'Escape' && !fsOn()) shut(); });
 addEventListener('resize', lay); lay(); level(); sync();
 new IntersectionObserver(e => document.querySelector('.bar').classList.toggle('solid', e[0].intersectionRatio < .98), { threshold:[0, .5, .98] }).observe(document.querySelector('.hero'));
 let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe(document.querySelector('.hero'));
+
+/* ---------- the room from above: particles and trace drawn from the real four-channel mix ---------- */
+(() => {
+  const sec = $('room'), c = $('plan'), x = c.getContext('2d'), film = new Image(); film.src = 'img/triptych.jpg';
+  const AT = [[-1, -1], [1, -1], [-1, 1], [1, 1]], HUE = [[255, 62, 58], [38, 214, 184], [255, 150, 118], [150, 226, 255]], FPS = 12.5;   // front left, front right, back left, back right
+  let N = 0, P = 0, lv, tr, near = false, last = 0, clock = 41, shown = 0, beat = 0, got = false; const ps = [], debt = [0, 0, 0, 0], soft = HUE.map(h => { const s = document.createElement('canvas'); s.width = s.height = 64; const q = s.getContext('2d'), g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${h},1)`); g.addColorStop(.18, `rgba(${h},.55)`); g.addColorStop(1, `rgba(${h},0)`); q.fillStyle = g; q.fillRect(0, 0, 64, 64); return s; });
+  const load = () => { if (got) return; got = true; fetch('room.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { [N, P] = new Uint32Array(b, 0, 2); lv = new Uint8Array(b, 8, N*12); tr = new Int8Array(b, 8 + N*12, N*P*2); requestAnimationFrame(t => { last = t; loop(t); }); }).catch(() => sec.remove()); };
+  new IntersectionObserver(e => { near = e[0].isIntersecting; if (near) load(); }, { rootMargin:'200px' }).observe(c);
+  window.roomSeen = () => { const r = c.getBoundingClientRect(); return r.top < innerHeight*.75 && r.bottom > innerHeight*.25; };
+  const level = (f, ch, b) => { const i = Math.min(N - 2, Math.floor(f)), q = f - i, k = ch*3 + b; return (lv[i*12 + k]*(1 - q) + lv[(i + 1)*12 + k]*q)/255*1.6; };
+  function loop(now){
+    requestAnimationFrame(loop); const dt = Math.min(.05, (now - last)/1000); last = now; if (!near) return;
+    /* follow the film when it plays. Before that, the mix runs on silently */
+    let moving = true; if (ready && want && yt.getCurrentTime){ const t = yt.getCurrentTime() || 0; if (t !== beat){ beat = t; if (Math.abs(clock - t) > .35) clock = t; } moving = state === 1; } else if (still) moving = false;
+    if (moving) clock += dt; if (clock > N/FPS - 1) clock = 0; const f = Math.max(0, clock*FPS), heard = ready && want;
+    const d = Math.min(devicePixelRatio || 1, 2), S = c.clientWidth; if (c.width !== Math.round(S*d)){ c.width = c.height = Math.round(S*d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, S, S);
+    const m = S*.075, R = S/2 - m, o = S/2, bar = Math.max(9, S*.022), amp = heard ? 1 : .72; shown += ((moving ? 1 : .55) - shown)*.05;
+    /* light from each screen falls into the room */
+    for (const [gx, gy, ex, ey, col] of [[-1, 0, -.25, 0, '226,52,52'], [0, -1, 0, -.25, '205,120,150'], [1, 0, .25, 0, '40,160,142']]){ const g = x.createLinearGradient(o + gx*R, o + gy*R, o + ex*R, o + ey*R); g.addColorStop(0, `rgba(${col},.26)`); g.addColorStop(1, `rgba(${col},0)`); x.fillStyle = g; x.fillRect(o - R, o - R, R*2, R*2); }
+    x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 1; x.beginPath(); for (const [a, b] of AT){ x.moveTo(o + a*R*.9, o + b*R*.9); x.lineTo(o, o); } x.stroke();
+    if (film.complete && film.naturalWidth){ const W = film.naturalWidth, H = film.naturalHeight, L = R*2, part = i => [[0, .325], [.327, .347], [.676, .324]][i]; [[0, -Math.PI/2, o - R - bar, o + R], [1, 0, o - R, o - R - bar], [2, Math.PI/2, o + R + bar, o - R]].forEach(([i, a, px, py]) => { x.save(); x.translate(px, py); x.rotate(a); const [s, w] = part(i); x.drawImage(film, s*W, H*.46, w*W, H*.1, 0, 0, L, bar); x.restore(); }); }
+    /* each speaker sends out its own sound, and the streams meet in the middle */
+    let cx = 0, cy = 0, sum = 1e-6; const tot = AT.map(([a, b], ch) => { const l = [0, 1, 2].map(k => level(f, ch, k)), e = l[0] + l[1] + l[2]; cx += a*e*e; cy += b*e*e; sum += e*e; if (moving && !still){ debt[ch] += e*e*dt*(S < 500 ? 120 : 210)*amp; while (debt[ch] > 1 && ps.length < 1500){ debt[ch]--; const r = Math.random()*(l[0]*.7 + l[1] + l[2]*1.6), k = r < l[0]*.7 ? 0 : r < l[0]*.7 + l[1] ? 1 : 2, an = Math.atan2(-b, -a) + (Math.random() - .5)*1.35, v = [.2, .34, .5][k]*(.6 + e*.8)*(.7 + Math.random()*.6); ps.push({ ch, k, x:a*.9, y:b*.9, u:Math.cos(an)*v, v:Math.sin(an)*v, t:0, l:[4.6, 3.6, 2.3][k]*(.7 + Math.random()*.6), s:Math.random()*9 }); } debt[ch] = Math.min(debt[ch], 3); } return e; }); cx /= sum; cy /= sum;
+    x.globalCompositeOperation = 'lighter';
+    for (let i = ps.length - 1; i >= 0; i--){ const p = ps[i]; if (moving){ p.t += dt; if (p.t > p.l){ ps[i] = ps[ps.length - 1]; ps.pop(); continue; } const q = p.t*1.3 + p.s; p.u += (Math.sin(p.y*5 + q)*.22 + (cx*.7 - p.x)*.16)*dt; p.v += (Math.cos(p.x*5 + q)*.22 + (cy*.7 - p.y)*.16)*dt; p.x += p.u*dt; p.y += p.v*dt; if (Math.abs(p.x) > .97){ p.u *= -.6; p.x = Math.sign(p.x)*.97; } if (Math.abs(p.y) > .97){ p.v *= -.6; p.y = Math.sign(p.y)*.97; } }
+      const a = Math.min(1, p.t*4)*(1 - p.t/p.l), z = [17, 8.5, 5][p.k]*S/640; x.globalAlpha = a*[.3, .75, 1][p.k]*shown*amp; x.drawImage(soft[p.ch], o + p.x*R - z, o + p.y*R - z, z*2, z*2); }
+    /* the oscilloscope line: it leans towards the speaker that is sounding */
+    x.save(); x.beginPath(); x.rect(o - R, o - R, R*2, R*2); x.clip(); x.lineJoin = 'round'; for (let k = 5; k >= 0; k--){ const i = Math.floor(f) - k; if (i < 0) continue; x.globalAlpha = Math.pow(.62, k)*.85*shown*amp; x.strokeStyle = k ? '#ff9d9a' : '#fff'; x.lineWidth = k ? 1 : 1.5; x.beginPath(); const s = R*1.35/127, b = i*P*2; let X = o + tr[b]*s, Y = o - tr[b + 1]*s; x.moveTo(X, Y); for (let j = 1; j < P; j++){ const nx = o + tr[b + j*2]*s, ny = o - tr[b + j*2 + 1]*s; x.quadraticCurveTo(X, Y, (X + nx)/2, (Y + ny)/2); X = nx; Y = ny; } x.stroke(); } x.restore();
+    AT.forEach(([a, b], ch) => { const e = Math.min(1.6, tot[ch]), X = o + a*R*.9, Y = o + b*R*.9, z = S*(.035 + e*.055); x.globalAlpha = Math.min(1, .25 + e*.6)*shown; x.drawImage(soft[ch], X - z, Y - z, z*2, z*2); x.globalAlpha = 1; x.fillStyle = `rgb(${HUE[ch]})`; x.beginPath(); x.arc(X, Y, S*.009 + e*S*.005, 0, 7); x.fill(); });
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  window.__room = t => { clock = t; };
+})();
 
 /* Every page of the poem becomes a distance field, so one script can grow into the other as ink does */
 const pages = [...document.querySelectorAll('.poem p')].map(p => ({ dev: p.lang !== 'lt', lines: p.innerHTML.split('<br>') }));
