@@ -18,39 +18,51 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:linear-gradient(rgba(7,3,4,0),rgba(7,3,4,.28) 35%,rgba(7,3,4,.75) 70%,#070304)}
+html{scroll-behavior:smooth;overflow-anchor:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(7,3,4,0) 66%,rgba(7,3,4,.28) 78%,rgba(7,3,4,.75) 90%,#070304),linear-gradient(#070304,rgba(7,3,4,.7) 8%,rgba(7,3,4,0) 24%)}
 body{margin:0;background:#070304;color:#f4eaea;font:400 18px/1.4 Anek,system-ui,sans-serif}
 a,button{color:inherit;font:inherit}
 a{text-decoration-thickness:1px;text-underline-offset:5px}
 :focus-visible{outline:2px solid #fff;outline-offset:5px}
 #ink{position:absolute;inset:0;width:100%;height:100%}
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden}
-header,nav{position:absolute;left:0;right:0;padding:0 clamp(20px,3.4vw,56px);z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 28px}
+/* the opening: the poster's portrait and lettering, held still */
+.open{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center;padding:76px clamp(20px,5.4vw,96px) 110px;background:#000}
+.open::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;pointer-events:none;background:linear-gradient(rgba(7,3,4,0),rgba(7,3,4,.5) 50%,#070304)}
+.open .art{position:absolute;top:50%;right:clamp(-120px,-2vw,0px);height:min(112svh,72vw);width:auto;transform:translateY(-51%);filter:brightness(1.35)}
+.open .say{position:relative;z-index:1;width:min(47vw,760px)}
+h1{margin:0 0 26px;line-height:0}h1 img{width:100%;height:auto}
+.open .by{margin:0 0 20px;font-size:clamp(17px,1.5vw,22px);letter-spacing:.34em;text-transform:uppercase}
+.open p{margin:0 0 6px;max-width:30em;color:#e9dcdc;line-height:1.5}
+.open nav{margin-top:30px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px}
+header{position:absolute;left:0;right:0;padding:0 clamp(20px,5.4vw,96px);z-index:2}
 header{top:clamp(16px,2.8vh,30px);font-size:16px}
 header a{text-decoration:none}header a:hover{text-decoration:underline}
-nav{bottom:calc(84px + clamp(4px,1.4vh,16px))}
-nav div{display:flex;align-items:center;flex-wrap:wrap;gap:10px 28px}
-h1{margin:0;font-size:18px;font-weight:400}
+.foot{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,56px);z-index:1;padding:0 clamp(20px,5.4vw,96px) 70px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;flex-wrap:wrap}.foot p{margin:0}
+
+
 button{background:none;border:0;padding:8px 0;cursor:pointer}
-nav button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.foot button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 nav .play{background:#f4eaea;color:#1b0a0e;border-radius:40px;padding:13px 26px 11px}
 nav .play:hover{text-decoration:none;background:#fff}
 .poem{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* the film takes the place of the poem and uses all the screen there is */
-#th{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;z-index:5;pointer-events:none}
-#stage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
-#reel{position:absolute}#reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* the film opens above the poster, in a frame that takes its own shape: the long strip, or one screen close up */
+#th{position:relative;z-index:5;width:100%;height:0}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.full #stage{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),#000 url(img/words.webp) 50% 45%/cover}
+#reel{position:absolute;transform-origin:0 0}#reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* YouTube squeezes very wide films to 4:1, so the picture is drawn back out to its own shape */
 #reel #yt{width:calc(100%/1.3125);transform:scaleX(1.3125);transform-origin:0 0}
 #shield{position:absolute;inset:0;touch-action:pan-y}.close #shield{cursor:grab;touch-action:none}
-.film #ink{visibility:hidden}
-.film #stage{opacity:1;visibility:visible;pointer-events:auto}.film header,.film .hero nav{visibility:hidden}
+
+.film #stage{opacity:1;visibility:visible}
 .film:not(.going) #shield{pointer-events:none}
 .bar{pointer-events:auto}.idle .bar{opacity:0;pointer-events:none}.idle #shield{cursor:none}
-.film .bar{background:linear-gradient(transparent,rgba(0,0,0,.72));height:110px;padding-top:26px}
+.film.over .bar{background:linear-gradient(transparent,rgba(0,0,0,.72));height:110px;padding-top:26px}
 #seek{flex:1;min-width:0}.bar .only{display:none}.film .bar .only{display:grid}
-#view{width:auto;padding:0 6px}
+#view.only{width:auto;padding:0 6px}
+.bar #lock{display:none;width:auto;padding:0 6px;grid-auto-flow:column;gap:8px}.film.close:not(.drive) .bar #lock{display:grid}.bar #lock svg{width:20px;height:20px}.bar #lock .o,.bar #lock[aria-pressed=true] .c{display:none}.bar #lock[aria-pressed=true] .o{display:inline}
+@media (max-width:900px){.bar #lock span{display:none}}
 /* close up: a small map of the three screens. Press one to go there, or slide along it */
 #map{position:absolute;left:50%;bottom:104px;width:min(330px,62%);aspect-ratio:5.25;transform:translateX(-50%);background:url(img/triptych.jpg) center/100% 100%;border-radius:3px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;cursor:pointer;touch-action:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 26px rgba(0,0,0,.55)}
 .film.close:not(.drive) #map{opacity:1;visibility:visible;pointer-events:auto}.film.close.idle #map{opacity:0;pointer-events:none}
@@ -59,14 +71,14 @@ nav .play:hover{text-decoration:none;background:#fff}
 #map::before{content:"";position:absolute;inset:0;background:rgba(6,2,4,.3);border-radius:3px}
 .room{position:relative;overflow:hidden;overflow:clip;padding:clamp(24px,4vh,50px) 22px 0;display:flex;flex-direction:column;align-items:center;scroll-margin-top:0}
 #plan{display:block;width:100%;height:100%}#air{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-.plan{--s:min(64vw,calc((100svh - 215px)/1.56),560px);position:relative;width:var(--s);height:var(--s);margin:calc(var(--s)*.56) 0 calc(var(--s)*.04)}
+.plan{--s:min(46vw,calc((100svh - 190px)/1.66),560px);position:relative;width:var(--s);height:var(--s);margin:calc(var(--s)*.66) 0 calc(var(--s)*.04)}
 .room p{position:relative;max-width:44em;margin:8px 0 0;font-size:17px;line-height:1.55;color:#e0cfd0;text-align:center}
-body.drive .bar>:not(#shut):not(#full):not(#pp):not(.name){visibility:hidden}body.drive.film #pp,body.drive.film .name{visibility:hidden}body.drive.film .bar{background:none;pointer-events:none}body.drive.film .bar button{pointer-events:auto}body.drive #stage{bottom:84px}
-.max{overflow:hidden}.max #th{position:fixed;height:100%;z-index:20}
+body.drive .bar>:not(#full):not(#pp):not(.name){visibility:hidden}body.drive.film #pp,body.drive.film .name{visibility:hidden}body.drive.film .bar{background:none;pointer-events:none}body.drive.film .bar button{pointer-events:auto}
+.full{overflow:hidden}.full #th{position:fixed;left:0;top:0;height:100%!important;z-index:20}
 .turn #th{left:100%;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
 /* the player, always at the foot of the window */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;height:84px;display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);padding:0 clamp(18px,3.4vw,56px);padding-bottom:env(safe-area-inset-bottom);transition:background .4s,opacity .5s}
-.bar.solid{background:linear-gradient(rgba(7,3,4,0),rgba(7,3,4,.86) 34%,#070304 62%)}
+body:not(.over) .bar.solid{background:linear-gradient(rgba(7,3,4,0),rgba(7,3,4,.86) 34%,#070304 62%)}
 .bar button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
 .bar svg{width:23px;height:23px;fill:currentColor}
 .bar #pp{width:54px;height:54px;border-radius:50%;background:#f4eaea;color:#121315}.bar #pp:hover{background:#fff}
@@ -82,7 +94,19 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 @media (max-width:900px),(pointer:coarse){#vol,.bar .name{display:none}}
 @media (max-width:700px){.time b{display:none}.bar{height:76px;gap:10px}.bar #mute{display:none}}
 .time b{font-weight:400}
-.read{max-width:43em;margin:0 auto;padding:clamp(70px,13vh,140px) 22px 120px;font-size:19px;line-height:1.62;color:#e9dcdc}
+/* the poster stands beside the text */
+.text{max-width:1240px;margin:0 auto;padding:clamp(70px,13vh,140px) 22px 90px;display:grid;grid-template-columns:minmax(0,40em) minmax(0,460px);justify-content:space-between;gap:clamp(36px,6vw,90px)}
+.poster{position:sticky;top:36px;align-self:start}.poster img{display:block;height:auto;width:auto;max-width:100%;max-height:calc(100svh - 150px);margin-left:auto}
+@media (max-width:980px){.text{grid-template-columns:minmax(0,43em);justify-content:center}.poster{position:static;order:-1}.poster img{margin:0 auto;max-height:none;width:min(100%,460px)}}
+.read{font-size:19px;line-height:1.62;color:#e9dcdc}
+.other,.credits{max-width:1240px;margin:0 auto;padding:0 22px}
+.other>h2,.credits h2{margin:0 0 26px;font-size:30px;line-height:1.2;font-weight:800;color:#fff}
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.work img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.work h3{margin:0 0 6px;font-size:28px;line-height:1.2}.work p{margin:0 0 14px;color:#e0cfd0}.work .role{color:#b9a5a7}.btn{display:inline-block;margin-top:8px;border:1px solid currentColor;border-radius:40px;padding:11px 24px 9px;text-decoration:none}.btn:hover{background:#f4eaea;color:#1b0a0e}
+@media (max-width:760px){.work{grid-template-columns:1fr}}
+.credits{margin-top:110px;padding-bottom:150px}.credits ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 30px}
+.credits li{width:210px;text-align:center;line-height:1.4}.credits li span{display:grid;place-items:center;height:130px;margin-bottom:18px}.credits img{display:block;height:auto;width:126px}.credits .arka img{width:158px}.credits li.wide{width:260px}.credits .wide img{width:100%}
+@media (max-width:700px){.credits ul{flex-direction:column;align-items:center;gap:34px}.credits li.arka span,.credits li.wide span{height:80px}}
 .read h2{margin:2.6em 0 .6em;font-size:30px;line-height:1.2;font-weight:800;color:#fff}.read h2:first-child{margin-top:0}
 .read p{margin:0 0 1.05em}.read .end{margin-top:3em;font-size:17px}
 .verse{margin:2.6em 0;padding:0}.verse p{margin:0 0 .5em}
@@ -91,13 +115,19 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 .flat #ink{display:none}
 .flat .poem{width:auto;height:auto;clip-path:none;inset:80px 5vw 170px;display:grid;place-content:center;font-weight:800;font-size:min(8vw,9vh);line-height:1.15;background:url(img/hands.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
 .flat .poem p:not(.k){display:none}.poem p{margin:0}
-@media (max-width:700px){nav{align-items:flex-start}h1{width:100%}}
+@media (max-width:820px){.open{align-items:flex-end;padding-bottom:124px}.open .art{top:38px;right:50%;height:auto;width:min(128vw,74svh);transform:translateX(50%)}.open .say{width:100%}h1{margin-bottom:18px}.open .by{font-size:15px;margin-bottom:14px}.open nav{margin-top:20px}.open::after{height:60%;background:linear-gradient(rgba(7,3,4,0),rgba(7,3,4,.8) 45%,#070304)}}
 </style>
 </head>
 <body>
-<div class="hero">
+<div id="th"><div id="stage"><div id="reel"><div id="yt"></div></div><div id="shield"></div></div>
+<div id="map" role="group" aria-label="Screens"><button type="button" aria-label="Left screen"></button><button type="button" aria-label="Centre screen"></button><button type="button" aria-label="Right screen"></button><i></i></div>
+<div class="bar" role="group" aria-label="Film player"><button id="pp" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Svetimai</span><input id="seek" type="range" min="0" max="1066" step="1" value="0" aria-label="Position in the film"><span class="time"><span id="now">0:00</span><b> / <span id="dur">17:46</span></b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="view" class="only" type="button">Close up</button><button id="lock" type="button" aria-pressed="false" title="The view settles on one screen. Unlock it to stop anywhere."><svg viewBox="0 0 24 24" aria-hidden="true"><path class="c" d="M6 10h1V8a5 5 0 0 1 10 0v2h1v10H6zM9 10h6V8a3 3 0 0 0-6 0z"/><path class="o" d="M6 10h9V7a3 3 0 0 0-5.8-1H7.100A5 5 0 0 1 17 7v3h1v10H6z"/></svg><span>Unlock</span></button><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button></div></div>
+<section class="open" id="top"><header><a href="../#soundart">Abhinav K Jayan</a></header>
+<img class="art" src="img/words.webp" srcset="img/words-small.webp 1000w, img/words.webp 1800w" sizes="(max-width:820px) 128vw, 72vw" width="1800" height="1813" alt="A woman's face made of the lines of the poem, in Devanagari and Lithuanian">
+<div class="say"><h1><img src="img/title.webp" width="2422" height="325" alt="Svetimai"></h1><p class="by">Abhinav K Jayan</p><p>A triple-screen film with four-channel sound. Two people learn each other’s language, one word at a time.</p><p>Arka Gallery, Vilnius, 17 to 19 December 2026</p>
+<nav aria-label="Svetimai"><button class="play" type="button">Watch the film</button><a href="#room">The room</a><a href="#read">Read</a></nav></div></section>
+<section class="hero" id="poem" aria-label="The poem">
 <canvas id="ink" aria-hidden="true"></canvas>
-<header><a href="../#soundart">Abhinav K Jayan</a><a href="../escalator/">Escalator is Still, Moving</a></header>
 <div class="poem">
 <p class="k" lang="lt-Deva">स्वेतिमै</p><p lang="lt">SVETIMAI</p>
 <p lang="ml-Deva">इविडेयुम् ओरु वीड्<br>कडल् अक्करे ओरु नाड्<br>दूरत्तु निन्नु नोक्कुम्बोळ्<br>ओर्मकळिल् कण्ड चिरि</p><p lang="lt">NAMAI IR ŠIČIA<br>MIESTE UŽ JŪROS<br>KAI ŽIŪRIU IŠ TOLO<br>MATAU ŠYPSENĄ IŠ ATMINTIES</p>
@@ -105,14 +135,11 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 <p lang="sa">तव वायुः मम वायुः<br>तव अग्निः मम अग्निः<br>एकं हृदयम् एकं जीवनम्<br>भिन्नः केवलं ध्वनिः</p><p lang="lt">TAVO ORAS, MANO ORAS<br>TAVO UGNIS, MANO UGNIS<br>VIENA ŠIRDIS, VIENAS GYVENIMAS<br>ATSKIRTI TIK GARSŲ</p>
 <p lang="lt-Deva">सेसे, तवो शीप्सेनोय्<br>मानो नमै<br>कोदेल् तवो आकीस्<br>झ़्यूरी ई मने स्वेतिमै</p><p lang="lt">SESE, TAVO ŠYPSENOJ<br>MANO NAMAI<br>KODĖL TAVO AKYS<br>ŽIŪRI Į MANE SVETIMAI</p>
 </div>
-<nav aria-label="Svetimai"><h1>Svetimai, 2026</h1><div><button class="play" type="button">Watch the film</button><a href="#room">The room</a><a href="#read">Read</a><button id="pause" type="button">Pause</button></div></nav>
-<div id="th"><div id="stage"><div id="reel"><div id="yt"></div></div><div id="shield"></div></div>
-<div id="map" role="group" aria-label="Screens"><button type="button" aria-label="Left screen"></button><button type="button" aria-label="Centre screen"></button><button type="button" aria-label="Right screen"></button><i></i></div>
-<div class="bar" role="group" aria-label="Film player"><button id="pp" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Svetimai</span><input id="seek" type="range" min="0" max="1066" step="1" value="0" aria-label="Position in the film"><span class="time"><span id="now">0:00</span><b> / <span id="dur">17:46</span></b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="view" class="only" type="button">Close up</button><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button><button id="shut" class="only" type="button" aria-label="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6l6-6L19.4 6l-6 6 6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div></div>
-</div>
+<div class="foot"><p>The poem in Devanagari, slowly turning into Lithuanian</p><button id="pause" type="button">Pause</button></div>
+</section>
 <main>
 <section class="room" id="room" aria-label="The installation from above"><canvas id="air"></canvas><div class="plan" role="img" aria-label="The installation seen from above. Three screens make the left, front and right sides of a square, with a speaker in each corner. Clouds of particles travel across it as the sound is panned."><canvas id="plan"></canvas></div><p>The installation from above, with a screen on three sides and a speaker in each corner. The particles are the panning. They are only what differs between the speakers, so when a sound moves in the mix, they travel across the room. The red corners are mine, and the teal ones are the Lithuanian side.</p></section>
-<article class="read" id="read">
+<div class="text" id="read"><article class="read">
 <h2>The idea</h2>
 <p>The more I travel, the more I find people both more unique and more similar than I expected. Their faces are different, but the laughter is the same. Their languages are different, yet the word for mother is almost the same. In Vilnius I kept noticing this. I saw a family sitting close together, and someone taking extra care for another person, and it felt like home. But I also felt how people here often see me as foreign first.</p>
 <p><i>Svetimai</i> comes from that feeling. In Lithuanian it means “like a stranger”, and it is the last word of the poem in the film.</p>
@@ -141,8 +168,10 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 <p>You can take it simply as two people at a table, or go deeper into the languages and roots underneath. Our differences make us interesting. The similarities we don’t notice might be what brings us together.</p>
 <h2>Bibliography</h2>
 <p>Markevičienė, Ž. (2002). “Common Lexical Items in Lithuanian, Hindi and Sanskrit”. <i>Kalbotyra</i>, 51(1), 99–114. <a href="https://www.journals.vu.lt/kalbotyra/article/view/23384">journals.vu.lt</a></p>
-<p class="end"><a href="Svetimai_Report_Abhinav_K_Jayan.pdf" target="_blank" rel="noopener">Download this text as a PDF</a></p>
 </article>
+<a class="poster" href="img/poster.webp" target="_blank" rel="noopener" aria-label="Open the poster"><img src="img/poster.webp" width="1500" height="2121" loading="lazy" alt="The poster for Svetimai: a face made of the lines of the poem, with the title in red and teal photographs of the film"></a></div>
+<section class="other"><h2>Another work</h2><div class="work"><a href="../escalator/" aria-label="Open Escalator is Still, Moving"><img src="../escalator/img/strip.jpg" loading="lazy" alt="An escalator meeting its own reflection, the same either way up"></a><div><h3>Escalator is Still, Moving</h3><p class="role">Soundscape, stereo</p><p>One life heard as one continuous ride, composed from the escalators, trains and church bells of Lithuania.</p><a class="btn" href="../escalator/">Open Escalator</a></div></div></section>
+<footer class="credits"><h2>Credits</h2><ul><li><span><img src="../logos/resound.png" width="323" height="339" alt="ReSound logo"></span>ReSound</li><li><span><img src="../logos/lmta.png" width="338" height="339" alt="LMTA logo"></span>Lithuanian Academy of Music and Theatre (LMTA)</li><li class="arka"><span><img src="../logos/arka.png" width="319" height="140" alt="Arka Gallery logo"></span>Arka Gallery</li><li class="wide"><span><img src="../logos/stereoscopus.png" width="1662" height="90" alt="Stereoscopus logo"></span>Stereoscopus</li></ul></footer>
 </main>
 <script>
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pause = document.getElementById('pause'), play = document.querySelector('.play'); let run = !still;
@@ -151,13 +180,23 @@ const set = v => { run = v; pause.textContent = v ? 'Pause' : 'Move'; }; pause.o
 const $ = i => document.getElementById(i), B = document.body, pp = $('pp'), seek = $('seek'), stage = $('stage'), reel = $('reel'), shield = $('shield'), coarse = matchMedia('(pointer: coarse)').matches;
 const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 5.25;   // three 16:9 screens side by side
 const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0');
-let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, pan = .5, to = .5, failed = false, hush = 0;
-/* read the screen and give the film all of it: the whole width, or the full height with the sides a drag away */
-const lay = () => { const turned = (max || fsOn()) && coarse && innerHeight > innerWidth && B.classList.contains('film'); B.classList.toggle('turn', turned); B.classList.toggle('max', max || turned); const w = stage.clientWidth, h = stage.clientHeight; let fw = Math.min(w, h*WIDE), fh = fw/WIDE; if (close && !failed){ fh = h; fw = h*WIDE; if (fw < w){ fw = w; fh = w/WIDE; } } if (failed){ fw = w; fh = h; } Object.assign(reel.style, { width:fw + 'px', height:fh + 'px', top:(h - fh)/2 + 'px', left:(w - fw)*pan + 'px' }); const seeW = Math.min(1, w/fw); $('map').querySelector('i').style.cssText = `width:${seeW*100}%;left:${(1 - seeW)*pan*100}%`; };
-const glide = () => { if (Math.abs(to - pan) > .0004){ pan += (to - pan)*.09; lay(); } if (B.classList.contains('film')) requestAnimationFrame(glide); };
+let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, free = false, pan = .5, to = .5, zoom_ = 0, opened = 0, hand = false, loopOn = false, tick_ = 0, failed = false, hush = 0;
+/* the frame follows the film. Whole, it is exactly as tall as the strip, so there is nothing black around it. Close up, it grows to the whole window */
+const th = $('th'), cover = () => B.classList.contains('full'), ez = x => x*x*(3 - 2*x);
+const lay = () => { const film = B.classList.contains('film'), big = film && (max || fsOn()), turned = big && coarse && innerHeight > innerWidth; B.classList.toggle('turn', turned); B.classList.toggle('full', big);
+  const w = th.clientWidth, H = big ? th.clientHeight : $('top').clientHeight && Math.min(innerHeight, document.documentElement.clientHeight), z = ez(zoom_), far = Math.max(H*WIDE, w), fw = w + (far - w)*z, fh = fw/WIDE, tall = failed ? H - 84 : Math.min(H, fh), box = big ? H : tall*ez(opened);
+  if (!big) th.style.height = box + 'px'; B.classList.toggle('over', film && (big || zoom_ > .5) && scrollY < 60);
+  if (failed) return void Object.assign(reel.style, { width:w + 'px', height:H - 84 + 'px', top:0, left:0, transform:'' });
+  /* while it grows, the picture is only scaled, so the player is not asked to resize on every frame */
+  const real = zoom_ > 0 ? far : w; Object.assign(reel.style, { width:real + 'px', height:real/WIDE + 'px', top:0, left:0, transform:`translate(${(w - fw)*pan}px,${((big ? H : fh) - fh)/2}px) scale(${fw/real})` });
+  const seeW = Math.min(1, w/fw); $('map').querySelector('i').style.cssText = `width:${seeW*100}%;left:${(1 - seeW)*pan*100}%`; };
+const glide = now => { const dt = Math.min(.05, Math.max(.001, (now - tick_)/1000)); tick_ = now; const f = B.classList.contains('film'), go = (v, t, s) => still ? t : v < t ? Math.min(t, v + dt/s) : Math.max(t, v - dt/s);
+  opened = go(opened, f ? 1 : 0, .9); zoom_ = go(zoom_, close && !failed ? 1 : 0, 1); pan += (to - pan)*(still ? 1 : 1 - Math.exp(-dt*(hand ? 16 : 4.2))); if (Math.abs(to - pan) < .0002) pan = to; lay();
+  if (f || opened > 0) requestAnimationFrame(glide); else loopOn = false; };
+const move = () => { if (!loopOn){ loopOn = true; tick_ = performance.now(); requestAnimationFrame(glide); } };
 const on = () => state === 1 || state === 3;
 const sync = () => { pp.setAttribute('aria-label', on() ? 'Pause the film' : 'Play the film'); pp.firstElementChild.innerHTML = on() ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M7 4v16l13-8z"/>'; };
-const wake = () => { B.classList.remove('idle'); clearTimeout(hush); hush = setTimeout(() => { if (state === 1 && B.classList.contains('film') && scrollY < 60 && !document.querySelector('.bar :focus-visible')) B.classList.add('idle'); }, 2800); };
+const wake = () => { B.classList.remove('idle'); clearTimeout(hush); hush = setTimeout(() => { if (state === 1 && B.classList.contains('over') && !document.querySelector('.bar :focus-visible')) B.classList.add('idle'); }, 2800); };
 ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach(e => addEventListener(e, wake, { passive:true }));
 const setLevel = q => { if (ready){ q ? yt.unMute() : yt.mute(); yt.setVolume(Math.round(q*100)); } };
 /* volume and full screen */
@@ -173,28 +212,33 @@ window.onYouTubeIframeAPIReady = () => { yt = new YT.Player('yt', { videoId:FILM
   onReady:() => { ready = true; level(); if (want) yt.playVideo(); }, onError:fall,
   onStateChange:e => { state = e.data; if (state === 1){ B.classList.add('going'); const d = yt.getDuration(); if (d){ seek.max = Math.floor(d); $('dur').textContent = fmt(d); } wake(); } if (state === 0) shut(); if (state === 2) B.classList.remove('idle'); sync(); } } }); };
 addEventListener('load', () => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = fall; document.head.append(s); });
-const go = (big, here) => { B.classList.add('film'); want = true; if (scrollY > 40 && !here) scrollTo({ top:0 }); if (failed) drive(); else if (ready) yt.playVideo(); if (big) full(true); lay(); requestAnimationFrame(glide); wake(); };
-const shut = () => { want = false; if (ready) yt.pauseVideo(); if (failed) reel.innerHTML = ''; if (fsOn()) fsEnd(); max = false; state = 2; B.classList.remove('film', 'going', 'idle', 'turn', 'max'); sync(); play.focus({ preventScroll:true }); };
+const go = (big, here) => { if (here){ opened = 1; const y = $('room').getBoundingClientRect().top; B.classList.add('film'); lay(); scrollBy({ top:$('room').getBoundingClientRect().top - y, behavior:'instant' }); } B.classList.add('film'); want = true; if (scrollY > 40 && !here) scrollTo({ top:0 }); if (failed) drive(); else if (ready) yt.playVideo(); if (big) full(true); move(); wake(); };
+const shut = () => { want = false; if (ready) yt.pauseVideo(); if (failed) reel.innerHTML = ''; if (fsOn()) fsEnd(); max = false; state = 2; B.classList.remove('film', 'going', 'idle', 'turn', 'full', 'over'); if (scrollY > 60){ const y = scrollY - th.offsetHeight; opened = 0; th.style.height = 0; scrollTo({ top:Math.max(0, y), behavior:'instant' }); } else play.focus({ preventScroll:true }); lay(); sync(); };
 /* full screen, and on phones the long side of the screen */
 const full = v => { if (v && fsAsk){ Promise.resolve(fsAsk.call(root, { navigationUI:'hide' })).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => { max = true; lay(); }); } else if (v) max = true; else { max = false; if (fsOn()) fsEnd(); } lay(); };
-['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, () => { $('full').setAttribute('aria-label', fsOn() ? 'Leave full screen' : 'Full screen'); if (!fsOn()){ try { screen.orientation.unlock(); } catch (x){} } setTimeout(lay, 60); }));
+['fullscreenchange', 'webkitfullscreenchange'].forEach(e => document.addEventListener(e, () => { const f = fsOn() || max; $('full').setAttribute('aria-label', f ? 'Leave full screen' : 'Full screen'); $('full').querySelector('path').setAttribute('d', f ? 'M11 11H4V8.600h4.600V4H11zM13 13h7v2.400h-4.600V20H13z' : 'M4 4h7v2.400H6.400V11H4zM20 20h-7v-2.400h4.600V13H20z'); if (!fsOn()){ try { screen.orientation.unlock(); } catch (x){} } setTimeout(lay, 60); }));
 $('full').onclick = () => { const v = !(fsOn() || max); if (v && !B.classList.contains('film')) return go(true); full(v); };
 play.onclick = () => go(coarse && Math.min(innerWidth, innerHeight) < 600);
 pp.onclick = () => { if (!B.classList.contains('film')) return window.roomSeen && roomSeen() && !failed ? go(false, true) : play.onclick(); if (ready) on() ? yt.pauseVideo() : yt.playVideo(); };
-$('shut').onclick = shut; $('view').onclick = () => { close = !close; to = pan = .5; B.classList.toggle('close', close); $('view').textContent = close ? 'Whole film' : 'Close up'; lay(); };
+$('view').onclick = () => { close = !close; if (close){ to = pan = .5; if (scrollY > 60) scrollTo({ top:0 }); } B.classList.toggle('close', close); $('view').textContent = close ? 'Whole film' : 'Close up'; move(); wake(); };
+/* paused and scrolled away from, the film folds up and the poster is back on top */
+addEventListener('scroll', () => { B.classList.toggle('over', B.classList.contains('film') && (cover() || zoom_ > .5) && scrollY < 60); if (state === 2 && B.classList.contains('film') && !cover() && th.getBoundingClientRect().bottom < -80 && !(window.roomSeen && roomSeen())) shut(); }, { passive:true });
 /* the three screens */
-const MID = [.1625, .5, .8375], map = $('map'), toScreen = q => { const w = stage.clientWidth, fw = reel.offsetWidth; if (fw > w) to = Math.max(0, Math.min(1, (q*fw - w/2)/(fw - w))); wake(); };
+const MID = [.1625, .5, .8375], map = $('map'), toScreen = q => { const w = stage.clientWidth, fw = Math.max(stage.clientHeight*WIDE, w); if (fw > w) to = Math.max(0, Math.min(1, (q*fw - w/2)/(fw - w))); wake(); };
+/* when the hand lets go, the view settles on the screen that fills most of it */
+const seenAt = () => { const w = stage.clientWidth, fw = reel.offsetWidth; return (to*(fw - w) + w/2)/fw; }, settle = () => { if (close && !free && !failed){ const q = seenAt(); toScreen(MID[q < .325 ? 0 : q > .675 ? 2 : 1]); } };
+$('lock').onclick = () => { free = !free; $('lock').setAttribute('aria-pressed', free); $('lock').lastElementChild.textContent = free ? 'Lock' : 'Unlock'; $('lock').title = free ? 'The view stops anywhere. Lock it to settle on one screen.' : 'The view settles on one screen. Unlock it to stop anywhere.'; settle(); };
 [...map.querySelectorAll('button')].forEach((b, i) => b.onclick = e => { if (!slid) toScreen(MID[i]); }); let slid = false, held = null; const frac = e => { const r = map.getBoundingClientRect(); return B.classList.contains('turn') ? (e.clientY - r.top)/r.height : (e.clientX - r.left)/r.width; };
-map.onpointerdown = e => { held = frac(e); slid = false; }; addEventListener('pointermove', e => { if (held === null) return; const q = frac(e); if (slid || Math.abs(q - held) > .03){ slid = true; toScreen(q); } }); addEventListener('pointerup', () => { held = null; setTimeout(() => slid = false, 0); }); addEventListener('pointercancel', () => held = null);
+map.onpointerdown = e => { held = frac(e); slid = false; }; addEventListener('pointermove', e => { if (held === null) return; const q = frac(e); if (slid || Math.abs(q - held) > .03){ slid = hand = true; toScreen(q); } }); addEventListener('pointerup', () => { if (held !== null && slid){ hand = false; settle(); } held = null; setTimeout(() => slid = false, 0); }); addEventListener('pointercancel', () => { if (held !== null){ hand = false; settle(); } held = null; });
 seek.oninput = () => { dragging = true; seek.style.setProperty('--p', seek.value/seek.max*100 + '%'); $('now').textContent = fmt(+seek.value); if (ready) yt.seekTo(+seek.value, false); }; seek.onchange = () => { dragging = false; if (ready) yt.seekTo(+seek.value, true); };
 setInterval(() => { if (!ready || dragging || !yt.getCurrentTime || !want) return; const t = yt.getCurrentTime() || 0; seek.value = t; seek.style.setProperty('--p', t/seek.max*100 + '%'); seek.setAttribute('aria-valuetext', fmt(t)); $('now').textContent = fmt(t); }, 250);
 let g = null; const along = e => B.classList.contains('turn') ? e.clientY : e.clientX;
 shield.onpointerdown = e => { shield.setPointerCapture(e.pointerId); g = { x:along(e), p:to, moved:false }; };
-shield.onpointermove = e => { if (!g) return; const d = along(e) - g.x; if (Math.abs(d) > 6) g.moved = true; const spare = reel.offsetWidth - stage.clientWidth; if (close && spare > 0) to = Math.max(0, Math.min(1, g.p - d/spare)); };
-shield.onpointerup = e => { const wasIdle = B.classList.contains('idle'); if (g && !g.moved && !(coarse && wasIdle)) pp.click(); g = null; }; shield.onpointercancel = () => g = null;
-addEventListener('keydown', e => { if (!B.classList.contains('film') || e.target.closest('button,input,a')) return; if (e.key === ' '){ e.preventDefault(); pp.click(); } if (close && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ e.preventDefault(); const w = stage.clientWidth, fw = reel.offsetWidth, at = (to*(fw - w) + w/2)/fw, k = MID.reduce((b, v, i) => Math.abs(v - at) < Math.abs(MID[b] - at) ? i : b, 0); toScreen(MID[Math.max(0, Math.min(2, k + (e.key === 'ArrowLeft' ? -1 : 1)))]); } if (e.key === 'f') full(!(fsOn() || max)); if (e.key === 'Escape' && !fsOn()) shut(); });
-addEventListener('resize', lay); lay(); level(); sync();
-new IntersectionObserver(e => document.querySelector('.bar').classList.toggle('solid', e[0].intersectionRatio < .98), { threshold:[0, .5, .98] }).observe(document.querySelector('.hero'));
+shield.onpointermove = e => { if (!g) return; const d = along(e) - g.x; if (Math.abs(d) > 6) g.moved = hand = true; const spare = reel.offsetWidth - stage.clientWidth; if (close && spare > 0) to = Math.max(0, Math.min(1, g.p - d/spare)); };
+shield.onpointerup = e => { const wasIdle = B.classList.contains('idle'); if (g && !g.moved && !(coarse && wasIdle)) pp.click(); if (g && g.moved) settle(); hand = false; g = null; }; shield.onpointercancel = () => { if (g && g.moved) settle(); hand = false; g = null; };
+addEventListener('keydown', e => { if (!B.classList.contains('film') || e.target.closest('button,input,a')) return; if (e.key === ' '){ e.preventDefault(); pp.click(); } if (close && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ e.preventDefault(); const at = seenAt(), k = MID.reduce((b, v, i) => Math.abs(v - at) < Math.abs(MID[b] - at) ? i : b, 0); toScreen(MID[Math.max(0, Math.min(2, k + (e.key === 'ArrowLeft' ? -1 : 1)))]); } if (e.key === 'f') full(!(fsOn() || max)); if (e.key === 'Escape' && !fsOn()) shut(); });
+addEventListener('resize', () => { lay(); settle(); }); lay(); level(); sync();
+new IntersectionObserver(e => document.querySelector('.bar').classList.toggle('solid', e[0].intersectionRatio < .98), { threshold:[0, .5, .98] }).observe($('top'));
 let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).observe(document.querySelector('.hero'));
 
 /* ---------- the room from above: what differs between the speakers, travelling ---------- */
@@ -208,10 +252,11 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
     float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
     // a runs along the screen from its left to its right, d is how far out from the wall, both in room widths. A 16:9 picture is .5625 deep
     vec3 lay(float a, float d, float x0, float w, float deep){
-      float k = clamp(d/deep, 0., 1.); vec3 c = vec3(0.); float L = .4 + 3.*k*k; vec2 uv = vec2(clamp(a, .004, .996), clamp(1. - d/.5625, .006, .994));
-      for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) c += textureLod(F, vec2(x0 + w*clamp(uv.x + float(i)*.012*k, .004, .996), clamp(uv.y + float(j)*.02*k, .006, .994)), L).rgb; c /= 9.;
-      float fade = pow(1. - smoothstep(0., 1., k), 1.5)*smoothstep(-.004, .012, d), e = .015 + .10*k; return c*c*fade*smoothstep(-e*.2, e, a)*smoothstep(-e*.2, e, 1. - a); }
-    void main(){ vec2 p = (f - M.zw)/M.xy, u = p*.5 + .5; vec3 c = lay(u.y, -u.x, .001, .3225, W) + lay(u.x, u.y - 1., .3265, .347, .54) + lay(1. - u.y, u.x - 1., .6765, .3225, W); c *= 1.05;
+      // the whole picture stays readable, up to the far edge of the table where she sits, and only then thins out to nothing
+      float q = d*.78/deep, k = smoothstep(.40, .78, q); vec3 c = vec3(0.); float L = .3 + 3.2*k; vec2 uv = vec2(clamp(a, .004, .996), clamp(1. - q/.5625, .006, .994));
+      for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) c += textureLod(F, vec2(x0 + w*clamp(uv.x + float(i)*.014*k, .004, .996), clamp(uv.y + float(j)*.024*k, .006, .994)), L).rgb; c /= 9.;
+      float fade = (1. - smoothstep(.22, .78, q))*smoothstep(-.004, .012, d), e = .012 + .07*k; return mix(c*c, c, .35)*fade*smoothstep(-e*.2, e, a)*smoothstep(-e*.2, e, 1. - a); }
+    void main(){ vec2 p = (f - M.zw)/M.xy, u = p*.5 + .5; vec3 c = lay(u.y, -u.x, .001, .3225, W) + lay(u.x, u.y - 1., .3265, .347, .66) + lay(1. - u.y, u.x - 1., .6765, .3225, W); c *= 1.05;
       for (int i = 0; i < 4; i++){ vec2 s = vec2(i % 2 == 0 ? -.94 : .94, i < 2 ? .94 : -.94); vec3 t = s.x*s.y < 0. ? vec3(1., .24, .2) : vec3(.12, .8, .68); float d = length(p - s); c += t*(.045*exp(-d*d*6.) + .07*exp(-d*26.)) + mix(t, vec3(1.), .55)*.6*smoothstep(.018, .011, d); }
       o = vec4(max(vec3(0.), c + (h(gl_FragCoord.xy) - .5)*.010*smoothstep(0., .03, max(c.r, max(c.g, c.b)))), 1.); }`);
   /* every grain belongs to one band of the sound and follows the path that band took through the room, some close behind and some far */
@@ -229,9 +274,9 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
   const roll = document.createElement('video'); roll.muted = roll.defaultMuted = roll.playsInline = true; roll.setAttribute('muted', ''); roll.setAttribute('playsinline', ''); roll.preload = 'auto'; roll.loop = true; let fresh = false, hop = 0;
   const paint = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wet); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, roll); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); fresh = false; };
   const next = () => { fresh = true; roll.requestVideoFrameCallback(next); }; if (roll.requestVideoFrameCallback) roll.requestVideoFrameCallback(next); else roll.addEventListener('timeupdate', () => fresh = true);
-  const step = (t, go) => { if (!roll.src || roll.readyState < 1) return; const off = t - roll.currentTime, now = performance.now(); if (Math.abs(off) > .7 && !roll.seeking && now > hop){ roll.currentTime = Math.max(0, t + (go ? .12 : 0)); hop = now + 1500; } else if (go) roll.playbackRate = Math.max(.9, Math.min(1.1, 1 + off*.35)); if (go && roll.paused) roll.play().catch(() => {}); if (!go && !roll.paused) roll.pause(); if (!roll.requestVideoFrameCallback) fresh = true; if (fresh && pic && roll.readyState > 1) paint(); };
+  const step = (t, go) => { if (!roll.src || roll.readyState < 1) return; const off = t - roll.currentTime, now = performance.now(); if (Math.abs(off) > .7 && !roll.seeking && now > hop){ roll.currentTime = Math.max(0, t + (go ? .12 : 0)); hop = now + 1500; } else if (go) roll.playbackRate = Math.max(.9, Math.min(1.1, 1 + off*.35)); if (go && roll.paused) roll.play().catch(() => {}); if (!go && !roll.paused) roll.pause(); if (!roll.requestVideoFrameCallback) fresh = true; if (fresh && pic && roll.readyState > 1 && !roll.seeking && Math.abs(t - roll.currentTime) < 3) paint(); };
   const V = n => gl.getUniformLocation(floor_, n), vF = V('F'), vM = V('M'), vW = V('W'); let rush = 0, G = null;
-  let N = 0, K = 0, D = null, near = false, got = false, last = 0, clock = 41, life = 0, amp = .75, told = 0, lost = false; g.addEventListener('webglcontextlost', () => lost = true);
+  let N = 0, K = 0, D = null, near = false, got = false, last = 0, clock = 838, life = 0, amp = .75, told = 0, lost = false; g.addEventListener('webglcontextlost', () => lost = true);
   new IntersectionObserver(e => { near = e[0].isIntersecting; if (near && !got){ got = true; fetch('room.bin?4').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { [N, K] = new Uint32Array(b, 0, 2); D = new Int8Array(b, 8, N*K*3); G = new Int8Array(b, 8 + N*K*3, N); requestAnimationFrame(t => { last = t; loop(t); }); }).catch(() => sec.remove()); } }, { rootMargin:'300px' }).observe(c);
   window.roomSeen = () => { const r = c.getBoundingClientRect(); return r.top < innerHeight*.75 && r.bottom > innerHeight*.25; };
   function loop(now){
@@ -242,7 +287,7 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
     for (let b = 0; b < K; b++) for (let i = 0; i < H; i++){ const f = Math.max(0, Math.min(N - 2.001, (clock - i/(H - 2)*LAG)*FPS)), j = Math.floor(f), q = f - j, e = q, u = (j*K + b)*3, v = u + K*3, o = (b*H + i)*4; for (let k = 0; k < 3; k++) hist[o + k] = (D[u + k]*(1 - e) + D[v + k]*e)/127; hist[o + 2] = Math.pow(Math.max(0, hist[o + 2]*1.5 - .05), 1.15); }
     step(clock, moving);
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(g.clientWidth*d), hh = Math.round(g.clientHeight*d), sq = c.clientWidth*d, gr = g.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (g.width !== w || g.height !== hh){ g.width = w; g.height = hh; } gl.viewport(0, 0, w, hh);
-    const mx = sq/w, my = sq/hh, ox = ((cr.left + cr.width/2 - gr.left)/gr.width)*2 - 1, oy = 1 - ((cr.top + cr.height/2 - gr.top)/gr.height)*2, side = Math.min(.54, Math.max(.16, (gr.width/cr.width - 1)/2));
+    const mx = sq/w, my = sq/hh, ox = ((cr.left + cr.width/2 - gr.left)/gr.width)*2 - 1, oy = 1 - ((cr.top + cr.height/2 - gr.top)/gr.height)*2, side = Math.min(.78, Math.max(.2, (gr.width/cr.width - 1)/2));
     gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(floor_); gl.uniform1i(vF, 1); gl.uniform4f(vM, mx, my, ox, oy); gl.uniform1f(vW, side); if (pic) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(grains); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, H, 10, 0, gl.RGBA, gl.FLOAT, hist);
     gl.uniform1f(uT, life); gl.uniform1f(uS, sq/560); gl.uniform4f(uM, mx, my, ox, oy); gl.uniform1f(uA, amp); gl.drawArrays(gl.POINTS, 0, c.clientWidth < 300 ? 16000 : 34000);
   }
@@ -300,7 +345,7 @@ const HOLD = 4.6, TURN = 4.4; let last = 0, t = 0, i = 0, fade = 0, zoom = 0; wi
 const ease = x => x*x*x*(x*(x*6 - 15) + 10);
 function loop(now){
   const dt = Math.min(.05, (now - last)/1000); last = now; const n = (i + 1) % pages.length;
-  if (tex[i] && seen && !document.body.classList.contains('film')){ fade = Math.min(1, fade + dt/2.4); if (run){ zoom += dt; const ready = tex[n]; if (ready || t < HOLD) t += dt; if (t >= HOLD + TURN){ t = 0; i = n; } } else if (still) t = Math.min(t, 0);
+  if (tex[i] && seen && !B.classList.contains('full')){ fade = Math.min(1, fade + dt/2.4); if (run){ zoom += dt; const ready = tex[n]; if (ready || t < HOLD) t += dt; if (t >= HOLD + TURN){ t = 0; i = n; } } else if (still) t = Math.min(t, 0);
     const a = tex[i], b = tex[(i + 1) % pages.length] || a, j = (i + 1) % pages.length; [a, b, pics[PIC[i]], pics[PIC[j]]].forEach((x, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, x); });
     gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.K, ease(Math.max(0, (t - HOLD)/TURN))); gl.uniform1f(u.T, .05 + .05*Math.sin(zoom*.06)); gl.uniform1f(u.S, Math.max(6, Math.min(1500, W()*Math.min(devicePixelRatio || 1, 2))*.0105)); gl.uniform1f(u.F, ease(fade)); gl.uniform1f(u.Z, 1500/Math.max(cv.width, 1500)); gl.drawArrays(gl.TRIANGLES, 0, 3); window.__ok = tex.filter(Boolean).length === pages.length; }
   requestAnimationFrame(loop);
