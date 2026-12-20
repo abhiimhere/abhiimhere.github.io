@@ -28,10 +28,10 @@ button{background:none;border:0;padding:8px 0;cursor:pointer}
 #ride{position:absolute;inset:0;width:100%;height:100%}
 .gl .pics{display:none}
 .pics{position:absolute;inset:0;overflow:hidden}
-.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 9s ease-in-out;animation:drift 70s ease-in-out infinite alternate;will-change:opacity,transform}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 4.5s ease-in-out;animation:drift 70s ease-in-out infinite alternate;will-change:opacity,transform}
 .pics img.on{opacity:1}
 @keyframes drift{to{transform:scale(1.25)}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 42%,rgba(8,9,11,.82)),linear-gradient(rgba(8,9,11,.35),transparent 22%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 34%,rgba(12,13,15,.16) 50%,rgba(12,13,15,.46) 68%,rgba(12,13,15,.78) 84%,rgba(12,13,15,.95) 95%,#0c0d0f),linear-gradient(rgba(8,9,11,.35),transparent 22%)}
 .paused .pics img{animation-play-state:paused}
 header,.ttl{position:absolute;left:0;right:0;padding:0 clamp(20px,3.4vw,56px);z-index:2;display:flex;justify-content:space-between;gap:20px}
 header{top:clamp(18px,3vh,32px);font-size:15px}
@@ -43,7 +43,7 @@ h1 span{display:block;white-space:nowrap}h1 i{font-style:normal}
 .ttl nav button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 /* the player, always at the foot of the window */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;height:84px;display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);padding:0 clamp(18px,3.4vw,56px);padding-bottom:env(safe-area-inset-bottom);transition:background .4s,opacity .5s}
-.bar.solid{background:rgba(12,13,15,.95)}
+.bar.solid{background:linear-gradient(rgba(12,13,15,0),rgba(12,13,15,.86) 34%,#0c0d0f 62%)}
 .bar button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
 .bar svg{width:23px;height:23px;fill:currentColor}
 .bar #pp{width:54px;height:54px;border-radius:50%;background:#fff;color:#121315}.bar #pp:hover{background:#fff}
@@ -69,7 +69,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </head>
 <body>
 <div class="hero">
-<div class="pics" aria-hidden="true"><img data-n="0" src="img/both.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%" class=on><img data-n="2" src="img/light.jpg" alt="" style="transform-origin:50% 60%;object-position:50% 50%"><img data-n="3" src="img/signal.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="4" src="img/bells.jpg" alt="" style="transform-origin:48% 45%;object-position:48% 45%"></div>
+<div class="pics" aria-hidden="true"><img data-n="0" src="img/both.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%" class=on><img data-n="1" src="img/arches.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="2" src="img/light.jpg" alt="" style="transform-origin:50% 60%;object-position:50% 50%"><img data-n="3" src="img/signal.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="4" src="img/bells.jpg" alt="" style="transform-origin:48% 45%;object-position:48% 45%"></div>
 <canvas id="ride" aria-hidden="true"></canvas>
 <header><a href="../#soundart">Abhinav K Jayan</a><a href="../svetimai/">Svetimai</a></header>
 <div class="ttl"><h1 aria-label="Escalator is Still, Moving"><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">E</i><i style="font-stretch:110%;font-weight:350">s</i><i style="font-stretch:96%;font-weight:410">c</i><i style="font-stretch:84%;font-weight:470">a</i><i style="font-stretch:74%;font-weight:530">l</i><i style="font-stretch:66%;font-weight:590">a</i><i style="font-stretch:66%;font-weight:590">t</i><i style="font-stretch:74%;font-weight:530">o</i><i style="font-stretch:84%;font-weight:470">r</i><i style="font-stretch:96%;font-weight:410">&nbsp;</i><i style="font-stretch:110%;font-weight:350">i</i><i style="font-stretch:125%;font-weight:290">s</i></span><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">S</i><i style="font-stretch:111%;font-weight:345">t</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:87%;font-weight:455">l</i><i style="font-stretch:77%;font-weight:510">l</i><i style="font-stretch:69%;font-weight:565">,</i><i style="font-stretch:64%;font-weight:620">&nbsp;</i><i style="font-stretch:69%;font-weight:565">M</i><i style="font-stretch:77%;font-weight:510">o</i><i style="font-stretch:87%;font-weight:455">v</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:111%;font-weight:345">n</i><i style="font-stretch:125%;font-weight:290">g</i></span></h1><nav aria-label="Escalator is Still, Moving"><a href="#read">Read</a><button id="pause" type="button">Pause motion</button></nav></div>
@@ -128,15 +128,15 @@ let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; doc
 
 /* ---------- the pictures ---------- */
 let run = !still; const pause = $('pause'), im = [...document.querySelectorAll('.pics img')];
-/* 0 escalator, 2 evening light, 3 signal, 4 bells. The escalator stays until the piece itself moves on */
-const SCORE = [[0,0],[106,2],[188,3],[270,4]];
+/* 0 escalator, 1 arches, 2 passing lights, 3 signal, 4 bells. While the piece plays, the pictures follow it */
+const SCORE = [[0,0],[20,1],[38,0],[54,2],[72,1],[88,0],[106,2],[127,1],[139,0],[150,2],[190,3],[214,1],[234,3],[270,4],[318,2],[338,4]], REST = [[0,11],[1,12],[2,11],[3,13],[4,13]]; let rest = 0, restT = 0;
 const BEEP = [176.4,178.4,180.5,182.2,184.4,186.4,188.5,190.3,192.5,194.4,196.2,198.5,200.4,202.2,204.5,206.4,208.4,210.1,212.4,214.4,216.4,218.4,220.4,222.4,224.4,226.4,228.3,230.2,232.3,234.2,236.3,238.3,240.3,242.3,244.3,246.4,248.3,250.2,252.3,254.3,256.2,258.3,260.3,262,264.2,266.2,268.2,270.2,272.1,274.2,276];
 let cur = { n:0, t:0 }, nxt = null, mx = 0, clock = 0, last = 0, fade = 0;
 const turn = n => { if (nxt ? nxt.n === n : cur.n === n) return; if (nxt) return; nxt = { n, t:0 }; mx = 0; im.forEach(e => e.classList.toggle('on', +e.dataset.n === n)); };
 const glow = s => { if (s.n === 3){ let d; if (!a.paused){ d = 9; for (const b of BEEP) if (b <= a.currentTime + .05) d = a.currentTime + .05 - b; } else d = s.t % 2; return still ? .4 : Math.min(1, Math.max(0, d)/.4)*Math.exp(-Math.max(0, d - .4)*1.1); } if (s.n === 0 && !a.paused){ const t = a.currentTime; return Math.max(...[[55,68],[108,125],[151,189]].map(([b, e]) => Math.min(1, Math.max(0, (t - b + 4)/7), Math.max(0, (e + 6 - t)/9)))); } return 0; };
 const set = v => { run = v; pause.textContent = v ? 'Pause motion' : 'Move'; document.body.classList.toggle('paused', !v); }; pause.onclick = () => set(!run); set(run);
-const tick = dt => { if (!a.paused || a.currentTime > 0 && !a.ended){ let n = 0; for (const [t, k] of SCORE) if (a.currentTime >= t) n = k; turn(n); } else turn(0);
-  if (run || nxt){ const d = run ? dt : 0; cur.t += d; if (nxt){ nxt.t += d; mx += dt/9; if (mx >= 1){ cur = nxt; nxt = null; mx = 0; } } } };
+const tick = dt => { if (!a.paused || a.currentTime > 0 && !a.ended){ let n = 0; for (const [t, k] of SCORE) if (a.currentTime >= t) n = k; turn(n); } else if (run && seen){ restT += dt; if (restT > REST[rest][1]){ restT = 0; rest = (rest + 1) % REST.length; turn(REST[rest][0]); } }
+  if (run || nxt){ const d = run ? dt : 0; cur.t += d; if (nxt){ nxt.t += d; mx += dt/4.5; if (mx >= 1){ cur = nxt; nxt = null; mx = 0; } } } };
 const cv = $('ride'), gl = cv.getContext('webgl2', { antialias:false, alpha:false });
 const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
 const simple = () => { let l = performance.now(); setInterval(() => { const t = performance.now(); tick(Math.min(1, (t - l)/1000)); l = t; }, 250); };
@@ -145,8 +145,8 @@ if (!gl) simple(); else try {
 precision highp float; out vec4 o;
 uniform vec2 R; uniform sampler2D A, B; uniform ivec2 N; uniform vec2 T, G; uniform float M, Z;
 // where each photograph is held when the window crops it, and its proportions
-const vec2 C[5] = vec2[](vec2(.4995,.5), vec2(1.,0.), vec2(.5,.5), vec2(.54,.5), vec2(.482,.45));
-const float Q[5] = float[](1.6563, 1.1053, 3.4783, 1.1594, 1.4888);
+const vec2 C[5] = vec2[](vec2(.4995,.5), vec2(.503,.5), vec2(.5), vec2(.5), vec2(.5));
+const float Q[5] = float[](1.6563, 1.5767, 4.2857, 1.1594, 1.4888);
 vec2 cover(vec2 p, int n, float z){ float a = R.x/R.y, q = Q[n]; vec2 w = (a > q ? vec2(1., q/a) : vec2(a/q, 1.))/z; return clamp(C[n] - w*.5, vec2(0.), 1. - w) + p*w; }
 // the steps: equally spaced in depth, so one step along in 1/y lands exactly on the next one
 const float D = .09, P = .16486;
@@ -155,19 +155,29 @@ vec3 step1(sampler2D t, vec2 u, float s, vec2 gx, vec2 gy){
   if (k > 5.02 && k < 5.62) k += 3.*P;                       // skip the one still joint between the panels
   float y2 = 1./k; vec2 v = vec2(.4995 + (u.x - .4995)*y2/y, .5 + g*(y2 - D)); return textureGrad(t, v, gx, gy).rgb; }
 vec3 scene(sampler2D t, int n, float T, float e, vec2 p){
-  float z = n == 0 ? 1.03 + .03*sin(T*.03) : n == 1 ? exp(mod(T, 60.)*.018) : n == 2 ? 1.02 : n == 3 ? 1.1 + .06*sin(T*.06) : 1.22;
-  vec2 u = cover(p, n, z);
-  if (n == 4){ float h = 1./1.22; u = cover(p, n, 1.22); u.y += mix(.5, -.5, smoothstep(0., 1., min(T/105., 1.)))*min(.18, (1. - h)); u = clamp(u, 0., 1.); return texture(t, u).rgb; }
-  vec2 gx = dFdx(u), gy = dFdy(u); vec3 c = textureGrad(t, u, gx, gy).rgb;
+  float v = p.y - .5, as = R.x/R.y;
+  if (n == 2){   // the same evening slides past both ways at once. Which one of you is moving?
+    float g = v < 0. ? 1. : -1., y = .66 - abs(v)*1.26, x = (p.x - .5)*as*.30; vec3 c = vec3(0.); float m = smoothstep(.34, .62, y), k = smoothstep(.0, .05, abs(v));
+    vec3 a = mix(texture(t, vec2(x + T*.010, y)).rgb, texture(t, vec2(x*.8 + .31 + T*.026, y)).rgb, m), b = mix(texture(t, vec2(x - T*.010, y)).rgb, texture(t, vec2(x*.8 + .31 - T*.026, y)).rgb, m);
+    return mix((a + b)*.5, g > 0. ? a : b, k)*(1. + e*.25); }
+  if (n == 4){   // the towers rise and sink together
+    float z = 1.04; vec2 w = (as > 1.4888 ? vec2(1., 1.4888/as) : vec2(as/1.4888, 1.))/z; return texture(t, vec2(.482 + (p.x - .5)*w.x, clamp(.71 - .25*cos(T*.135) - abs(v)*w.y*1.02, .004, .996))).rgb; }
+  if (n == 3){   // two red lights meet. They pass through each other, or they touch and turn back
+    vec2 L = vec2(.538, .507), w = (as > 1.1594 ? vec2(1., 1.1594/as) : vec2(as/1.1594, 1.))*.92, q = (p - .5)*w; float d = .235*cos(T*.52); 
+    vec3 a = texture(t, L + q + vec2(d, 0.)).rgb, b = texture(t, L + vec2(-q.x, q.y) + vec2(d, 0.)).rgb; float near = exp(-d*d*90.); vec2 j = q*vec2(1.16, 1.);
+    vec2 k = vec2(1.16, 1.); float wa = exp(-dot((q + vec2(d, 0.))*k, (q + vec2(d, 0.))*k)*13.), wb = exp(-dot((q*vec2(-1., 1.) + vec2(d, 0.))*k, (q*vec2(-1., 1.) + vec2(d, 0.))*k)*13.);
+    vec3 c = 1. - (1. - clamp(a*wa*1.12, 0., 1.))*(1. - clamp(b*wb*1.12, 0., 1.)); c += (a + b)*.5*vec3(.34, .22, .25)*(1. - max(wa, wb)); return c*(.92 + .10*near + e*.22*exp(-dot(j, j)*7.)); }
+  float z = n == 0 ? 1.03 + .03*sin(T*.03) : 1.05 + .035*sin(T*.05); vec2 u = cover(p, n, z), gx = dFdx(u), gy = dFdy(u); vec3 c = textureGrad(t, u, gx, gy).rgb;
+  if (n == 1){   // the arches come towards you while the light runs away down them
+    vec2 q = vec2(u.x - .503, abs(u.y - .5)*.6342); float l = dot(q, q), k = (-.18*q.y + sqrt(.0324*q.y*q.y + l*.9676))/max(l, 1e-6), f = fract(T/4.5), still = smoothstep(21., 14., k);
+    float s1 = k + f*.754, s2 = k + (f - 1.)*.754; if (s2 < 1.75) s2 = s1; vec2 o = u - vec2(.503, .5), u1 = vec2(.503, .5) + o*k/s1, u2 = vec2(.503, .5) + o*k/s2; vec2 in2 = step(vec2(.001), u2)*step(u2, vec2(.999)); if (in2.x*in2.y < .5) u2 = u1;
+    c = mix(c, mix(textureGrad(t, u1, gx, gy).rgb, textureGrad(t, u2, gx, gy).rgb, f), still); c *= .80 + .34*pow(.5 + .5*sin(k*.95 - T*.85), 2.); return c; }
   if (n == 0){
     float y = abs(u.y - .5) + D, x = abs(u.x - .4995)/y, f = fract(T/5.), w = u.y > .5 ? f : 1. - f, soft = .003/y;
     float a = 1. - smoothstep(.134 - soft, .134 + soft, x), b = smoothstep(.214 - soft, .214 + soft, x)*(1. - smoothstep(.372 - soft, .372 + soft, x));
     vec3 m = mix(step1(t, u, w, gx, gy), step1(t, u, w - 1., gx, gy), w);
-    c = mix(c, m, max(a, b)); c = mix(c, pow(c, vec3(.8))*2.1, a); c = mix(c, c*1.5, b);
+    c = mix(c, m, max(a, b)); c = mix(c, pow(c, vec3(.84))*1.75, a); c = mix(c, c*1.25, b);
   }
-  if (n == 0 && e > 0.){ vec2 q = vec2(abs(u.x - .5), u.y - .5); c += e*vec3(.30, .15, .13)*smoothstep(.04, .5, q.x)*(.35 + c); }   // a train goes by somewhere behind the walls
-  if (n == 2){ c = mix(texture(t, u + vec2(T*.0045, 0.)).rgb, texture(t, vec2(u.x*.8 + T*.010, u.y)).rgb, smoothstep(.45, .7, u.y)); }   // evening light, far out of focus
-  if (n == 3){ vec2 q = (u - vec2(.538, .507))*vec2(1.16, 1.); c *= .66 + e*.4*exp(-dot(q, q)*5.); }
   return c;
 }
 float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
