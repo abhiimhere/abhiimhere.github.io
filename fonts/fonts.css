@@ -6,3 +6,4 @@
 @font-face{font-family:Anek;font-weight:800;font-display:swap;src:url(anek-latin-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Anek;font-weight:800;font-display:swap;src:url(anek-latin-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Anek;font-weight:800;font-display:swap;src:url(anek-devanagari-devanagari-800-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(lato-latin-700-normal.woff2) format("woff2")}
