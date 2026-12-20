@@ -76,7 +76,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </head>
 <body>
 <div class="hero">
-<div class="pics" aria-hidden="true"><img data-n="0" src="img/both.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%" class=on><img data-n="1" src="img/arches.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="2" src="img/light.jpg" alt="" style="transform-origin:50% 60%;object-position:50% 50%"><img data-n="3" src="img/signal.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="4" src="img/bells.jpg" alt="" style="transform-origin:48% 45%;object-position:48% 45%"></div>
+<div class="pics" aria-hidden="true"><img data-n="0" src="img/both.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%" class=on><img data-n="1" src="img/steps.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="2" src="img/light.jpg" alt="" style="transform-origin:50% 60%;object-position:50% 50%"><img data-n="3" src="img/signal.jpg" alt="" style="transform-origin:50% 50%;object-position:50% 50%"><img data-n="4" src="img/bells.jpg" alt="" style="transform-origin:48% 45%;object-position:48% 45%"></div>
 <canvas id="ride" aria-hidden="true"></canvas>
 <header><a href="../#soundart">Abhinav K Jayan</a></header>
 <div class="ttl"><h1 aria-label="Escalator is Still, Moving"><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">E</i><i style="font-stretch:110%;font-weight:350">s</i><i style="font-stretch:96%;font-weight:410">c</i><i style="font-stretch:84%;font-weight:470">a</i><i style="font-stretch:74%;font-weight:530">l</i><i style="font-stretch:66%;font-weight:590">a</i><i style="font-stretch:66%;font-weight:590">t</i><i style="font-stretch:74%;font-weight:530">o</i><i style="font-stretch:84%;font-weight:470">r</i><i style="font-stretch:96%;font-weight:410">&nbsp;</i><i style="font-stretch:110%;font-weight:350">i</i><i style="font-stretch:125%;font-weight:290">s</i></span><span aria-hidden="true"><i style="font-stretch:125%;font-weight:290">S</i><i style="font-stretch:111%;font-weight:345">t</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:87%;font-weight:455">l</i><i style="font-stretch:77%;font-weight:510">l</i><i style="font-stretch:69%;font-weight:565">,</i><i style="font-stretch:64%;font-weight:620">&nbsp;</i><i style="font-stretch:69%;font-weight:565">M</i><i style="font-stretch:77%;font-weight:510">o</i><i style="font-stretch:87%;font-weight:455">v</i><i style="font-stretch:99%;font-weight:400">i</i><i style="font-stretch:111%;font-weight:345">n</i><i style="font-stretch:125%;font-weight:290">g</i></span></h1><nav aria-label="Escalator is Still, Moving"><a href="#read">Read</a><button id="pause" type="button">Pause motion</button></nav></div>
@@ -138,8 +138,8 @@ let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; doc
 
 /* ---------- the pictures ---------- */
 let run = !still; const pause = $('pause'), im = [...document.querySelectorAll('.pics img')];
-/* 0 escalator, 1 arches, 2 passing lights, 3 signal, 4 bells. While the piece plays, the pictures follow it */
-const SCORE = [[0,0],[20,1],[38,0],[54,2],[72,1],[88,0],[106,2],[127,1],[139,0],[150,2],[190,3],[214,1],[234,3],[270,4],[318,2],[338,4]], REST = [[0,11],[1,12],[2,11],[3,13],[4,13]]; let rest = 0, restT = 0;
+/* 0 escalator, 1 steps, 2 passing lights, 3 signal, 4 bells. While the piece plays, the pictures follow it */
+const SCORE = [[0,0],[20,1],[38,0],[54,2],[72,1],[88,0],[106,2],[127,1],[139,0],[150,2],[190,3],[214,1],[234,3],[270,4],[318,2],[338,4]], REST = [[0,11],[1,14],[2,11],[3,13],[4,38]]; let rest = 0, restT = 0;
 const BEEP = [176.4,178.4,180.5,182.2,184.4,186.4,188.5,190.3,192.5,194.4,196.2,198.5,200.4,202.2,204.5,206.4,208.4,210.1,212.4,214.4,216.4,218.4,220.4,222.4,224.4,226.4,228.3,230.2,232.3,234.2,236.3,238.3,240.3,242.3,244.3,246.4,248.3,250.2,252.3,254.3,256.2,258.3,260.3,262,264.2,266.2,268.2,270.2,272.1,274.2,276];
 let cur = { n:0, t:0 }, nxt = null, mx = 0, clock = 0, last = 0, fade = 0;
 const turn = n => { if (nxt ? nxt.n === n : cur.n === n) return; if (nxt) return; nxt = { n, t:0 }; mx = 0; im.forEach(e => e.classList.toggle('on', +e.dataset.n === n)); };
@@ -170,18 +170,20 @@ vec3 scene(sampler2D t, int n, float T, float e, vec2 p){
     float g = v < 0. ? 1. : -1., y = .66 - abs(v)*1.26, x = (p.x - .5)*as*.30; vec3 c = vec3(0.); float m = smoothstep(.34, .62, y), k = smoothstep(.0, .05, abs(v));
     vec3 a = mix(texture(t, vec2(x + T*.010, y)).rgb, texture(t, vec2(x*.8 + .31 + T*.026, y)).rgb, m), b = mix(texture(t, vec2(x - T*.010, y)).rgb, texture(t, vec2(x*.8 + .31 - T*.026, y)).rgb, m);
     return mix((a + b)*.5, g > 0. ? a : b, k)*(1. + e*.25); }
-  if (n == 4){   // the towers rise and sink together
-    float z = 1.04; vec2 w = (as > 1.4888 ? vec2(1., 1.4888/as) : vec2(as/1.4888, 1.))/z; return texture(t, vec2(.482 + (p.x - .5)*w.x, clamp(.71 - .25*cos(T*.135) - abs(v)*w.y*1.02, .004, .996))).rgb; }
+  if (n == 4){   // out of an empty sky, first the crosses, then the towers, then the rest of it. It takes most of a minute
+    float z = 1.04; vec2 w = (as > 1.4888 ? vec2(1., 1.4888/as) : vec2(as/1.4888, 1.))/z; float rise = .5 - .5*cos(min(T, 120.)*.0654), y0 = .055 + .60*rise, x = mix(.285, .482, smoothstep(.7, 1.25, as)) + (p.x - .5)*w.x, d = abs(v)*w.y*1.02;
+    vec3 sky = textureLod(t, vec2(x, .035), 5.).rgb; float y = y0 - d; vec3 c = y < .02 ? sky : mix(sky, texture(t, vec2(x, min(y, .996))).rgb, smoothstep(.02, .045, y));
+    float mist = max(1. - smoothstep(3., 24., T), (1. - smoothstep(0., .115, d))*(1. - .35*smoothstep(26., 46., T))); return mix(c, sky, mist); }
   if (n == 3){   // two red lights meet. They pass through each other, or they touch and turn back
     vec2 L = vec2(.538, .507), w = (as > 1.1594 ? vec2(1., 1.1594/as) : vec2(as/1.1594, 1.))*.92, q = (p - .5)*w; float d = .235*cos(T*.52); 
     vec3 a = texture(t, L + q + vec2(d, 0.)).rgb, b = texture(t, L + vec2(-q.x, q.y) + vec2(d, 0.)).rgb; float near = exp(-d*d*90.); vec2 j = q*vec2(1.16, 1.);
     vec2 k = vec2(1.16, 1.); float wa = exp(-dot((q + vec2(d, 0.))*k, (q + vec2(d, 0.))*k)*13.), wb = exp(-dot((q*vec2(-1., 1.) + vec2(d, 0.))*k, (q*vec2(-1., 1.) + vec2(d, 0.))*k)*13.);
     vec3 c = 1. - (1. - clamp(a*wa*1.12, 0., 1.))*(1. - clamp(b*wb*1.12, 0., 1.)); c += (a + b)*.5*vec3(.34, .22, .25)*(1. - max(wa, wb)); return c*(.92 + .10*near + e*.22*exp(-dot(j, j)*7.)); }
-  float z = n == 0 ? 1.03 + .03*sin(T*.03) : 1.05 + .035*sin(T*.05); vec2 u = cover(p, n, z), gx = dFdx(u), gy = dFdy(u); vec3 c = textureGrad(t, u, gx, gy).rgb;
-  if (n == 1){   // the arches come towards you while the light runs away down them
-    vec2 q = vec2(u.x - .503, abs(u.y - .5)*.6342); float l = dot(q, q), k = (-.18*q.y + sqrt(.0324*q.y*q.y + l*.9676))/max(l, 1e-6), f = fract(T/4.5), still = smoothstep(21., 14., k);
-    float s1 = k + f*.754, s2 = k + (f - 1.)*.754; if (s2 < 1.75) s2 = s1; vec2 o = u - vec2(.503, .5), u1 = vec2(.503, .5) + o*k/s1, u2 = vec2(.503, .5) + o*k/s2; vec2 in2 = step(vec2(.001), u2)*step(u2, vec2(.999)); if (in2.x*in2.y < .5) u2 = u1;
-    c = mix(c, mix(textureGrad(t, u1, gx, gy).rgb, textureGrad(t, u2, gx, gy).rgb, f), still); c *= .80 + .34*pow(.5 + .5*sin(k*.95 - T*.85), 2.); return c; }
+  if (n == 1){   // the same steps run up and down at once, so the stair stands still while all of it moves
+    float k = p.y*4.6, s = T*.11, x = (p.x - .5)*as*.52 + .5; vec2 gx = vec2(dFdx(x), 0.), gy = vec2(0., dFdy(k)*.25); x = .03 + .94*abs(fract(x*.5)*2. - 1.);
+    vec3 a = textureGrad(t, vec2(x, .25 + .25*fract(k + s)), gx, gy).rgb, b = textureGrad(t, vec2(x, .25 + .25*fract(k - s)), gx, gy).rgb; vec2 q = (p - vec2(.5, .40))*vec2(as*.62, 1.15);
+    return mix((a + b)*.5, max(a, b), .45)*(.42 + .95*exp(-dot(q, q)*2.2))*(1. + .10*sin(T*.4 + p.y*3.)); }
+  float z = 1.03 + .03*sin(T*.03); vec2 u = cover(p, n, z), gx = dFdx(u), gy = dFdy(u); vec3 c = textureGrad(t, u, gx, gy).rgb;
   if (n == 0){
     float y = abs(u.y - .5) + D, x = abs(u.x - .4995)/y, f = fract(T/5.), w = u.y > .5 ? f : 1. - f, soft = .003/y;
     float a = 1. - smoothstep(.134 - soft, .134 + soft, x), b = smoothstep(.214 - soft, .214 + soft, x)*(1. - smoothstep(.372 - soft, .372 + soft, x));
