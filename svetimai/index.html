@@ -56,8 +56,8 @@ nav .play:hover{text-decoration:none;background:#fff}
 #map button{position:absolute;top:0;bottom:0;padding:0}#map button:nth-of-type(1){left:0;width:32.5%}#map button:nth-of-type(2){left:32.5%;width:35%}#map button:nth-of-type(3){right:0;width:32.5%}
 #map i{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 999px rgba(6,2,4,.0);pointer-events:none}
 #map::before{content:"";position:absolute;inset:0;background:rgba(6,2,4,.3);border-radius:3px}
-.room{padding:clamp(24px,4vh,50px) 22px 0;display:flex;flex-direction:column;align-items:center;scroll-margin-top:0}
-#plan{display:block;width:100%;height:100%}#air{position:absolute;left:7.5%;top:7.5%;width:85%;height:85%}
+.room{overflow:hidden;overflow:clip;padding:clamp(24px,4vh,50px) 22px 0;display:flex;flex-direction:column;align-items:center;scroll-margin-top:0}
+#plan{display:block;width:100%;height:100%}#air{position:absolute;left:-10%;top:-10%;width:120%;height:120%;pointer-events:none}
 .plan{position:relative;width:min(94vw,calc(100svh - 225px),860px);min-width:min(94vw,420px);aspect-ratio:1}
 .room p{max-width:44em;margin:8px 0 0;font-size:17px;line-height:1.55;color:#e0cfd0;text-align:center}
 body.drive .bar>:not(#shut):not(#full):not(#pp):not(.name){visibility:hidden}body.drive.film #pp,body.drive.film .name{visibility:hidden}body.drive.film .bar{background:none;pointer-events:none}body.drive.film .bar button{pointer-events:auto}body.drive #stage{bottom:84px}
@@ -110,7 +110,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 <div class="bar" role="group" aria-label="Film player"><button id="pp" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><span class="name">Svetimai</span><input id="seek" type="range" min="0" max="1066" step="1" value="0" aria-label="Position in the film"><span class="time"><span id="now">0:00</span><b> / <span id="dur">17:46</span></b></span><div class="vol"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button><input id="vol" type="range" min="0" max="100" value="85" aria-label="Volume"></div><button id="view" class="only" type="button">Close up</button><button id="full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v2.4H6.4V11H4zM20 20h-7v-2.4h4.6V13H20z"/></svg></button><button id="shut" class="only" type="button" aria-label="Back to the poem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6 12 10.6l6-6L19.4 6l-6 6 6 6-1.4 1.4-6-6-6 6L4.6 18l6-6-6-6z"/></svg></button></div></div>
 </div>
 <main>
-<section class="room" id="room" aria-label="The installation from above"><div class="plan" role="img" aria-label="The installation seen from above. Three screens make the left, front and right sides of a square, with a speaker in each corner. Clouds of particles travel across it as the sound is panned."><canvas id="plan"></canvas><canvas id="air"></canvas></div><p>The installation from above, with a screen on three sides and a speaker in each corner. The particles are the panning. They are only what differs between the speakers, so when a sound moves in the mix, they travel across the room.</p></section>
+<section class="room" id="room" aria-label="The installation from above"><div class="plan" role="img" aria-label="The installation seen from above. Three screens make the left, front and right sides of a square, with a speaker in each corner. Clouds of particles travel across it as the sound is panned."><canvas id="plan"></canvas><canvas id="air"></canvas></div><p>The installation from above, with a screen on three sides and a speaker in each corner. The particles are the panning. They are only what differs between the speakers, so when a sound moves in the mix, they travel across the room. The red corners are mine, and the teal ones are the Lithuanian side.</p></section>
 <article class="read" id="read">
 <h2>The idea</h2>
 <p>The more I travel, the more I find people both more unique and more similar than I expected. Their faces are different, but the laughter is the same. Their languages are different, yet the word for mother is almost the same. In Vilnius I kept noticing this. I saw a family sitting close together, and someone taking extra care for another person, and it felt like home. But I also felt how people here often see me as foreign first.</p>
@@ -198,35 +198,50 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
 
 /* ---------- the room from above: what differs between the speakers, travelling ---------- */
 (() => {
-  const sec = $('room'), c = $('plan'), g = $('air'), gl = g.getContext('webgl2', { alpha:false, antialias:false }), FPS = 25, H = 96, LAG = 2.6;
+  const sec = $('room'), c = $('plan'), g = $('air'), gl = g.getContext('webgl2', { alpha:true, premultipliedAlpha:true, antialias:false }), FPS = 25, H = 96, LAG = 2.6;
   if (!gl){ document.querySelector('a[href="#room"]').remove(); sec.remove(); return; }
-  /* the walls are still: three screens and four speakers */
-  const film = new Image(); const walls = () => { const x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2), S = c.clientWidth, m = S*.075, R = S/2 - m, o = S/2, bar = Math.max(9, S*.022); c.width = c.height = Math.round(S*d); x.setTransform(d, 0, 0, d, 0, 0); if (film.naturalWidth){ const W = film.naturalWidth, h = film.naturalHeight, part = [[0, .325], [.327, .347], [.676, .324]]; [[0, -Math.PI/2, o - R - bar, o + R], [1, 0, o - R, o - R - bar], [2, Math.PI/2, o + R + bar, o - R]].forEach(([i, a, px, py]) => { x.save(); x.translate(px, py); x.rotate(a); x.drawImage(film, part[i][0]*W, h*.46, part[i][1]*W, h*.1, 0, 0, R*2, bar); x.restore(); }); } };
-  film.onload = walls; film.src = 'img/triptych.jpg'; addEventListener('resize', walls); walls();
   const prog = (v, f) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]){ const q = gl.createShader(t); gl.shaderSource(q, '#version 300 es\nprecision highp float;\n' + s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(q)); gl.attachShader(p, q); } gl.linkProgram(p); return p; };
-  const COL = 'vec3 tint(float x){ vec3 r = vec3(1., .20, .17), m = vec3(1., .70, .74), t = vec3(.10, .80, .68); return x < 0. ? mix(m, r, smoothstep(0., .62, -x)) : mix(m, t, smoothstep(0., .62, x)); }\n';
-  const floor_ = prog('out vec2 p; void main(){ p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2)*2. - 1.; gl_Position = vec4(p, 0, 1); }', 'in vec2 p; out vec4 o; float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); } void main(){ vec3 c = vec3(.020, .008, .012); c += vec3(.15, .028, .028)*exp(-(p.x + 1.)*3.4) + vec3(.015, .10, .09)*exp((p.x - 1.)*3.4) + vec3(.09, .04, .052)*exp((p.y - 1.)*3.4); for (int i = 0; i < 4; i++){ vec2 s = vec2(i % 2 == 0 ? -.93 : .93, i < 2 ? .93 : -.93); float d = length(p - s); c += .42*smoothstep(.017, .011, d); } o = vec4(c + (h(gl_FragCoord.xy) - .5)*.012, 1.); }');
+  const COL = 'vec3 tint(vec2 p){ float x = sign(p.x*p.y)*sqrt(abs(p.x*p.y)); vec3 r = vec3(1., .20, .17), m = vec3(1., .72, .75), t = vec3(.10, .80, .68); return x < 0. ? mix(m, r, smoothstep(.05, .5, -x)) : mix(m, t, smoothstep(.05, .5, x)); }\n';   // front left and back right are red, the other two corners are teal
+  /* the three screens lie on the floor like reflections in water, and thin out before they reach the middle */
+  const floor_ = prog('out vec2 p; void main(){ vec2 q = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2)*2. - 1.; p = q/.7083; gl_Position = vec4(q, 0, 1); }', `in vec2 p; out vec4 o; uniform sampler2D F; uniform float T, E;
+    float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
+    // a runs along the screen from its left to its right, d is the distance from it into the room, both in room widths
+    vec3 pool(float a, float d, float x0, float w, vec2 ends){
+      float k = clamp(d/.56, 0., 1.), g = .25 + 1.5*k; vec2 q = vec2(a*7., d*26. - T*.55);
+      float r1 = n(q + vec2(T*.22, 0.)) - .5, r2 = n(q*vec2(2.1, 1.9) + vec2(-T*.31, T*.2)) - .5, rip = r1 + r2*.55;
+      vec2 uv = vec2(clamp(a + rip*.045*g*(1. + E), .004, .996), clamp(1. - abs(d)/.56 + rip*.10*g, .01, .99));
+      vec3 c = vec3(0.); float L = 1.2 + 3.2*k; for (int i = -1; i < 2; i++) c += textureLod(F, vec2(x0 + w*clamp(uv.x + float(i)*.012*g, .004, .996), uv.y), L).rgb; c /= 3.; c *= c;
+      float fade = d > 0. ? pow(1. - smoothstep(0., 1., k), 1.35) : exp(d*30.), side = smoothstep(-.02, ends.x, a)*smoothstep(-.02, ends.y, 1. - a);
+      return c*fade*side*(.86 + .55*rip*(.4 + k)); }
+    void main(){ vec2 u = p*.5 + .5; vec3 c = pool(u.y, u.x, 0., .325, vec2(.42, .10)) + pool(u.x, 1. - u.y, .327, .347, vec2(.10, .10)) + pool(1. - u.y, 1. - u.x, .676, .324, vec2(.10, .42)); c *= .44 + .16*E;
+      for (int i = 0; i < 4; i++){ vec2 s = vec2(i % 2 == 0 ? -.95 : .95, i < 2 ? .95 : -.95); vec3 t = s.x*s.y < 0. ? vec3(1., .24, .2) : vec3(.12, .8, .68); float d = length(p - s); c += t*(.075*exp(-d*d*7.) + .10*exp(-d*28.)) + mix(t, vec3(1.), .55)*.6*smoothstep(.018, .011, d); }
+      vec2 q = abs(p)*.7083; float rim = max(q.x, q.y); c *= (1. - smoothstep(.74, .99, rim))*(1. - smoothstep(.95, 1.32, length(q)));   // everything has thinned out to nothing before the edge of the canvas
+      o = vec4(max(vec3(0.), c + (h(gl_FragCoord.xy) - .5)*.010*smoothstep(0., .03, max(c.r, max(c.g, c.b)))), 0.); }`);
   /* every grain belongs to one band of the sound and follows the path that band took through the room, some close behind and some far */
   const grains = prog(`uniform sampler2D Q; uniform float T, S, A; out vec4 c; ${COL}
     float r(float n){ return fract(sin(n*78.233 + 3.17)*43758.5453); }
     void main(){ float i = float(gl_VertexID), b = float(gl_VertexID % 10), l = pow(r(i), 1.5), k = l*float(${H - 2}); int j = int(k); vec4 h = mix(texelFetch(Q, ivec2(j, int(b)), 0), texelFetch(Q, ivec2(j + 1, int(b)), 0), fract(k));
       float a = 6.2832*r(i + .37), d = sqrt(-2.*log(max(1e-4, r(i + .71)))), w = r(i + .13);
       vec2 f = vec2(cos(a), sin(a))*d*(.030 + .085*l + .030*h.z), s = vec2(sin(T*(.35 + w*.5) + a*3. + h.y*3.), cos(T*(.31 + w*.45) + a*2. + h.x*3.))*(.012 + .045*l);
-      vec2 p = h.xy*.86 + f + s; p = clamp(p, -.985, .985); bool big = w > .965; float far = length(h.xy);
-      float v = h.z*(.22 + .9*smoothstep(.05, .5, far))*pow(1. - l, 1.25)*A; gl_Position = vec4(p, 0, 1); gl_PointSize = S*(big ? 44. + 60.*h.z : 2.5 + 3.4*w*w + 2.*h.z);
-      c = vec4(tint(p.x), v*(big ? .15 : 2.1*(.25 + .75*r(i + .9)))); }`, 'in vec4 c; out vec4 o; void main(){ vec2 q = gl_PointCoord*2. - 1.; float d = dot(q, q); if (d > 1.) discard; float k = exp(-d*3.2) - .0408; o = vec4(c.rgb*c.a*k, 1.); }');
+      vec2 p = h.xy*.86 + f + s; bool big = w > .965; float far = length(h.xy);
+      float v = h.z*(.22 + .9*smoothstep(.05, .5, far))*pow(1. - l, 1.25)*A*(1. - smoothstep(.94, 1.12, max(abs(p.x), abs(p.y)))); gl_Position = vec4(p*.7083, 0, 1); gl_PointSize = S*(big ? 44. + 60.*h.z : 2.5 + 3.4*w*w + 2.*h.z);
+      c = vec4(tint(p), v*(big ? .15 : 2.1*(.25 + .75*r(i + .9)))); }`, 'in vec4 c; out vec4 o; void main(){ vec2 q = gl_PointCoord*2. - 1.; float d = dot(q, q); if (d > 1.) discard; float k = exp(-d*3.2) - .0408; o = vec4(c.rgb*c.a*k, 0.); }');
   const U = n => gl.getUniformLocation(grains, n), uT = U('T'), uS = U('S'), uA = U('A'), tex = gl.createTexture(), hist = new Float32Array(H*10*4); gl.bindTexture(gl.TEXTURE_2D, tex); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+  const wet = gl.createTexture(), still_ = new Image(); let pic = false; still_.onload = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wet); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, still_); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.activeTexture(gl.TEXTURE0); pic = true; }; still_.src = 'img/triptych.jpg';
+  const V = n => gl.getUniformLocation(floor_, n), vF = V('F'), vT = V('T'), vE = V('E'); let flow = 0, rush = 0, G = null;
   let N = 0, K = 0, D = null, near = false, got = false, last = 0, clock = 41, life = 0, amp = .75, told = 0, lost = false; g.addEventListener('webglcontextlost', () => lost = true);
-  new IntersectionObserver(e => { near = e[0].isIntersecting; if (near && !got){ got = true; fetch('room.bin?2').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { [N, K] = new Uint32Array(b, 0, 2); D = new Int8Array(b, 8); requestAnimationFrame(t => { last = t; loop(t); }); }).catch(() => sec.remove()); } }, { rootMargin:'300px' }).observe(c);
+  new IntersectionObserver(e => { near = e[0].isIntersecting; if (near && !got){ got = true; fetch('room.bin?4').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { [N, K] = new Uint32Array(b, 0, 2); D = new Int8Array(b, 8, N*K*3); G = new Int8Array(b, 8 + N*K*3, N); requestAnimationFrame(t => { last = t; loop(t); }); }).catch(() => sec.remove()); } }, { rootMargin:'300px' }).observe(c);
   window.roomSeen = () => { const r = c.getBoundingClientRect(); return r.top < innerHeight*.75 && r.bottom > innerHeight*.25; };
   function loop(now){
     if (lost) return; requestAnimationFrame(loop); const dt = Math.min(.1, (now - last)/1000); last = now; if (!near) return;
     let moving = !still; if (ready && want && yt.getCurrentTime){ moving = state === 1; if (moving) clock += dt; const t = yt.getCurrentTime() || 0, e = t - clock; if (t !== told){ told = t; if (Math.abs(e) > .6) clock = t; else clock += e*.06; } } else if (moving) clock += dt;
-    if (clock > N/FPS - 1) clock = 0; if (moving) life += dt; amp += ((ready && want && state === 1 ? 1 : .72) - amp)*Math.min(1, dt*2);
+    if (clock > N/FPS - 1) clock = 0; const jf = Math.min(N - 1, Math.max(0, Math.floor(clock*FPS))), dr = G[jf]/127; rush += (dr - rush)*Math.min(1, dt*3); if (moving){ life += dt*(.5 + 1.1*rush); flow += dt*(.5 + .6*rush); }   /* quiet passages drift at half speed, and the loudest ones are the quickest */
+    amp += ((ready && want && state === 1 ? 1 : .72) - amp)*Math.min(1, dt*2);
     for (let b = 0; b < K; b++) for (let i = 0; i < H; i++){ const f = Math.max(0, Math.min(N - 2.001, (clock - i/(H - 2)*LAG)*FPS)), j = Math.floor(f), q = f - j, e = q, u = (j*K + b)*3, v = u + K*3, o = (b*H + i)*4; for (let k = 0; k < 3; k++) hist[o + k] = (D[u + k]*(1 - e) + D[v + k]*e)/127; hist[o + 2] = Math.pow(Math.max(0, hist[o + 2]*1.5 - .05), 1.15); }
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(g.clientWidth*d); if (g.width !== w){ g.width = g.height = w; } gl.viewport(0, 0, w, w);
-    gl.disable(gl.BLEND); gl.useProgram(floor_); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(grains); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, H, 10, 0, gl.RGBA, gl.FLOAT, hist);
-    gl.uniform1f(uT, life); gl.uniform1f(uS, w/640); gl.uniform1f(uA, amp); gl.drawArrays(gl.POINTS, 0, g.clientWidth < 420 ? 16000 : 34000);
+    gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(floor_); gl.uniform1i(vF, 1); gl.uniform1f(vT, flow); gl.uniform1f(vE, rush); if (pic) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(grains); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, H, 10, 0, gl.RGBA, gl.FLOAT, hist);
+    gl.uniform1f(uT, life); gl.uniform1f(uS, w*.7083/640); gl.uniform1f(uA, amp); gl.drawArrays(gl.POINTS, 0, g.clientWidth < 420 ? 16000 : 34000);
   }
   window.__room = t => { clock = t; };
 })();
