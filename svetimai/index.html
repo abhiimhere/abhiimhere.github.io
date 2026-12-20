@@ -42,7 +42,7 @@ nav .play:hover{text-decoration:none;background:#fff}
 #stage{position:absolute;inset:0;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity 1.4s,visibility 1.4s}
 #reel{position:absolute}#reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* YouTube squeezes very wide films to 4:1, so the picture is drawn back out to its own shape */
-#reel #yt{width:calc(100%/1.32);transform:scaleX(1.32);transform-origin:0 0}
+#reel #yt{width:calc(100%/1.3125);transform:scaleX(1.3125);transform-origin:0 0}
 #shield{position:absolute;inset:0;touch-action:pan-y}.close #shield{cursor:grab;touch-action:none}
 .film #ink{visibility:hidden}
 .film #stage{opacity:1;visibility:visible;pointer-events:auto}.film header,.film .hero nav{visibility:hidden}
@@ -52,7 +52,7 @@ nav .play:hover{text-decoration:none;background:#fff}
 #seek{flex:1;min-width:0}.bar .only{display:none}.film .bar .only{display:grid}
 #view{width:auto;padding:0 6px}
 /* close up: a small map of the three screens. Press one to go there, or slide along it */
-#map{position:absolute;left:50%;bottom:104px;width:min(330px,62%);aspect-ratio:5.28;transform:translateX(-50%);background:url(img/triptych.jpg) center/100% 100%;border-radius:3px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;cursor:pointer;touch-action:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 26px rgba(0,0,0,.55)}
+#map{position:absolute;left:50%;bottom:104px;width:min(330px,62%);aspect-ratio:5.25;transform:translateX(-50%);background:url(img/triptych.jpg) center/100% 100%;border-radius:3px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;cursor:pointer;touch-action:none;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 26px rgba(0,0,0,.55)}
 .film.close:not(.drive) #map{opacity:1;visibility:visible;pointer-events:auto}.film.close.idle #map{opacity:0;pointer-events:none}
 #map button{position:absolute;top:0;bottom:0;padding:0}#map button:nth-of-type(1){left:0;width:32.5%}#map button:nth-of-type(2){left:32.5%;width:35%}#map button:nth-of-type(3){right:0;width:32.5%}
 #map i{position:absolute;top:-3px;bottom:-3px;border:2px solid #fff;border-radius:4px;box-shadow:0 0 0 999px rgba(6,2,4,.0);pointer-events:none}
@@ -149,7 +149,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, pause = do
 const set = v => { run = v; pause.textContent = v ? 'Pause' : 'Move'; }; pause.onclick = () => set(!run); set(run);
 /* ---------- the film ---------- */
 const $ = i => document.getElementById(i), B = document.body, pp = $('pp'), seek = $('seek'), stage = $('stage'), reel = $('reel'), shield = $('shield'), coarse = matchMedia('(pointer: coarse)').matches;
-const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 5.28;   // three 16:9 screens side by side
+const FILM = '9H_ZzhCLZAs', DRIVE = 'https://drive.google.com/file/d/1K9XQj19pULU90DFYQkvnPqrBitVncEYU/preview', WIDE = 5.25;   // three 16:9 screens side by side
 const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2, '0');
 let yt = null, ready = false, want = false, state = -1, dragging = false, max = false, close = false, pan = .5, to = .5, failed = false, hush = 0;
 /* read the screen and give the film all of it: the whole width, or the full height with the sides a drag away */
@@ -211,7 +211,7 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
       float k = clamp(d/deep, 0., 1.); vec3 c = vec3(0.); float L = .4 + 3.*k*k; vec2 uv = vec2(clamp(a, .004, .996), clamp(1. - d/.5625, .006, .994));
       for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) c += textureLod(F, vec2(x0 + w*clamp(uv.x + float(i)*.012*k, .004, .996), clamp(uv.y + float(j)*.02*k, .006, .994)), L).rgb; c /= 9.;
       float fade = pow(1. - smoothstep(0., 1., k), 1.5)*smoothstep(-.004, .012, d), e = .015 + .10*k; return c*c*fade*smoothstep(-e*.2, e, a)*smoothstep(-e*.2, e, 1. - a); }
-    void main(){ vec2 p = (f - M.zw)/M.xy, u = p*.5 + .5; vec3 c = lay(u.y, -u.x, 0., .325, W) + lay(u.x, u.y - 1., .327, .347, .54) + lay(1. - u.y, u.x - 1., .676, .324, W); c *= 1.05;
+    void main(){ vec2 p = (f - M.zw)/M.xy, u = p*.5 + .5; vec3 c = lay(u.y, -u.x, .001, .3225, W) + lay(u.x, u.y - 1., .3265, .347, .54) + lay(1. - u.y, u.x - 1., .6765, .3225, W); c *= 1.05;
       for (int i = 0; i < 4; i++){ vec2 s = vec2(i % 2 == 0 ? -.94 : .94, i < 2 ? .94 : -.94); vec3 t = s.x*s.y < 0. ? vec3(1., .24, .2) : vec3(.12, .8, .68); float d = length(p - s); c += t*(.045*exp(-d*d*6.) + .07*exp(-d*26.)) + mix(t, vec3(1.), .55)*.6*smoothstep(.018, .011, d); }
       o = vec4(max(vec3(0.), c + (h(gl_FragCoord.xy) - .5)*.010*smoothstep(0., .03, max(c.r, max(c.g, c.b)))), 1.); }`);
   /* every grain belongs to one band of the sound and follows the path that band took through the room, some close behind and some far */
@@ -225,22 +225,28 @@ let seen = true; new IntersectionObserver(e => seen = e[0].isIntersecting).obser
       c = vec4(tint(p), v*(big ? .15 : 2.1*(.25 + .75*r(i + .9)))); }`, 'in vec4 c; out vec4 o; void main(){ vec2 q = gl_PointCoord*2. - 1.; float d = dot(q, q); if (d > 1.) discard; float k = exp(-d*3.2) - .0408; o = vec4(c.rgb*c.a*k, 1.); }');
   const U = n => gl.getUniformLocation(grains, n), uT = U('T'), uS = U('S'), uA = U('A'), uM = U('M'), tex = gl.createTexture(), hist = new Float32Array(H*10*4); gl.bindTexture(gl.TEXTURE_2D, tex); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
   const wet = gl.createTexture(), still_ = new Image(); let pic = false; still_.onload = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wet); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, still_); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.activeTexture(gl.TEXTURE0); pic = true; }; still_.src = 'img/triptych.jpg';
+  /* the film itself plays on the three screens: a small silent copy, kept in step with the sound */
+  const roll = document.createElement('video'); roll.muted = roll.defaultMuted = roll.playsInline = true; roll.setAttribute('muted', ''); roll.setAttribute('playsinline', ''); roll.preload = 'auto'; roll.loop = true; let fresh = false, hop = 0;
+  const paint = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, wet); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, roll); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0); fresh = false; };
+  const next = () => { fresh = true; roll.requestVideoFrameCallback(next); }; if (roll.requestVideoFrameCallback) roll.requestVideoFrameCallback(next); else roll.addEventListener('timeupdate', () => fresh = true);
+  const step = (t, go) => { if (!roll.src || roll.readyState < 1) return; const off = t - roll.currentTime, now = performance.now(); if (Math.abs(off) > .7 && !roll.seeking && now > hop){ roll.currentTime = Math.max(0, t + (go ? .12 : 0)); hop = now + 1500; } else if (go) roll.playbackRate = Math.max(.9, Math.min(1.1, 1 + off*.35)); if (go && roll.paused) roll.play().catch(() => {}); if (!go && !roll.paused) roll.pause(); if (!roll.requestVideoFrameCallback) fresh = true; if (fresh && pic && roll.readyState > 1) paint(); };
   const V = n => gl.getUniformLocation(floor_, n), vF = V('F'), vM = V('M'), vW = V('W'); let rush = 0, G = null;
   let N = 0, K = 0, D = null, near = false, got = false, last = 0, clock = 41, life = 0, amp = .75, told = 0, lost = false; g.addEventListener('webglcontextlost', () => lost = true);
   new IntersectionObserver(e => { near = e[0].isIntersecting; if (near && !got){ got = true; fetch('room.bin?4').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => { [N, K] = new Uint32Array(b, 0, 2); D = new Int8Array(b, 8, N*K*3); G = new Int8Array(b, 8 + N*K*3, N); requestAnimationFrame(t => { last = t; loop(t); }); }).catch(() => sec.remove()); } }, { rootMargin:'300px' }).observe(c);
   window.roomSeen = () => { const r = c.getBoundingClientRect(); return r.top < innerHeight*.75 && r.bottom > innerHeight*.25; };
   function loop(now){
-    if (lost) return; requestAnimationFrame(loop); const dt = Math.min(.1, (now - last)/1000); last = now; if (!near) return;
+    if (lost) return; requestAnimationFrame(loop); const dt = Math.min(.1, (now - last)/1000); last = now; if (!near){ if (!roll.paused) roll.pause(); return; } if (!roll.src) roll.src = innerWidth*Math.min(devicePixelRatio || 1, 2) < 1300 ? 'room-small.mp4' : 'room.mp4';
     let moving = !still; if (ready && want && yt.getCurrentTime){ moving = state === 1; if (moving) clock += dt; const t = yt.getCurrentTime() || 0, e = t - clock; if (t !== told){ told = t; if (Math.abs(e) > .6) clock = t; else clock += e*.06; } } else if (moving) clock += dt;
     if (clock > N/FPS - 1) clock = 0; const jf = Math.min(N - 1, Math.max(0, Math.floor(clock*FPS))), dr = G[jf]/127; rush += (dr - rush)*Math.min(1, dt*3); if (moving){ life += dt*(.5 + 1.1*rush); }   /* quiet passages drift at half speed, and the loudest ones are the quickest */
     amp += ((ready && want && state === 1 ? 1 : .72) - amp)*Math.min(1, dt*2);
     for (let b = 0; b < K; b++) for (let i = 0; i < H; i++){ const f = Math.max(0, Math.min(N - 2.001, (clock - i/(H - 2)*LAG)*FPS)), j = Math.floor(f), q = f - j, e = q, u = (j*K + b)*3, v = u + K*3, o = (b*H + i)*4; for (let k = 0; k < 3; k++) hist[o + k] = (D[u + k]*(1 - e) + D[v + k]*e)/127; hist[o + 2] = Math.pow(Math.max(0, hist[o + 2]*1.5 - .05), 1.15); }
+    step(clock, moving);
     const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(g.clientWidth*d), hh = Math.round(g.clientHeight*d), sq = c.clientWidth*d, gr = g.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (g.width !== w || g.height !== hh){ g.width = w; g.height = hh; } gl.viewport(0, 0, w, hh);
     const mx = sq/w, my = sq/hh, ox = ((cr.left + cr.width/2 - gr.left)/gr.width)*2 - 1, oy = 1 - ((cr.top + cr.height/2 - gr.top)/gr.height)*2, side = Math.min(.54, Math.max(.16, (gr.width/cr.width - 1)/2));
     gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(floor_); gl.uniform1i(vF, 1); gl.uniform4f(vM, mx, my, ox, oy); gl.uniform1f(vW, side); if (pic) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(grains); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, H, 10, 0, gl.RGBA, gl.FLOAT, hist);
     gl.uniform1f(uT, life); gl.uniform1f(uS, sq/560); gl.uniform4f(uM, mx, my, ox, oy); gl.uniform1f(uA, amp); gl.drawArrays(gl.POINTS, 0, c.clientWidth < 300 ? 16000 : 34000);
   }
-  window.__room = t => { clock = t; };
+  window.__room = t => { clock = t; }; window.__roll = roll;
 })();
 
 /* Every page of the poem becomes a distance field, so one script can grow into the other as ink does */
